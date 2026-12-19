@@ -1,12 +1,14 @@
 {
-  "protocol": "ai-awesome/v1.1",
+  "protocol": "ai-awesome/v1.2",
   "repo": "buttercannfly/awesome-vibe-coding",
   "title": "Awesome Vibe Coding",
   "tagline": "Curated directory of AI app builders, coding agents, templates, and vibe-coded software with automated CI quality checks and fast auto-merge.",
+  "web_url": "https://buttercannfly.github.io/awesome/vibe-coding/",
   "admission_policy": {
     "automated_quality_checks": true,
     "live_url_check": true,
     "reject_archived_and_forks": true,
+    "require_mcp_signal": false,
     "max_inactive_days": 180,
     "min_project_stars": 0,
     "star_anti_spam_gate": true,

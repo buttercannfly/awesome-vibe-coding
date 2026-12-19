@@ -284,6 +284,7 @@ async function main() {
   const live = await verifyLiveEntry(validation.entry, {
     token,
     maxInactiveDays: config.max_inactive_days ?? 180,
+    requireMcpSignal: Boolean(config.require_mcp_signal),
   });
   const allWarnings = [...validation.warnings, ...live.warnings];
 

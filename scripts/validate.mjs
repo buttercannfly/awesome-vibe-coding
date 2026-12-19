@@ -578,7 +578,7 @@ export function validateEntry(rawEntry, options = {}) {
  *    with bot-protection warning; 404/410/5xx/network errors rejected).
  */
 export async function verifyLiveEntry(entry, options = {}) {
-  const { token = '', maxInactiveDays = 180, now = Date.now() } = options;
+  const { token = '', maxInactiveDays = 180, requireMcpSignal = false, now = Date.now() } = options;
   const errors = [];
   const warnings = [];
   const enriched = { ...entry };
@@ -646,6 +646,69 @@ export async function verifyLiveEntry(entry, options = {}) {
         }
         if (typeof data.html_url === 'string' && data.html_url.startsWith('https://github.com/')) {
           enriched.github = data.html_url;
+        }
+
+        // Optional domain-specific check for MCP repositories (requireMcpSignal)
+        if (requireMcpSignal && !data.archived && !data.fork && !data.private) {
+          const mcpText = `${data.name || ''} ${data.description || ''} ${(data.topics || []).join(' ')}`;
+          let hasMcpSignal = /\bmcp\b|model[-_\s]?context[-_\s]?protocol|fastmcp/i.test(mcpText);
+          let hasCodeOrManifest = false;
+
+          try {
+            const contentsRes = await fetch(`${apiUrl}/contents`, {
+              headers,
+              signal: AbortSignal.timeout(10000),
+            });
+            if (contentsRes.ok) {
+              const items = await contentsRes.json();
+              if (Array.isArray(items)) {
+                const ignoredRe = /^(readme|license|copying|notice|contributing|code_of_conduct|security|changelog|authors)(\.|$)|^\.(gitignore|gitattributes|editorconfig|github|vscode)$/i;
+                const names = items.map((x) => String(x?.name || ''));
+                hasCodeOrManifest = items.some((x) => {
+                  const n = String(x?.name || '');
+                  if (ignoredRe.test(n)) return false;
+                  return x?.type === 'dir' || x?.type === 'file';
+                });
+                if (
+                  names.some((n) => /^(mcp\.json|server\.json|smithery\.yaml|glama\.json|fastmcp\.json)$/i.test(n))
+                ) {
+                  hasMcpSignal = true;
+                }
+                if (!hasMcpSignal && names.some((n) => /^(package\.json|pyproject\.toml|cargo\.toml|go\.mod)$/i.test(n))) {
+                  const manifestName = names.find((n) =>
+                    /^(package\.json|pyproject\.toml|cargo\.toml|go\.mod)$/i.test(n)
+                  );
+                  const mRes = await fetch(`${apiUrl}/contents/${encodeURIComponent(manifestName)}`, {
+                    headers,
+                    signal: AbortSignal.timeout(8000),
+                  });
+                  if (mRes.ok) {
+                    const mMeta = await mRes.json();
+                    if (mMeta?.encoding === 'base64' && typeof mMeta.content === 'string') {
+                      const decoded = Buffer.from(mMeta.content.replace(/\s+/g, ''), 'base64').toString('utf8');
+                      if (/modelcontextprotocol|fastmcp|\bmcp-server\b|\bmcp-client\b|@modelcontextprotocol/i.test(decoded)) {
+                        hasMcpSignal = true;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          } catch {
+            // If contents endpoint fails transiently, rely on repo metadata without blocking valid submissions
+            hasCodeOrManifest = true;
+          }
+
+          if (!hasCodeOrManifest) {
+            errors.push(
+              `GitHub repository ${data.full_name} appears to be empty or README-only (no implementation files or manifest detected).`
+            );
+          }
+          if (!hasMcpSignal) {
+            errors.push(
+              `Repository ${data.full_name} does not show clear MCP server/client implementation signals (name, topics, description, or manifest).`
+            );
+          }
         }
       }
     } catch (err) {

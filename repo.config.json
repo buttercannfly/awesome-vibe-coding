@@ -1,5 +1,5 @@
 {
-  "protocol": "ai-awesome/v1.1",
+  "protocol": "ai-awesome/v1.2",
   "owner": "buttercannfly",
   "repo": "awesome-vibe-coding",
   "title": "Awesome Vibe Coding",
@@ -8,6 +8,7 @@
   "description": "Curated directory of AI app builders, coding agents, templates & vibe-coded apps with automated CI quality checks and fast auto-merge.",
   "short_focus": "AI App Builders, Coding Harnesses, Boilerplates & Vibe-Coded Apps",
   "max_inactive_days": 180,
+  "require_mcp_signal": false,
   "topics": [
     "awesome",
     "awesome-list",

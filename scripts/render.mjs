@@ -51,10 +51,17 @@ function buildReadme(config, entries) {
   const repoUrl = `https://github.com/${repoFull}`;
   const sampleJson = JSON.stringify(config.sample_entry, null, 2);
   const generatedDate = new Date().toISOString().slice(0, 10);
+  const shortSlug = config.repo.replace(/^awesome-/, '');
+  const webUrl = `https://${config.owner}.github.io/awesome/${shortSlug}/`;
+  const hubUrl = `https://${config.owner}.github.io/awesome/`;
+  const withGhMeta = entries.filter((i) => Number.isInteger(i.data?.stars)).length;
   const inactiveRule =
     typeof config.max_inactive_days === 'number' && config.max_inactive_days > 0
       ? `Pushed within last **${config.max_inactive_days} days**`
       : 'Evergreen classics permitted (no inactivity cutoff)';
+  const mcpCheckRow = config.require_mcp_signal
+    ? '\n| MCP Domain Check | GitHub repos must contain real code/manifests (not README-only) and clear MCP signals (`mcp`, `modelcontextprotocol`, `fastmcp`, or `mcp.json`/`server.json`) |'
+    : '';
 
   const grouped = new Map(config.categories.map((c) => [c.id, []]));
   for (const item of entries) {
@@ -132,15 +139,17 @@ function buildReadme(config, entries) {
 
   return `# ${config.emoji} ${config.title}
 
-[![Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1.1-4f46e5?style=flat-square)](./AGENTS.md)
-[![CI Curation](https://img.shields.io/badge/CI-automated%20quality%20checks-16a34a?style=flat-square)](./.github/workflows/issue-submit.yml)
+[![Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1.2-4f46e5?style=flat-square)](./AGENTS.md)
+[![Health Check](https://github.com/${repoFull}/actions/workflows/health-check.yml/badge.svg)](https://github.com/${repoFull}/actions/workflows/health-check.yml)
 [![Entries](https://img.shields.io/badge/entries-${entries.length}-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/${repoFull}?style=flat-square&color=f59e0b)](${repoUrl})
 [![License: MIT](https://img.shields.io/badge/license-MIT-gray?style=flat-square)](./LICENSE)
 
 > ${config.tagline}
 
+**Searchable Web Directory:** [${config.owner}.github.io/awesome/${shortSlug}/](${webUrl}) · [All 11 Directories](${hubUrl})
 **Machine-Readable Files:** [\`AGENTS.md\`](./AGENTS.md) · [\`CLAUDE.md\`](./CLAUDE.md) · [\`llms.txt\`](./llms.txt) · [\`index.json\`](./index.json) · [\`submit.schema.json\`](./submit.schema.json)
+**Catalog Health:** **${entries.length}** live-verified entries · **${withGhMeta}** with auto-refreshed GitHub metadata · Weekly CI refresh every Monday
 
 ---
 
@@ -152,7 +161,7 @@ Instead of letting valid submissions sit in months-long manual PR queues, every 
 | --- | --- |
 | Live URL / Repo | Primary \`https://\` URL must respond cleanly (no 404/5xx, private IPs, or shorteners); GitHub repos must be public |
 | Repository Health | GitHub repos must be non-archived, non-disabled, and non-fork (submit upstream) |
-| Active Maintenance | ${inactiveRule} |
+| Active Maintenance | ${inactiveRule} |${mcpCheckRow}
 | Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
 | Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no \`!!!\`, no promotional hype phrasing) |
 | Project Star Minimum | **None** — new open-source tools are welcome |
@@ -231,14 +240,16 @@ function buildIndexJson(config, entries) {
     });
 
   return {
-    protocol: config.protocol || 'ai-awesome/v1.1',
+    protocol: config.protocol || 'ai-awesome/v1.2',
     repo: repoFull,
     title: config.title,
     tagline: config.tagline,
+    web_url: `https://${config.owner}.github.io/awesome/${config.repo.replace(/^awesome-/, '')}/`,
     admission_policy: {
       automated_quality_checks: true,
       live_url_check: true,
       reject_archived_and_forks: true,
+      require_mcp_signal: Boolean(config.require_mcp_signal),
       max_inactive_days: config.max_inactive_days ?? null,
       min_project_stars: 0,
       star_anti_spam_gate: true,
