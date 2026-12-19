@@ -54,6 +54,11 @@ function buildReadme(config, entries) {
   const shortSlug = config.repo.replace(/^awesome-/, '');
   const webUrl = `https://${config.owner}.github.io/awesome/${shortSlug}/`;
   const hubUrl = `https://${config.owner}.github.io/awesome/`;
+  const badgeMsg = encodeURIComponent(
+    String(config.title).replace(/_/g, '__').replace(/-/g, '--').replace(/\s+/g, '_')
+  );
+  const badgeUrl = `https://img.shields.io/badge/Listed_in-${badgeMsg}-2563eb?style=flat-square&logo=github`;
+  const badgeMd = `[![Listed in ${config.title}](${badgeUrl})](${webUrl})`;
   const withGhMeta = entries.filter((i) => Number.isInteger(i.data?.stars)).length;
   const inactiveRule =
     typeof config.max_inactive_days === 'number' && config.max_inactive_days > 0
@@ -214,6 +219,18 @@ ${tocLines.join('\n')}
 > Entries inside each category are sorted by live GitHub stars (refreshed weekly via [\`health-check.yml\`](./.github/workflows/health-check.yml)).
 
 ${sections.join('\n').trim()}
+
+---
+
+## 🏷️ Listed Badge
+
+If your project is listed in this directory, feel free to add this optional badge to your \`README.md\`:
+
+${badgeMd}
+
+\`\`\`markdown
+${badgeMd}
+\`\`\`
 ${relatedSection}
 ---
 
@@ -306,7 +323,7 @@ function buildLlmsTxt(config, entries) {
 
 > ${config.tagline}
 
-## Protocol: ai-awesome/v1.1
+## Protocol: ai-awesome/v1.2
 - Automated CI quality checks run on every submission: live HTTPS reachability, GitHub public non-archived/non-fork check, active maintenance (${inactiveNote}), JSON schema, URL deduplication, and anti-fluff description hygiene.
 - No minimum project star count. Star check runs after quality checks pass as a lightweight community anti-spam gate.
 - Dual submission channels: zero-fork IssueOps or single-file PR (\`entries/<slug>.json\`). Recovery command: \`/recheck\`.
@@ -323,6 +340,7 @@ gh issue comment <ISSUE_NUMBER> --repo ${repoFull} --body "/recheck"
 ${catList}
 
 ## Machine-Readable Endpoints
+- Searchable Web Directory: https://${config.owner}.github.io/awesome/${config.repo.replace(/^awesome-/, '')}/
 - AGENTS.md: ${rawBase}/AGENTS.md
 - Schema: ${rawBase}/submit.schema.json
 - Complete JSON Index (${sorted.length} entries): ${rawBase}/index.json

@@ -203,6 +203,18 @@ _No entries in this category yet. Submit a verified project with `"category": "o
 
 ---
 
+## 🏷️ Listed Badge
+
+If your project is listed in this directory, feel free to add this optional badge to your `README.md`:
+
+[![Listed in Awesome Vibe Coding](https://img.shields.io/badge/Listed_in-Awesome_Vibe_Coding-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/vibe-coding/)
+
+```markdown
+[![Listed in Awesome Vibe Coding](https://img.shields.io/badge/Listed_in-Awesome_Vibe_Coding-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/vibe-coding/)
+```
+
+---
+
 ## 🔗 Related Directories
 
 Independent companion indexes for adjacent categories (browse or star only if useful):

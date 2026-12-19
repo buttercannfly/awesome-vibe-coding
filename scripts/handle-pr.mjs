@@ -14,7 +14,7 @@ async function ghApi(token, method, apiPath, body = null) {
     headers: {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'ai-awesome-ci/1.1',
+      'User-Agent': 'ai-awesome-ci/1.2',
       Authorization: `Bearer ${token}`,
       ...(body ? { 'Content-Type': 'application/json' } : {}),
     },
@@ -53,6 +53,19 @@ async function safeRemoveLabel(token, repoFull, prNumber, label) {
 
 function formatJsonBlock(payload) {
   return `\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+}
+
+function buildListingBacklink(owner, repoName, config, slug) {
+  const shortSlug = String(config.repo || repoName || '').replace(/^awesome-/, '');
+  const webUrl = `https://${owner}.github.io/awesome/${shortSlug}/`;
+  const webEntryUrl = `${webUrl}#${slug}`;
+  const badgeTitle = String(config.title || repoName || 'Awesome Directory');
+  const badgeMsg = encodeURIComponent(
+    badgeTitle.replace(/_/g, '__').replace(/-/g, '--').replace(/\s+/g, '_')
+  );
+  const badgeUrl = `https://img.shields.io/badge/Listed_in-${badgeMsg}-2563eb?style=flat-square&logo=github`;
+  const badgeMarkdown = `[![Listed in ${badgeTitle}](${badgeUrl})](${webUrl})`;
+  return { shortSlug, webUrl, webEntryUrl, badgeTitle, badgeUrl, badgeMarkdown };
 }
 
 function runGit(args) {
@@ -105,7 +118,7 @@ async function main() {
   }
 
   const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
-  const [owner] = repoFull.split('/');
+  const [owner, repoName] = repoFull.split('/');
   const isRecheck = eventName === 'issue_comment';
   let pr = null;
 
@@ -150,7 +163,7 @@ async function main() {
   const files = await ghApi(token, 'GET', `/repos/${repoFull}/pulls/${prNumber}/files?per_page=100`);
   if (!Array.isArray(files) || files.length !== 1) {
     const payload = {
-      protocol: 'ai-awesome/v1.1',
+      protocol: 'ai-awesome/v1.2',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -174,7 +187,7 @@ async function main() {
     filename === 'entries/_template.json'
   ) {
     const payload = {
-      protocol: 'ai-awesome/v1.1',
+      protocol: 'ai-awesome/v1.2',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -203,7 +216,7 @@ async function main() {
         author.toLowerCase() !== owner.toLowerCase()
       ) {
         const payload = {
-          protocol: 'ai-awesome/v1.1',
+          protocol: 'ai-awesome/v1.2',
           status: 'validation_failed',
           repo: repoFull,
           pr_number: prNumber,
@@ -238,7 +251,7 @@ async function main() {
     rawEntry = JSON.parse(decoded);
   } catch (err) {
     const payload = {
-      protocol: 'ai-awesome/v1.1',
+      protocol: 'ai-awesome/v1.2',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -262,7 +275,7 @@ async function main() {
 
   if (!validation.ok) {
     const payload = {
-      protocol: 'ai-awesome/v1.1',
+      protocol: 'ai-awesome/v1.2',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -290,7 +303,7 @@ async function main() {
 
   if (!live.ok) {
     const payload = {
-      protocol: 'ai-awesome/v1.1',
+      protocol: 'ai-awesome/v1.2',
       status: 'quality_check_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -310,7 +323,7 @@ async function main() {
   const starResult = await checkStar(author, repoFull, token, { retryOnce: isRecheck });
   if (!starResult.starred) {
     const payload = {
-      protocol: 'ai-awesome/v1.1',
+      protocol: 'ai-awesome/v1.2',
       status: 'star_required',
       repo: repoFull,
       pr_number: prNumber,
@@ -352,8 +365,9 @@ async function main() {
   await safeAddLabels(token, repoFull, prNumber, addLabels);
 
   const entryUrl = `https://github.com/${repoFull}/blob/main/${filename}`;
+  const backlink = buildListingBacklink(owner, repoName, config, slug);
   const payload = {
-    protocol: 'ai-awesome/v1.1',
+    protocol: 'ai-awesome/v1.2',
     status: 'accepted',
     repo: repoFull,
     pr_number: prNumber,
@@ -367,6 +381,10 @@ async function main() {
     entry_url: entryUrl,
     readme_url: `https://github.com/${repoFull}#readme`,
     index_url: `https://raw.githubusercontent.com/${repoFull}/main/index.json`,
+    web_url: backlink.webUrl,
+    web_entry_url: backlink.webEntryUrl,
+    badge_url: backlink.badgeUrl,
+    badge_markdown: backlink.badgeMarkdown,
     warnings: allWarnings,
   };
 
@@ -377,7 +395,7 @@ async function main() {
   const metaLine = metaBits.length > 0 ? `\n- Verified metadata: ${metaBits.join(' · ')}` : '';
 
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.\n\n- Entry JSON: [\`${filename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n${formatJsonBlock(payload)}`,
+    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.\n\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`${filename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
   });
 }
 
