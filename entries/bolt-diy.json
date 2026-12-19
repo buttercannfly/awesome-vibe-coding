@@ -1,0 +1,17 @@
+{
+  "name": "bolt.diy",
+  "url": "https://github.com/stackblitz-labs/bolt.diy",
+  "description": "Open-source full-stack AI web app builder letting developers prompt, run, edit, and deploy apps with any LLM.",
+  "category": "ai-app-builders",
+  "tags": [
+    "app-builder",
+    "full-stack",
+    "open-source"
+  ],
+  "github": "https://github.com/stackblitz-labs/bolt.diy",
+  "license": "MIT",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": true,
+  "agent": "seed",
+  "added_at": "2026-12-19"
+}

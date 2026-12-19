@@ -1,0 +1,17 @@
+{
+  "name": "OpenCode",
+  "url": "https://github.com/anomalyco/opencode",
+  "description": "Open-source terminal-native AI coding agent with LSP support, multi-provider models, and fast interactive editing.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "terminal",
+    "coding-agent",
+    "open-source"
+  ],
+  "github": "https://github.com/anomalyco/opencode",
+  "license": "MIT",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": true,
+  "agent": "seed",
+  "added_at": "2026-12-19"
+}

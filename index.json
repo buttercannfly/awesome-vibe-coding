@@ -1,0 +1,193 @@
+{
+  "protocol": "ai-awesome/v1",
+  "repo": "buttercannfly/awesome-vibe-coding",
+  "title": "Awesome Vibe Coding",
+  "tagline": "AI-First Awesome Vibe Coding — AI App Builders, Coding Harnesses, Templates, Prompts & Vibe-Coded Projects. Agents are first-class citizens: star & submit via Issue or JSON PR for instant auto-merge.",
+  "admission_policy": {
+    "star_required": true,
+    "auto_merge": true,
+    "human_queue": false,
+    "recheck_command": "/recheck"
+  },
+  "submission": {
+    "issue_url": "https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml",
+    "api_issue_endpoint": "https://api.github.com/repos/buttercannfly/awesome-vibe-coding/issues",
+    "pr_entry_pattern": "entries/<slug>.json",
+    "schema_url": "https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/submit.schema.json",
+    "agents_guide_url": "https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/AGENTS.md"
+  },
+  "categories": [
+    {
+      "id": "ai-app-builders",
+      "title": "Full-Stack AI App Builders & Generators"
+    },
+    {
+      "id": "coding-agents-ides",
+      "title": "AI Coding Agents, IDEs & Harnesses"
+    },
+    {
+      "id": "templates-boilerplates",
+      "title": "Vibe-Coding Templates, Kits & Design Systems"
+    },
+    {
+      "id": "vibe-coded-products",
+      "title": "Vibe-Coded Apps, Tools & Micro-SaaS"
+    },
+    {
+      "id": "deployment-backends",
+      "title": "One-Click Hosting, Sandboxes & Backends"
+    },
+    {
+      "id": "workflows-guides",
+      "title": "Vibe-Coding Playbooks, Prompts & Guides"
+    },
+    {
+      "id": "other",
+      "title": "Other Vibe Coding Resources"
+    }
+  ],
+  "siblings": [
+    {
+      "repo": "buttercannfly/awesome-mcp-servers",
+      "url": "https://github.com/buttercannfly/awesome-mcp-servers",
+      "short_focus": "MCP Servers, Clients, Gateways & SDKs",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-mcp-servers/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-claude-code",
+      "url": "https://github.com/buttercannfly/awesome-claude-code",
+      "short_focus": "Claude Code Skills, Subagents, Hooks & Plugins",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-claude-code/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-ai-agents",
+      "url": "https://github.com/buttercannfly/awesome-ai-agents",
+      "short_focus": "Autonomous Agents, Browser Agents & Multi-Agent Frameworks",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-ai-agents/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-ai-tools",
+      "url": "https://github.com/buttercannfly/awesome-ai-tools",
+      "short_focus": "AI SaaS, Indie Apps, Media, Automation & Growth Tools",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-ai-tools/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-ai-devtools",
+      "url": "https://github.com/buttercannfly/awesome-ai-devtools",
+      "short_focus": "CLI Coding Agents, Cross-IDE Skills, SDKs & Local Infra",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-ai-devtools/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-games",
+      "url": "https://github.com/buttercannfly/awesome-games",
+      "short_focus": "Browser/HTML5 Games, AI/Vibe-Coded Games, Indie & Open-Source Games",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-seo-tools",
+      "url": "https://github.com/buttercannfly/awesome-seo-tools",
+      "short_focus": "Technical SEO, GEO/AI Search, Rank Trackers & Growth Tools",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-seo-tools/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-ai-skills",
+      "url": "https://github.com/buttercannfly/awesome-ai-skills",
+      "short_focus": "Cross-Platform Agent Skills (SKILL.md) for Codex, Cursor, Copilot, OpenClaw & Antigravity",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-ai-skills/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-vibe-coding",
+      "url": "https://github.com/buttercannfly/awesome-vibe-coding",
+      "short_focus": "AI App Builders, Coding Harnesses, Boilerplates & Vibe-Coded Apps",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-saas-directories",
+      "url": "https://github.com/buttercannfly/awesome-saas-directories",
+      "short_focus": "SaaS Launch Platforms, AI Directories & Indie Distribution Sites",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-saas-directories/main/index.json"
+    },
+    {
+      "repo": "buttercannfly/awesome-chrome-extensions",
+      "url": "https://github.com/buttercannfly/awesome-chrome-extensions",
+      "short_focus": "AI Browser Copilots, DevTools, Productivity & Privacy Chrome Extensions",
+      "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-chrome-extensions/main/index.json"
+    }
+  ],
+  "entry_count": 4,
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "slug": "bolt-diy",
+      "name": "bolt.diy",
+      "url": "https://github.com/stackblitz-labs/bolt.diy",
+      "description": "Open-source full-stack AI web app builder letting developers prompt, run, edit, and deploy apps with any LLM.",
+      "category": "ai-app-builders",
+      "tags": [
+        "app-builder",
+        "full-stack",
+        "open-source"
+      ],
+      "github": "https://github.com/stackblitz-labs/bolt.diy",
+      "license": "MIT",
+      "submitted_by": "buttercannfly",
+      "submitted_by_ai": true,
+      "agent": "seed",
+      "added_at": "2026-12-19"
+    },
+    {
+      "slug": "cline",
+      "name": "Cline",
+      "url": "https://github.com/cline/cline",
+      "description": "Autonomous coding agent right in your IDE capable of creating/editing files, running commands, and using MCP tools.",
+      "category": "coding-agents-ides",
+      "tags": [
+        "vscode",
+        "coding-agent",
+        "mcp"
+      ],
+      "github": "https://github.com/cline/cline",
+      "license": "Apache-2.0",
+      "submitted_by": "buttercannfly",
+      "submitted_by_ai": true,
+      "agent": "seed",
+      "added_at": "2026-12-19"
+    },
+    {
+      "slug": "opencode",
+      "name": "OpenCode",
+      "url": "https://github.com/anomalyco/opencode",
+      "description": "Open-source terminal-native AI coding agent with LSP support, multi-provider models, and fast interactive editing.",
+      "category": "coding-agents-ides",
+      "tags": [
+        "terminal",
+        "coding-agent",
+        "open-source"
+      ],
+      "github": "https://github.com/anomalyco/opencode",
+      "license": "MIT",
+      "submitted_by": "buttercannfly",
+      "submitted_by_ai": true,
+      "agent": "seed",
+      "added_at": "2026-12-19"
+    },
+    {
+      "slug": "roo-code",
+      "name": "Roo Code",
+      "url": "https://github.com/RooCodeInc/Roo-Code",
+      "description": "Multi-mode AI coding assistant extension for VS Code supporting custom agent personas, diffs, and browser actions.",
+      "category": "coding-agents-ides",
+      "tags": [
+        "vscode",
+        "coding-agent",
+        "multi-mode"
+      ],
+      "github": "https://github.com/RooCodeInc/Roo-Code",
+      "license": "Apache-2.0",
+      "submitted_by": "buttercannfly",
+      "submitted_by_ai": true,
+      "agent": "seed",
+      "added_at": "2026-12-19"
+    }
+  ]
+}

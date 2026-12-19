@@ -1,0 +1,39 @@
+name: AI-First PR Auto-Merge
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-submit-main
+  cancel-in-progress: false
+
+jobs:
+  process-pr:
+    if: github.actor != 'github-actions[bot]' && (github.event_name == 'pull_request_target' || (github.event.issue.pull_request != null && github.event.issue.state == 'open'))
+    runs-on: ubuntu-latest
+    steps:
+      # SECURITY: Always check out ONLY the trusted default branch (`main`).
+      # Never check out or execute code from the untrusted PR head ref.
+      - name: Checkout trusted main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate single JSON entry via REST API, check star, and auto-merge
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/handle-pr.mjs

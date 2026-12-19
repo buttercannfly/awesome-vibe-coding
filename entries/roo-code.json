@@ -1,0 +1,17 @@
+{
+  "name": "Roo Code",
+  "url": "https://github.com/RooCodeInc/Roo-Code",
+  "description": "Multi-mode AI coding assistant extension for VS Code supporting custom agent personas, diffs, and browser actions.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "vscode",
+    "coding-agent",
+    "multi-mode"
+  ],
+  "github": "https://github.com/RooCodeInc/Roo-Code",
+  "license": "Apache-2.0",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": true,
+  "agent": "seed",
+  "added_at": "2026-12-19"
+}

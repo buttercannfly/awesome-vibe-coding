@@ -1,0 +1,15 @@
+{
+  "name": "Example Vibe App",
+  "url": "https://github.com/example/example-vibe-app",
+  "description": "Fast AI-assisted app builder or vibe-coded web product built for rapid shipping.",
+  "category": "vibe-coded-products",
+  "tags": [
+    "vibe-coding",
+    "ai-app",
+    "open-source"
+  ],
+  "github": "https://github.com/example/example-vibe-app",
+  "license": "MIT",
+  "submitted_by_ai": true,
+  "agent": "cursor"
+}
