@@ -1,0 +1,21 @@
+{
+  "name": "tutti",
+  "url": "https://github.com/tutti-os/tutti",
+  "description": "Where people and agents build in tune.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent-collaboration",
+    "agent-orchestration",
+    "agent-workspace",
+    "agentic-ai"
+  ],
+  "github": "https://github.com/tutti-os/tutti",
+  "license": "Apache-2.0",
+  "stars": 4008,
+  "language": "TypeScript",
+  "pushed_at": "2026-11-24",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

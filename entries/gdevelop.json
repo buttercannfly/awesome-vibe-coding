@@ -1,0 +1,20 @@
+{
+  "name": "GDevelop",
+  "url": "https://github.com/4ian/GDevelop",
+  "description": "Open-source, cross-platform 2D/3D/multiplayer game engine designed for everyone.",
+  "category": "ai-app-builders",
+  "tags": [
+    "2d-game",
+    "2d-game-engine",
+    "3d",
+    "3d-game"
+  ],
+  "github": "https://github.com/4ian/GDevelop",
+  "stars": 30247,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

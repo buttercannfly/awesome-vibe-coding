@@ -16,6 +16,9 @@ const BLOCKED_HOSTS = new Set([
   'shorturl.at',
 ]);
 
+const SPAM_PHRASE_RE =
+  /\b(guaranteed #1|100% free forever|buy now|limited time offer|best ever|#1 rated|click here now|make money fast)\b/i;
+
 function isPrivateIp(hostname) {
   const host = hostname.replace(/^\[|\]$/g, '').toLowerCase();
   if (host === '::1' || host.startsWith('fc') || host.startsWith('fd') || host.startsWith('fe80:')) {
@@ -36,6 +39,12 @@ export function hasDangerousMarkup(value) {
   return /<\s*(script|iframe|img|svg|object|embed|style|link|meta)\b|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|on[a-z]+\s*=/i.test(
     value
   );
+}
+
+export function countEmojis(value) {
+  if (typeof value !== 'string') return 0;
+  const matches = value.match(/\p{Extended_Pictographic}/gu);
+  return matches ? matches.length : 0;
 }
 
 export function normalizeUrl(rawUrl) {
@@ -77,6 +86,14 @@ export function extractGithubRepoUrl(rawUrl) {
   } catch {
     return null;
   }
+}
+
+export function parseGithubOwnerRepo(rawUrl) {
+  const normalized = extractGithubRepoUrl(rawUrl);
+  if (!normalized) return null;
+  const parts = new URL(normalized).pathname.split('/').filter(Boolean);
+  if (parts.length < 2) return null;
+  return { owner: parts[0], repo: parts[1] };
 }
 
 export function slugify(name, fallbackUrl = '') {
@@ -144,14 +161,12 @@ export function normalizeCategory(rawCategory, categories = []) {
   const input = String(rawCategory).trim();
   const inputLower = input.toLowerCase();
 
-  // 1. Exact ID match
   for (const cat of categories) {
     if (cat.id.toLowerCase() === inputLower) {
       return { category: cat.id, warnings };
     }
   }
 
-  // 2. Exact Title match
   for (const cat of categories) {
     if (cat.title.toLowerCase() === inputLower) {
       if (cat.id !== input) {
@@ -161,7 +176,6 @@ export function normalizeCategory(rawCategory, categories = []) {
     }
   }
 
-  // 3. Substring / token match on ID or title (excluding 'other' unless exact)
   const tokens = inputLower.split(/[^a-z0-9]+/).filter((t) => t.length >= 3);
   let bestCat = null;
   let bestScore = 0;
@@ -302,7 +316,9 @@ export function resolveUniqueSlug(baseSlug, url, existingEntries, allowSameSlug 
     suffix = 'item';
   }
   const cleanSuffix = slugify(suffix).slice(0, 20) || 'item';
-  let candidate = `${baseSlug.slice(0, 64 - cleanSuffix.length - 1)}-${cleanSuffix}`.replace(/-+/g, '-').replace(/^-|-$/g, '');
+  const candidate = `${baseSlug.slice(0, 64 - cleanSuffix.length - 1)}-${cleanSuffix}`
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
   if (!bySlug.has(candidate)) return candidate;
 
   let n = 2;
@@ -372,7 +388,9 @@ export function validateEntry(rawEntry, options = {}) {
         if (parsed.protocol !== 'https:') {
           errors.push('Field "url" must use https://.');
         } else if (BLOCKED_HOSTS.has(host) || isPrivateIp(host) || !host.includes('.')) {
-          errors.push(`Field "url" host "${host}" is not allowed (no localhost, private IPs, or URL shorteners).`);
+          errors.push(
+            `Field "url" host "${host}" is not allowed (no localhost, private IPs, or URL shorteners).`
+          );
         } else {
           url = trimmedUrl;
           normalizedUrl = normalizeUrl(trimmedUrl);
@@ -383,17 +401,28 @@ export function validateEntry(rawEntry, options = {}) {
     }
   }
 
-  // Description
+  // Description + anti-fluff hygiene
   let description = '';
   if (typeof rawEntry.description !== 'string' || !rawEntry.description.trim()) {
     errors.push('Field "description" is required and must be 15-260 characters.');
   } else {
     description = rawEntry.description.replace(/\s+/g, ' ').trim();
     if (description.length < 15 || description.length > 260) {
-      errors.push(`Field "description" must be between 15 and 260 characters (got ${description.length}).`);
+      errors.push(
+        `Field "description" must be between 15 and 260 characters (got ${description.length}).`
+      );
     }
     if (hasDangerousMarkup(description)) {
       errors.push('Field "description" contains forbidden HTML or script content.');
+    }
+    if (/!!!+/.test(description)) {
+      errors.push('Field "description" must avoid hype punctuation (no repeated "!!!").');
+    }
+    if (countEmojis(description) >= 4) {
+      errors.push('Field "description" must be factual and concise (fewer than 4 emojis).');
+    }
+    if (SPAM_PHRASE_RE.test(description)) {
+      errors.push('Field "description" contains promotional fluff phrasing; use a neutral summary.');
     }
   }
 
@@ -423,10 +452,31 @@ export function validateEntry(rawEntry, options = {}) {
   let license = null;
   if (typeof rawEntry.license === 'string' && rawEntry.license.trim()) {
     const cleaned = rawEntry.license.replace(/\s+/g, ' ').trim().slice(0, 24);
-    if (!hasDangerousMarkup(cleaned) && !/<[^>]+>/.test(cleaned)) {
+    if (!hasDangerousMarkup(cleaned) && !/<[^>]+>/.test(cleaned) && cleaned !== 'NOASSERTION') {
       license = cleaned;
     }
   }
+
+  // Optional verified metadata
+  let stars = null;
+  if (Number.isInteger(rawEntry.stars) && rawEntry.stars >= 0) {
+    stars = rawEntry.stars;
+  }
+
+  let language = null;
+  if (typeof rawEntry.language === 'string' && rawEntry.language.trim()) {
+    const cleaned = rawEntry.language.replace(/\s+/g, ' ').trim().slice(0, 32);
+    if (!hasDangerousMarkup(cleaned) && !/<[^>]+>/.test(cleaned)) {
+      language = cleaned;
+    }
+  }
+
+  let pushedAt = null;
+  if (typeof rawEntry.pushed_at === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawEntry.pushed_at.trim())) {
+    pushedAt = rawEntry.pushed_at.trim();
+  }
+
+  const affiliation = coerceBoolean(rawEntry.affiliation);
 
   // Agent & submitted_by_ai
   let agent = null;
@@ -478,7 +528,9 @@ export function validateEntry(rawEntry, options = {}) {
             item.data?.submitted_by &&
             item.data.submitted_by.toLowerCase() === actor.toLowerCase();
           if (!sameAuthor) {
-            errors.push(`Duplicate URL: already listed as "${duplicate.name}" in entries/${duplicate.file}.`);
+            errors.push(
+              `Duplicate URL: already listed as "${duplicate.name}" in entries/${duplicate.file}.`
+            );
           }
           break;
         }
@@ -498,6 +550,10 @@ export function validateEntry(rawEntry, options = {}) {
   if (tags.length > 0) entry.tags = tags;
   if (github) entry.github = github;
   if (license) entry.license = license;
+  if (stars !== null) entry.stars = stars;
+  if (language) entry.language = language;
+  if (pushedAt) entry.pushed_at = pushedAt;
+  if (affiliation !== null) entry.affiliation = affiliation;
   entry.submitted_by = submittedBy;
   entry.submitted_by_ai = submittedByAi;
   if (agent) entry.agent = agent;
@@ -510,5 +566,129 @@ export function validateEntry(rawEntry, options = {}) {
     duplicate,
     entry,
     slug,
+  };
+}
+
+/**
+ * Automated live quality verification run BEFORE the community Star check:
+ * 1. If GitHub repo URL is present: verify public accessibility, non-archived,
+ *    non-disabled, non-fork, and active maintenance window; auto-enrich stars,
+ *    pushed_at, language, and SPDX license.
+ * 2. If non-GitHub URL: verify live HTTP reachability (2xx/3xx; 403/429 allowed
+ *    with bot-protection warning; 404/410/5xx/network errors rejected).
+ */
+export async function verifyLiveEntry(entry, options = {}) {
+  const { token = '', maxInactiveDays = 180, now = Date.now() } = options;
+  const errors = [];
+  const warnings = [];
+  const enriched = { ...entry };
+
+  const ghTarget = parseGithubOwnerRepo(enriched.github || enriched.url || '');
+  const urlIsGithub = Boolean(parseGithubOwnerRepo(enriched.url || ''));
+
+  if (ghTarget) {
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghTarget.owner)}/${encodeURIComponent(ghTarget.repo)}`;
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'ai-awesome-ci/1.1',
+    };
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+
+    try {
+      const res = await fetch(apiUrl, {
+        headers,
+        signal: AbortSignal.timeout(10000),
+      });
+      if (res.status === 404) {
+        errors.push(`GitHub repository ${ghTarget.owner}/${ghTarget.repo} returned 404 (not found or private).`);
+      } else if (!res.ok) {
+        warnings.push(`GitHub metadata check returned HTTP ${res.status}; skipped repo-health enrichment.`);
+      } else {
+        const data = await res.json();
+        if (data.private) {
+          errors.push(`GitHub repository ${data.full_name} is private.`);
+        }
+        if (data.archived) {
+          errors.push(`GitHub repository ${data.full_name} is archived and no longer maintained.`);
+        }
+        if (data.disabled) {
+          errors.push(`GitHub repository ${data.full_name} is disabled.`);
+        }
+        if (data.fork) {
+          errors.push(`GitHub repository ${data.full_name} is a fork; please submit the upstream repository.`);
+        }
+
+        if (typeof data.pushed_at === 'string' && data.pushed_at.length >= 10) {
+          const pushedDate = data.pushed_at.slice(0, 10);
+          enriched.pushed_at = pushedDate;
+          if (typeof maxInactiveDays === 'number' && maxInactiveDays > 0) {
+            const ageDays = (now - new Date(data.pushed_at).getTime()) / (1000 * 60 * 60 * 24);
+            if (ageDays > maxInactiveDays) {
+              errors.push(
+                `Repository appears inactive (last push ${pushedDate}, limit ${maxInactiveDays} days).`
+              );
+            }
+          }
+        }
+
+        if (Number.isInteger(data.stargazers_count) && data.stargazers_count >= 0) {
+          enriched.stars = data.stargazers_count;
+        }
+        if (typeof data.language === 'string' && data.language.trim()) {
+          enriched.language = data.language.trim().slice(0, 32);
+        }
+        const spdx = data.license?.spdx_id;
+        if (!enriched.license && typeof spdx === 'string' && spdx && spdx !== 'NOASSERTION') {
+          enriched.license = spdx.slice(0, 24);
+        }
+        if (typeof data.html_url === 'string' && data.html_url.startsWith('https://github.com/')) {
+          enriched.github = data.html_url;
+        }
+      }
+    } catch (err) {
+      errors.push(`Failed to reach GitHub API for ${ghTarget.owner}/${ghTarget.repo}: ${err.message}`);
+    }
+  }
+
+  // Live HTTP reachability check for non-GitHub primary URLs
+  if (enriched.url && !urlIsGithub) {
+    const reqHeaders = {
+      'User-Agent': 'ai-awesome-ci/1.1 (+https://github.com/buttercannfly)',
+    };
+    try {
+      let res = await fetch(enriched.url, {
+        method: 'HEAD',
+        redirect: 'follow',
+        signal: AbortSignal.timeout(10000),
+        headers: reqHeaders,
+      });
+      if (res.status === 405 || res.status === 501) {
+        res = await fetch(enriched.url, {
+          method: 'GET',
+          redirect: 'follow',
+          signal: AbortSignal.timeout(10000),
+          headers: reqHeaders,
+        });
+      }
+      if (res.status >= 200 && res.status < 400) {
+        // reachable
+      } else if (res.status === 403 || res.status === 429) {
+        warnings.push(`URL returned HTTP ${res.status} (bot protection); reachability check passed with warning.`);
+      } else {
+        errors.push(`URL returned HTTP ${res.status}; please submit a live, publicly reachable https:// URL.`);
+      }
+    } catch (err) {
+      errors.push(`URL is unreachable (${err.message}).`);
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    entry: enriched,
   };
 }

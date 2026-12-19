@@ -1,0 +1,20 @@
+{
+  "name": "Ai Studio Skill",
+  "url": "https://github.com/scrolltide/ai-studio-skill",
+  "description": "Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.",
+  "category": "ai-app-builders",
+  "tags": [
+    "agent-skills",
+    "ai-website-builder",
+    "anthropic",
+    "claude-code"
+  ],
+  "github": "https://github.com/scrolltide/ai-studio-skill",
+  "stars": 1617,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-03",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

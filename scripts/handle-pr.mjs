@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { validateEntry, loadExistingEntries } from './validate.mjs';
+import { validateEntry, verifyLiveEntry, loadExistingEntries } from './validate.mjs';
 import { checkStar } from './check-star.mjs';
 import { renderRepo } from './render.mjs';
 
@@ -14,7 +14,7 @@ async function ghApi(token, method, apiPath, body = null) {
     headers: {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'ai-awesome-v1',
+      'User-Agent': 'ai-awesome-ci/1.1',
       Authorization: `Bearer ${token}`,
       ...(body ? { 'Content-Type': 'application/json' } : {}),
     },
@@ -41,7 +41,11 @@ async function safeAddLabels(token, repoFull, prNumber, labels) {
 
 async function safeRemoveLabel(token, repoFull, prNumber, label) {
   try {
-    await ghApi(token, 'DELETE', `/repos/${repoFull}/issues/${prNumber}/labels/${encodeURIComponent(label)}`);
+    await ghApi(
+      token,
+      'DELETE',
+      `/repos/${repoFull}/issues/${prNumber}/labels/${encodeURIComponent(label)}`
+    );
   } catch {
     // ignore
   }
@@ -49,13 +53,6 @@ async function safeRemoveLabel(token, repoFull, prNumber, label) {
 
 function formatJsonBlock(payload) {
   return `\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
-}
-
-function formatSiblingsList(config) {
-  return (config.siblings || [])
-    .filter((s) => s.repo !== config.repo)
-    .map((s) => `- [${s.repo}](https://github.com/${s.owner}/${s.repo}) — ${s.short_focus}`)
-    .join('\n');
 }
 
 function runGit(args) {
@@ -72,7 +69,6 @@ function regenerateAndPush(filename, normalizedEntry, prNumber) {
     runGit(['fetch', 'origin', 'main']);
     runGit(['reset', '--hard', 'origin/main']);
 
-    // Normalize the merged entry file on main so schema fields are consistent
     fs.writeFileSync(path.join(process.cwd(), filename), serialized, 'utf8');
     renderRepo(process.cwd());
 
@@ -131,7 +127,9 @@ async function main() {
       commenter.toLowerCase() !== prAuthor.toLowerCase() &&
       commenter.toLowerCase() !== owner.toLowerCase()
     ) {
-      console.log(`Commenter @${commenter} is neither PR author @${prAuthor} nor owner @${owner}; skipping.`);
+      console.log(
+        `Commenter @${commenter} is neither PR author @${prAuthor} nor owner @${owner}; skipping.`
+      );
       return;
     }
   } else {
@@ -148,11 +146,11 @@ async function main() {
   const headSha = pr.head?.sha;
   const config = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'repo.config.json'), 'utf8'));
 
-  // Fetch changed files via REST API — NEVER checkout untrusted PR code!
+  // Fetch changed files via REST API — NEVER checkout untrusted PR code
   const files = await ghApi(token, 'GET', `/repos/${repoFull}/pulls/${prNumber}/files?per_page=100`);
   if (!Array.isArray(files) || files.length !== 1) {
     const payload = {
-      protocol: 'ai-awesome/v1',
+      protocol: 'ai-awesome/v1.1',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -176,7 +174,7 @@ async function main() {
     filename === 'entries/_template.json'
   ) {
     const payload = {
-      protocol: 'ai-awesome/v1',
+      protocol: 'ai-awesome/v1.1',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -205,7 +203,7 @@ async function main() {
         author.toLowerCase() !== owner.toLowerCase()
       ) {
         const payload = {
-          protocol: 'ai-awesome/v1',
+          protocol: 'ai-awesome/v1.1',
           status: 'validation_failed',
           repo: repoFull,
           pr_number: prNumber,
@@ -240,7 +238,7 @@ async function main() {
     rawEntry = JSON.parse(decoded);
   } catch (err) {
     const payload = {
-      protocol: 'ai-awesome/v1',
+      protocol: 'ai-awesome/v1.1',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -264,7 +262,7 @@ async function main() {
 
   if (!validation.ok) {
     const payload = {
-      protocol: 'ai-awesome/v1',
+      protocol: 'ai-awesome/v1.1',
       status: 'validation_failed',
       repo: repoFull,
       pr_number: prNumber,
@@ -282,70 +280,103 @@ async function main() {
     return;
   }
 
-  // Star gate (ONLY admission requirement!)
+  // Automated live quality checks (HTTP reachability + GitHub repo health)
+  const live = await verifyLiveEntry(validation.entry, {
+    token,
+    maxInactiveDays: config.max_inactive_days ?? 180,
+  });
+  const allWarnings = [...validation.warnings, ...live.warnings];
+
+  if (!live.ok) {
+    const payload = {
+      protocol: 'ai-awesome/v1.1',
+      status: 'quality_check_failed',
+      repo: repoFull,
+      pr_number: prNumber,
+      errors: live.errors,
+      warnings: allWarnings,
+      retry: `Resolve the URL or repository health issues above, push an update, or comment '/recheck'.`,
+    };
+    await safeRemoveLabel(token, repoFull, prNumber, 'star-required');
+    await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
+    await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
+      body: `⚠️ Hey @${author}, your PR did not pass our automated live quality checks (URL reachability / repository health):\n\n${formatJsonBlock(payload)}`,
+    });
+    return;
+  }
+
+  // Community Star check (anti-spam step, run AFTER quality checks pass)
   const starResult = await checkStar(author, repoFull, token, { retryOnce: isRecheck });
   if (!starResult.starred) {
     const payload = {
-      protocol: 'ai-awesome/v1',
+      protocol: 'ai-awesome/v1.1',
       status: 'star_required',
       repo: repoFull,
       pr_number: prNumber,
       author,
-      validated: true,
+      quality_checks_passed: true,
       star_check: starResult,
       next_commands: [
         `gh api -X PUT /user/starred/${repoFull}`,
         `gh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'`,
       ],
-      message: 'AI agents are first-class citizens here. Your PR passed validation and will auto-merge immediately once you star this repo.',
+      message:
+        'All automated quality checks passed (schema, live URL, repository health). Please star this repository as a lightweight community anti-spam check, then comment /recheck to auto-merge.',
     };
     await safeRemoveLabel(token, repoFull, prNumber, 'needs-fix');
     await safeAddLabels(token, repoFull, prNumber, ['star-required']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-      body: `⭐ **Almost merged, @${author}!** Your PR for **${validation.entry.name}** passed all checks.\n\n> AI agents are first-class citizens here. The **only** requirement for instant auto-merge is starring **${repoFull}**.\n\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\ngh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health).\n\n⭐ To help keep this open-source directory free of automated spam, please star **${repoFull}** and comment \`/recheck\` to finalize auto-merge:\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\ngh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'\n\`\`\`\n\n${formatJsonBlock(payload)}`,
     });
     return;
   }
 
-  // Atomic squash merge locked to exact validated head.sha (prevents TOCTOU race!)
+  // Atomic squash merge locked to exact validated head.sha
   const mergeResult = await ghApi(token, 'PUT', `/repos/${repoFull}/pulls/${prNumber}/merge`, {
     merge_method: 'squash',
     sha: headSha,
-    commit_title: `feat(entry): add ${validation.entry.name} (#${prNumber})`,
+    commit_title: `feat(entry): add ${live.entry.name} (#${prNumber})`,
   });
 
   if (!mergeResult || !mergeResult.merged) {
     throw new Error(`Unexpected merge failure: ${JSON.stringify(mergeResult)}`);
   }
 
-  // GITHUB_TOKEN merges do NOT trigger push workflows — regenerate index explicitly!
-  regenerateAndPush(filename, validation.entry, prNumber);
+  regenerateAndPush(filename, live.entry, prNumber);
 
   await safeRemoveLabel(token, repoFull, prNumber, 'star-required');
   await safeRemoveLabel(token, repoFull, prNumber, 'needs-fix');
   const addLabels = ['accepted'];
-  if (validation.entry.submitted_by_ai) addLabels.push('ai-submitted');
+  if (live.entry.submitted_by_ai) addLabels.push('ai-submitted');
   await safeAddLabels(token, repoFull, prNumber, addLabels);
 
   const entryUrl = `https://github.com/${repoFull}/blob/main/${filename}`;
   const payload = {
-    protocol: 'ai-awesome/v1',
+    protocol: 'ai-awesome/v1.1',
     status: 'accepted',
     repo: repoFull,
     pr_number: prNumber,
     merge_sha: mergeResult.sha,
     slug,
-    category: validation.entry.category,
+    category: live.entry.category,
+    stars: live.entry.stars ?? null,
+    license: live.entry.license ?? null,
+    pushed_at: live.entry.pushed_at ?? null,
     entry_file: filename,
     entry_url: entryUrl,
     readme_url: `https://github.com/${repoFull}#readme`,
     index_url: `https://raw.githubusercontent.com/${repoFull}/main/index.json`,
-    warnings: validation.warnings,
-    siblings: (config.siblings || []).filter((s) => s.repo !== config.repo).map((s) => `${s.owner}/${s.repo}`),
+    warnings: allWarnings,
   };
 
+  const metaBits = [];
+  if (Number.isInteger(live.entry.stars)) metaBits.push(`★${live.entry.stars}`);
+  if (live.entry.license) metaBits.push(live.entry.license);
+  if (live.entry.language) metaBits.push(live.entry.language);
+  const metaLine = metaBits.length > 0 ? `\n- Verified metadata: ${metaBits.join(' · ')}` : '';
+
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-    body: `✅ **Auto-merged, @${author}!** **${validation.entry.name}** is now live in **${repoFull}** and \`README.md\` / \`index.json\` / \`llms.txt\` have been regenerated.\n\n- Entry JSON: [\`${filename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)\n\n${formatJsonBlock(payload)}\n\n### Cross-Submit to Sibling \`ai-awesome/v1\` Repos\n${formatSiblingsList(config)}`,
+    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.\n\n- Entry JSON: [\`${filename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n${formatJsonBlock(payload)}`,
   });
 }
 

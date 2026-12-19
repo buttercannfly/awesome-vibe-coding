@@ -1,0 +1,21 @@
+{
+  "name": "Claude Code Ultimate Guide",
+  "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+  "description": "The most comprehensive Claude Code guide: agentic workflows, hooks, skills, MCP servers, quizzes, and production-ready templates. 430K+ lines.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agentic-coding",
+    "ai-assistant",
+    "ai-coding",
+    "ai-pair-programming"
+  ],
+  "github": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+  "license": "CC-BY-SA-4.0",
+  "stars": 7736,
+  "language": "Python",
+  "pushed_at": "2026-12-17",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

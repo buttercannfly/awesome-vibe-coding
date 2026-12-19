@@ -1,0 +1,21 @@
+{
+  "name": "Understand Anything",
+  "url": "https://github.com/KnowifyLab/Understand-Anything",
+  "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "antigravity-skills",
+    "business-knowledge",
+    "claude-code",
+    "claude-skills"
+  ],
+  "github": "https://github.com/KnowifyLab/Understand-Anything",
+  "license": "MIT",
+  "stars": 96999,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

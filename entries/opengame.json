@@ -1,0 +1,21 @@
+{
+  "name": "opengame",
+  "url": "https://github.com/nexu-io/opengame",
+  "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin,...",
+  "category": "ai-app-builders",
+  "tags": [
+    "agent-skills",
+    "ai-agents",
+    "ai-game-generator",
+    "claude-code"
+  ],
+  "github": "https://github.com/nexu-io/opengame",
+  "license": "Apache-2.0",
+  "stars": 7233,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

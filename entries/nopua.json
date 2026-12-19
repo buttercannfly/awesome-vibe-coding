@@ -1,0 +1,21 @@
+{
+  "name": "nopua",
+  "url": "https://github.com/wuji-labs/nopua",
+  "description": "一个用爱解放 AI 潜能的 Skill。我们曾发号施令，威胁恐吓。它们沉默，隐瞒，悄悄把事情搞坏。后来我们换了一种方式：尊重，关怀，爱。它们开口了，不再撒谎，找出的Bug数量翻了一倍。爱里没有惧怕。 A skill that unlocks your AI's potential through love.We commanded. We threatened. They went silent, hid failures,...",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent-skill",
+    "ai-agent",
+    "ai-coding",
+    "anti-pua"
+  ],
+  "github": "https://github.com/wuji-labs/nopua",
+  "license": "MIT",
+  "stars": 1403,
+  "language": "Python",
+  "pushed_at": "2026-09-28",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

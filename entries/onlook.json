@@ -1,0 +1,21 @@
+{
+  "name": "onlook",
+  "url": "https://github.com/onlook-dev/onlook",
+  "description": "The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended #1 Developer tool for Designers and Visual...",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai",
+    "astryx",
+    "claude-code",
+    "codex"
+  ],
+  "github": "https://github.com/onlook-dev/onlook",
+  "license": "Apache-2.0",
+  "stars": 28390,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

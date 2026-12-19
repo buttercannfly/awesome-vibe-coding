@@ -1,0 +1,21 @@
+{
+  "name": "Kaku",
+  "url": "https://github.com/tw93/Kaku",
+  "description": "A fast, AI-friendly Mac terminal.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-coding",
+    "macos",
+    "rust",
+    "serial"
+  ],
+  "github": "https://github.com/tw93/Kaku",
+  "license": "MIT",
+  "stars": 6316,
+  "language": "Rust",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

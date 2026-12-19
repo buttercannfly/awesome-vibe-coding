@@ -1,0 +1,21 @@
+{
+  "name": "Open Vibe Island",
+  "url": "https://github.com/Octane0411/open-vibe-island",
+  "description": "Native macOS control center for AI coding agents — monitor sessions, approve actions, and jump back instantly.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent",
+    "claudecode",
+    "code-island",
+    "codeisland"
+  ],
+  "github": "https://github.com/Octane0411/open-vibe-island",
+  "license": "GPL-3.0",
+  "stars": 2129,
+  "language": "Swift",
+  "pushed_at": "2026-12-09",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

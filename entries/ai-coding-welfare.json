@@ -1,0 +1,21 @@
+{
+  "name": "Ai Coding Welfare",
+  "url": "https://github.com/panxunying/ai-coding-welfare",
+  "description": "AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 | Free Claude Code & Codex API credits directory",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-coding",
+    "anthropic",
+    "api-proxy",
+    "api-relay"
+  ],
+  "github": "https://github.com/panxunying/ai-coding-welfare",
+  "license": "MIT",
+  "stars": 1654,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Open Design",
+  "url": "https://github.com/nexu-io/open-design",
+  "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work,...",
+  "category": "ai-app-builders",
+  "tags": [
+    "agent-skills",
+    "ai-design",
+    "byok",
+    "claude-code-for-design"
+  ],
+  "github": "https://github.com/nexu-io/open-design",
+  "license": "Apache-2.0",
+  "stars": 112763,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

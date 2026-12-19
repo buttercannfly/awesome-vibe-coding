@@ -1,0 +1,21 @@
+{
+  "name": "ccpm",
+  "url": "https://github.com/automazeio/ccpm",
+  "description": "Project management skill system for Agents that uses GitHub Issues and Git worktrees for parallel agent execution.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-agents",
+    "ai-coding",
+    "claude",
+    "claude-code"
+  ],
+  "github": "https://github.com/automazeio/ccpm",
+  "license": "MIT",
+  "stars": 8518,
+  "language": "Shell",
+  "pushed_at": "2026-11-04",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

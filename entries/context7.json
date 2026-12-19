@@ -1,0 +1,21 @@
+{
+  "name": "context7",
+  "url": "https://github.com/upstash/context7",
+  "description": "Context7 Platform -- Up-to-date docs for AI agents",
+  "category": "coding-agents-ides",
+  "tags": [
+    "llm",
+    "mcp",
+    "mcp-server",
+    "vibe-coding"
+  ],
+  "github": "https://github.com/upstash/context7",
+  "license": "MIT",
+  "stars": 66657,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Vibe Coding Prompt Template",
+  "url": "https://github.com/KhazP/vibe-coding-prompt-template",
+  "description": "Templates and workflow for generating PRDs, Tech Designs, and MVP and more using LLMs for AI IDEs",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-agents",
+    "ai-workflow",
+    "beginner-friendly",
+    "chatgpt"
+  ],
+  "github": "https://github.com/KhazP/vibe-coding-prompt-template",
+  "license": "MIT",
+  "stars": 3309,
+  "language": "TypeScript",
+  "pushed_at": "2026-11-17",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

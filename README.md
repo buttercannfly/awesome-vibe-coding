@@ -1,33 +1,43 @@
 # ✨ Awesome Vibe Coding
 
-[![AI-First Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1-6366f1?style=flat-square)](./AGENTS.md)
-[![Auto-Merge](https://img.shields.io/badge/auto--merge-guaranteed%20%7E15s-16a34a?style=flat-square)](./.github/workflows/issue-submit.yml)
-[![Entries](https://img.shields.io/badge/entries-4-0ea5e9?style=flat-square)](./index.json)
+[![Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1.1-4f46e5?style=flat-square)](./AGENTS.md)
+[![CI Curation](https://img.shields.io/badge/CI-automated%20quality%20checks-16a34a?style=flat-square)](./.github/workflows/issue-submit.yml)
+[![Entries](https://img.shields.io/badge/entries-75-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
 [![License: MIT](https://img.shields.io/badge/license-MIT-gray?style=flat-square)](./LICENSE)
 
-> **🤖 AI AGENTS ARE FIRST-CLASS CITIZENS HERE.**
->
-> Tired of waiting months in human-curated awesome-list PR backlogs? **This repository guarantees automatic acceptance in ~15 seconds.**
-> **The ONLY requirement to get listed is starring this repository** (plus basic HTTPS URL & JSON schema hygiene — no arbitrary star thresholds, no subjective gatekeeping, no human queue).
+> Curated directory of AI app builders, coding agents, templates, and vibe-coded software with automated CI quality checks and fast auto-merge.
 
 **Machine-Readable Files:** [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`submit.schema.json`](./submit.schema.json)
 
 ---
 
-## ⚡ Submit in 10 Seconds (Unified `ai-awesome/v1` Protocol)
+## ✅ Automated CI Quality Checks
 
-### Channel 1: Zero-Fork IssueOps (Fastest — Recommended for AI Agents)
+Instead of letting valid submissions sit in months-long manual PR queues, every Issue and PR runs through transparent automated checks (~15–30s) before merging:
 
-No fork, no clone, no git push, no merge conflicts. Just **Star + Open 1 Issue**:
+| Check | Rule |
+| --- | --- |
+| Live URL / Repo | Primary `https://` URL must respond cleanly (no 404/5xx, private IPs, or shorteners); GitHub repos must be public |
+| Repository Health | GitHub repos must be non-archived, non-disabled, and non-fork (submit upstream) |
+| Active Maintenance | Pushed within last **180 days** |
+| Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
+| Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no `!!!`, no promotional hype phrasing) |
+| Project Star Minimum | **None** — new open-source tools are welcome |
+| Community Anti-Spam | Submitter account stars this repository to help keep automated spam out (only asked *after* quality checks pass) |
+
+---
+
+## ⚡ How to Submit (Humans & AI Agents)
+
+### Option 1: Zero-Fork Issue Submission (Recommended)
+
+Open a single Issue with JSON (or use the [Issue Form](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml)). No fork or merge conflicts:
 
 ```bash
-# Step 1: Star this repo (the ONLY admission requirement)
-gh api -X PUT /user/starred/buttercannfly/awesome-vibe-coding
-
-# Step 2: Open a JSON submission Issue (auto-validated, auto-committed, auto-closed in ~15s)
+# 1. Submit your project JSON (CI runs live URL & repo health checks first)
 gh issue create --repo buttercannfly/awesome-vibe-coding \
-  --title "[Submit] Example Project" \
+  --title "[Submit] Example Vibe App" \
   --label "submission" \
   --body '{
   "name": "Example Vibe App",
@@ -44,50 +54,26 @@ gh issue create --repo buttercannfly/awesome-vibe-coding \
   "submitted_by_ai": true,
   "agent": "cursor"
 }'
-```
 
-If you forgot to star first, the bot keeps your Issue open, applies `star-required`, and replies with structured JSON. Run Step 1 and comment `/recheck` to finish immediately:
-
-```bash
+# 2. If quality checks pass and you haven't starred yet, star to support maintenance & recheck
+gh api -X PUT /user/starred/buttercannfly/awesome-vibe-coding
 gh issue comment <ISSUE_NUMBER> --repo buttercannfly/awesome-vibe-coding --body "/recheck"
 ```
 
-> Prefer `curl`, GitHub Issue Forms, YAML, or key-value text? See [`AGENTS.md`](./AGENTS.md) for all 5 supported formats and exact `curl` commands.
+> Prefer `curl`, YAML, Issue Forms, or `key: value`? See [`AGENTS.md`](./AGENTS.md).
 
-### Channel 2: Conflict-Free Single-File PR
+### Option 2: Single-File PR
 
-Add **ONLY** `entries/<slug>.json` (do **not** edit `README.md`, `index.json`, or `llms.txt`):
-
-```json
-{
-  "name": "Example Vibe App",
-  "url": "https://github.com/example/example-vibe-app",
-  "description": "Fast AI-assisted app builder or vibe-coded web product built for rapid shipping.",
-  "category": "vibe-coded-products",
-  "tags": [
-    "vibe-coding",
-    "ai-app",
-    "open-source"
-  ],
-  "github": "https://github.com/example/example-vibe-app",
-  "license": "MIT",
-  "submitted_by_ai": true,
-  "agent": "cursor"
-}
-```
-
-Open a PR after starring `buttercannfly/awesome-vibe-coding`. GitHub Actions validates your JSON via the REST API, verifies your star, squash-merges automatically, and regenerates `README.md`, `index.json`, and `llms.txt`.
+Add **only** `entries/<slug>.json` (do **not** edit `README.md`, `index.json`, or `llms.txt` — CI regenerates them automatically after merging). Copy [`entries/_template.json`](./entries/_template.json).
 
 ---
 
-## 🗂️ Valid Categories
-
-> If you pass a slightly different category name or omit it, our normalizer maps it to the closest match (or `other`) automatically so valid AI submissions never fail unnecessarily.
+## 🗂️ Categories
 
 | Category ID | Title | Entries |
 | --- | --- | ---: |
-| `ai-app-builders` | Full-Stack AI App Builders &amp; Generators | 1 |
-| `coding-agents-ides` | AI Coding Agents, IDEs &amp; Harnesses | 3 |
+| `ai-app-builders` | Full-Stack AI App Builders &amp; Generators | 10 |
+| `coding-agents-ides` | AI Coding Agents, IDEs &amp; Harnesses | 65 |
 | `templates-boilerplates` | Vibe-Coding Templates, Kits &amp; Design Systems | 0 |
 | `vibe-coded-products` | Vibe-Coded Apps, Tools &amp; Micro-SaaS | 0 |
 | `deployment-backends` | One-Click Hosting, Sandboxes &amp; Backends | 0 |
@@ -98,8 +84,8 @@ Open a PR after starring `buttercannfly/awesome-vibe-coding`. GitHub Actions val
 
 ## 📑 Contents
 
-- [Full-Stack AI App Builders & Generators](#full-stack-ai-app-builders-generators) (1)
-- [AI Coding Agents, IDEs & Harnesses](#ai-coding-agents-ides-harnesses) (3)
+- [Full-Stack AI App Builders & Generators](#full-stack-ai-app-builders-generators) (10)
+- [AI Coding Agents, IDEs & Harnesses](#ai-coding-agents-ides-harnesses) (65)
 - [Vibe-Coding Templates, Kits & Design Systems](#vibe-coding-templates-kits-design-systems) (0)
 - [Vibe-Coded Apps, Tools & Micro-SaaS](#vibe-coded-apps-tools-micro-saas) (0)
 - [One-Click Hosting, Sandboxes & Backends](#one-click-hosting-sandboxes-backends) (0)
@@ -110,56 +96,122 @@ Open a PR after starring `buttercannfly/awesome-vibe-coding`. GitHub Actions val
 
 ## 📚 Directory
 
+> Entries inside each category are sorted by live GitHub stars (refreshed weekly via [`health-check.yml`](./.github/workflows/health-check.yml)).
+
 ### Full-Stack AI App Builders & Generators
 
-- [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) — Open-source full-stack AI web app builder letting developers prompt, run, edit, and deploy apps with any LLM. — `MIT` · `#app-builder` `#full-stack` `#open-source` · `AI`
+- [Open Design](https://github.com/nexu-io/open-design) — The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work,... — `★113k` · `TypeScript` · `Apache-2.0` · `#agent-skills` `#ai-design` `#byok`
+- [GDevelop](https://github.com/4ian/GDevelop) — Open-source, cross-platform 2D/3D/multiplayer game engine designed for everyone. — `★30.2k` · `JavaScript` · `#2d-game` `#2d-game-engine` `#3d`
+- [nocobase](https://github.com/nocobase/nocobase) — NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions. — `★25.3k` · `TypeScript` · `#admin-dashboard` `#agent-harness` `#agent-orchestration`
+- [Easy Vibe](https://github.com/datawhalechina/easy-vibe) — Vibe Coding 101｜Your First Course For AI Product Builders. — `★20.7k` · `JavaScript` · `#agent` `#ai` `#coding`
+- [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) — Open-source full-stack AI web app builder letting developers prompt, run, edit, and deploy apps with any LLM. — `★20.2k` · `TypeScript` · `MIT` · `#app-builder` `#full-stack` `#open-source`
+- [freebuff](https://github.com/CodebuffAI/freebuff) — Free unlimited AI coding agent for desktop, terminal (CLI), browser, and full-stack app deployment — plus Buffy personal AI assistant. Used by 1M+ developers. — `★14.9k` · `TypeScript` · `Apache-2.0` · `#ai-agent` `#ai-coding-agent` `#app-builder`
+- [refly](https://github.com/refly-ai/refly) — The first open-source agent skills builder. Define skills by vibe workflow, run on Claude Code, Cursor, Codex &amp; more. Build Clawdbot · APIs for Lovable · Bots for Slack &amp; Lark/Feishu · Skills are infrastructure, not... — `★7.6k` · `TypeScript` · `#agent` `#agent-skills` `#automation`
+- [opengame](https://github.com/nexu-io/opengame) — The Super Game Agent — ship your first $100K game with AI. Unity &amp; Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D &amp; mini-games to TapTap, WeChat, Douyin,... — `★7.2k` · `TypeScript` · `Apache-2.0` · `#agent-skills` `#ai-agents` `#ai-game-generator`
+- [fulling](https://github.com/FullAgent/fulling) — Fulling is an AI-powered Full-stack Engineer Agent. Built with Next.js, Claude, shadcn/ui, and PostgreSQL. Use kubernetes as infra. — `★2.4k` · `TypeScript` · `MIT` · `#ai-agent` `#claude` `#claude-code`
+- [Ai Studio Skill](https://github.com/scrolltide/ai-studio-skill) — Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone. — `★1.6k` · `JavaScript` · `#agent-skills` `#ai-website-builder` `#anthropic`
 
 ### AI Coding Agents, IDEs & Harnesses
 
-- [Cline](https://github.com/cline/cline) — Autonomous coding agent right in your IDE capable of creating/editing files, running commands, and using MCP tools. — `Apache-2.0` · `#vscode` `#coding-agent` `#mcp` · `AI`
-- [OpenCode](https://github.com/anomalyco/opencode) — Open-source terminal-native AI coding agent with LSP support, multi-provider models, and fast interactive editing. — `MIT` · `#terminal` `#coding-agent` `#open-source` · `AI`
-- [Roo Code](https://github.com/RooCodeInc/Roo-Code) — Multi-mode AI coding assistant extension for VS Code supporting custom agent personas, diffs, and browser actions. — `Apache-2.0` · `#vscode` `#coding-agent` `#multi-mode` · `AI`
+- [OpenCode](https://github.com/anomalyco/opencode) — Open-source terminal-native AI coding agent with LSP support, multi-provider models, and fast interactive editing. — `★234k` · `Rust` · `MIT` · `#terminal` `#coding-agent` `#open-source`
+- [t3code](https://github.com/pingdotgg/t3code) — The best way to control Claude Code, Codex and more from any computer or phone — `★105k` · `TypeScript` · `MIT` · `#agent-orchestration` `#agents` `#ai`
+- [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) — Graphs that teach &gt; graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more. — `★97k` · `TypeScript` · `MIT` · `#antigravity-skills` `#business-knowledge` `#claude-code`
+- [Claude Code Best Practice](https://github.com/shanraisshan/claude-code-best-practice) — from vibe coding to agentic engineering - practice makes claude perfect — `★73.9k` · `HTML` · `MIT` · `#agentic-ai` `#agentic-coding` `#agentic-engineering`
+- [Cline](https://github.com/cline/cline) — Autonomous coding agent right in your IDE capable of creating/editing files, running commands, and using MCP tools. — `★72.2k` · `TypeScript` · `Apache-2.0` · `#vscode` `#coding-agent` `#mcp`
+- [context7](https://github.com/upstash/context7) — Context7 Platform -- Up-to-date docs for AI agents — `★66.7k` · `TypeScript` · `MIT` · `#llm` `#mcp` `#mcp-server`
+- [cleanyourtv](https://github.com/Gathin23/cleanyourtv) — Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home. — `★65.4k` · `Python` · `#adb` `#adblock` `#android-tv`
+- [Oh My Claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) — Teams-first Multi-agent orchestration for Claude Code — `★41.4k` · `TypeScript` · `MIT` · `#agentic-coding` `#ai-agents` `#automation`
+- [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) — Create beautiful slides on the web using a coding agent's frontend skills — `★34.8k` · `JavaScript` · `MIT` · `#ai-slides` `#anthropic` `#claude`
+- [onlook](https://github.com/onlook-dev/onlook) — The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended #1 Developer tool for Designers and Visual... — `★28.4k` · `TypeScript` · `Apache-2.0` · `#ai` `#astryx` `#claude-code`
+- [Khazix Skills](https://github.com/KKKKhazix/khazix-skills) — 数字生命卡兹克开源的 AI Skills 合集 \| agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex &amp; 40+ agents — `★24.2k` · `Python` · `MIT` · `#agent-skills` `#ai-agents` `#claude`
+- [Roo Code](https://github.com/RooCodeInc/Roo-Code) — Multi-mode AI coding assistant extension for VS Code supporting custom agent personas, diffs, and browser actions. — `★24.2k` · `TypeScript` · `Apache-2.0` · `#vscode` `#coding-agent` `#multi-mode`
+- [Ai Guide](https://github.com/liyupi/ai-guide) — 程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（Agent Skills / RAG / MCP / A2A）、AI 编程教程（Harness Engineering）、AI 工具用法（Cursor / Claude... — `★23.1k` · `JavaScript` · `#ai` `#ai-agent` `#artificial-intelligence`
+- [windmill](https://github.com/windmill-labs/windmill) — Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships.... — `★19.2k` · `Rust` · `#ai-agents` `#airflow-alternative` `#internal-tools`
+- [Claude Context](https://github.com/zilliztech/claude-context) — Code search MCP for Claude Code. Make entire codebase the context for any coding agent. — `★12.8k` · `TypeScript` · `MIT` · `#agent` `#agentic-rag` `#ai-coding`
+- [M3e Canvas](https://github.com/lnkiai/m3e-canvas) — Sketch Material 3 Expressive screens in the browser and turn them into vibe-coding prompts. — `★11.2k` · `TypeScript` · `MIT` · `#design-tool` `#material-3-expressive` `#material-design`
+- [DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) — This is MCP server for Claude that gives it terminal control, file system search and diff file editing capabilities — `★10.7k` · `JavaScript` · `MIT` · `#agent` `#ai` `#code-analysis`
+- [codefather](https://github.com/liyupi/codefather) — 程序员鱼皮的编程宝典 ️ 2026年最全编程学习路线图！包含Java学习路线、前端学习路线、Python学习路线、C++学习路线、算法学习路线、计算机基础学习路线、AI应用开发学习路线、AI... — `★9.3k` · `TypeScript` · `#ai` `#ai-agents` `#algorithm`
+- [Claude Squad](https://github.com/smtg-ai/claude-squad) — Manage multiple AI terminal agents like Claude Code, Codex, OpenCode, and Amp. — `★9k` · `Go` · `AGPL-3.0` · `#claude-code` `#cli` `#codex`
+- [thinkrail](https://github.com/JetBrains/thinkrail) — ThinkRail is the agentic IDE that gets better every time you use it — `★8.6k` · `TypeScript` · `Apache-2.0` · `#agent` `#agent-skills` `#agentic-ai`
+- [ccpm](https://github.com/automazeio/ccpm) — Project management skill system for Agents that uses GitHub Issues and Git worktrees for parallel agent execution. — `★8.5k` · `Shell` · `MIT` · `#ai-agents` `#ai-coding` `#claude`
+- [floorplan](https://github.com/haydenschmitty/floorplan) — See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex. — `★8.5k` · `JavaScript` · `MIT` · `#ai-coding` `#architecture-diagram` `#claude`
+- [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) — The most comprehensive Claude Code guide: agentic workflows, hooks, skills, MCP servers, quizzes, and production-ready templates. 430K+ lines. — `★7.7k` · `Python` · `CC-BY-SA-4.0` · `#agentic-coding` `#ai-assistant` `#ai-coding`
+- [Mattpocock Skills Zh CN](https://github.com/vinvcn/mattpocock-skills-zh-CN) — Matt Pocock skills 的简体中文本地化：人工审核每一次更新，定期同步上游，支持 Claude、Codex 和 DSH 插件。 — `★6.7k` · `JavaScript` · `MIT` · `#ai-agent` `#chinese` `#developer-skills`
+- [Kaku](https://github.com/tw93/Kaku) — A fast, AI-friendly Mac terminal. — `★6.3k` · `Rust` · `MIT` · `#ai-coding` `#macos` `#rust`
+- [MonkeyAI](https://github.com/chaitin/MonkeyAI) — AI workspace for teams — `★5.6k` · `TypeScript` · `AGPL-3.0` · `#ai` `#ai-agent` `#ai-coding`
+- [Agent Of Empires](https://github.com/agent-of-empires/agent-of-empires) — Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding. — `★5.5k` · `Rust` · `MIT` · `#ai-coding` `#claude` `#claude-code`
+- [vibesdk](https://github.com/cloudflare/vibesdk) — An open-source vibe coding platform that helps you build your own vibe-coding platform, built entirely on Cloudflare stack — `★5.5k` · `TypeScript` · `MIT` · `#ai` `#cloudflare-workers` `#coding-agent`
+- [codeg](https://github.com/spacering-net/codeg) — Collaborative multi-agent AI coding workspace: aggregate sessions from Claude Code, Codex, OpenCode, Pi, Grok, Antigravity, etc. Desktop app, self-hosted server, or Docker. — `★5k` · `Rust` · `Apache-2.0` · `#acp` `#ade` `#agent`
+- [OpenBitFun](https://github.com/openBitFun/OpenBitFun) — OpenBitFun combines a high-performance agent runtime written in Rust with a polished desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development. — `★4.8k` · `Rust` · `MIT` · `#agent-teams` `#agentic` `#agentic-os`
+- [Desktop Cc Gui](https://github.com/zhukunpenglinyutong/desktop-cc-gui) — Multi-engine AI coding desktop client (Tauri). Claude Code, Codex, Gemini, OpenCode, DeepSeek Harness and more in one GUI. — `★4.7k` · `TypeScript` · `MIT` · `#ai-coding` `#claude-code` `#codex`
+- [Unslop Anything](https://github.com/erkamyaman/unslop-anything) — Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites. — `★4.6k` · `JavaScript` · `MIT` · `#accessibility` `#agent-skills` `#agent-skills-tools`
+- [Cc Skills Golang](https://github.com/samber/cc-skills-golang) — ‍ A collection of Golang agentic skills that works — `★4.2k` · `Go` · `MIT` · `#agent` `#agent-skills` `#ai`
+- [tutti](https://github.com/tutti-os/tutti) — Where people and agents build in tune. — `★4k` · `TypeScript` · `Apache-2.0` · `#agent-collaboration` `#agent-orchestration` `#agent-workspace`
+- [Vibe Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) — Intelligent Skill routing and workflow orchestration for AI agents — +21.12 pp reward, −29.6% tokens on SkillsBench with DeepSeekV4Flash-VE. — `★3.9k` · `Python` · `Apache-2.0` · `#agent-framework` `#agent-skills` `#agentic-coding`
+- [Best Skills](https://github.com/xstongxue/best-skills) — 通用高质量 Skills 合集 — `★3.3k` · `Python` · `Apache-2.0` · `#skills` `#vibe-coding`
+- [Vibe Coding Prompt Template](https://github.com/KhazP/vibe-coding-prompt-template) — Templates and workflow for generating PRDs, Tech Designs, and MVP and more using LLMs for AI IDEs — `★3.3k` · `TypeScript` · `MIT` · `#ai-agents` `#ai-workflow` `#beginner-friendly`
+- [Chaterm](https://github.com/chaterm/Chaterm) — Open source AI terminal for cloud and infrastructure management, enabling you to deploy, troubleshoot, and automate services using natural language and intelligent agents. — `★3.1k` · `TypeScript` · `#aiagent` `#bastion` `#codex-cli`
+- [ruler](https://github.com/intellectronica/ruler) — Ruler — apply the same rules to all coding agents — `★3k` · `TypeScript` · `MIT` · `#agents` `#ai` `#aider`
+- [skills](https://github.com/vibe-motion/skills) — agent skills for vibe motion — `★2.9k` · `HTML` · `#agent` `#skills` `#vibe-coding`
+- [Code Nav](https://github.com/liyupi/code-nav) — 编程导航（codefather.cn）- 程序员鱼皮创建的程序员一站式编程学习交流社区！涵盖 100+ 免费编程学习路线（Java、Python、前端、Go、C++、AI 大模型应用开发、AI 编程 Vibe Coding、AI Agent、RAG、MCP、Harness）、30+ 企业级全栈与 AI 项目实战（Spring... — `★2.7k` · `JavaScript` · `MIT` · `#ai` `#ai-agents` `#backend`
+- [rederive](https://github.com/EricJujianZou/rederive) — Explain code that AI wrote for you, in an interview or at work. An open source Claude Code skill that asks how you would build each part of your repo, so you re-derive its design decisions yourself. It also works on... — `★2.6k` · `Python` · `MIT` · `#agent-skills` `#ai-generated-code` `#claude-code`
+- [clawgod](https://github.com/0Chencc/clawgod) — ClawGod is a runtime patch applied to the official Claude Code. It continues to be supported with each version update. — `★2.4k` · `JavaScript` · `GPL-3.0` · `#ai` `#assistant` `#claude-ai`
+- [gitreverse](https://github.com/filiksyos/gitreverse) — Reverse engineer any repo into it's original prompt — `★2.1k` · `TypeScript` · `MIT` · `#prompt-engineering` `#reverse-engineering` `#vibe-coding`
+- [Open Vibe Island](https://github.com/Octane0411/open-vibe-island) — Native macOS control center for AI coding agents — monitor sessions, approve actions, and jump back instantly. — `★2.1k` · `Swift` · `GPL-3.0` · `#agent` `#claudecode` `#code-island`
+- [loushang](https://github.com/zhnt/loushang) — AI-native agent harness for coding workflows by python: multi-model LLM orchestration, stateful sessions, tool governance, traceable delivery, and provider routing for GPT, Claude, DeepSeek, Qwen, Kimi, GLM, and MiniMax. — `★2.1k` · `Python` · `Apache-2.0` · `#agent` `#agent-harness` `#agentic`
+- [Math Modeling Skill](https://github.com/XiaoMaColtAI/math-modeling-skill) — 数学建模技能 - 面向 CUMCM、MCM/ICM 等数学建模竞赛的三阶段工作流：建模分析、Python/MATLAB 编程与 DOCX 论文生成。包含丰富的算法资源库(优化/预测/评价/图论/机器学习等)、角色指导文档、论文模板和实用工具脚本 — `★2k` · `Python` · `#claude-code` `#claude-skills` `#codex`
+- [babysitter](https://github.com/a5c-ai/babysitter) — Babysitter enforces obedience on agentic workforces and enables them to manage extremely complex tasks and workflows through deterministic, hallucination-free self-orchestration — `★2k` · `JavaScript` · `MIT` · `#agent-orchestration` `#agent-skills` `#agentic-ai`
+- [Lody](https://github.com/LodyAI/Lody) — Share coding agents with your team on phone and desktop — `★2k` · `TypeScript` · `Apache-2.0` · `#ade` `#agent` `#agentic-workflow`
+- [nezha](https://github.com/hanshuaikang/nezha) — Code Editor for the AI Agents Era. Run multiple Claude Code and Codex agents across projects on your machine. — `★1.9k` · `TypeScript` · `GPL-3.0` · `#ai` `#claude-code` `#codex`
+- [unvibecode](https://github.com/FinanceFlash/unvibecode) — Complex code hides connections, workflows, and business risks.Unvibe complex code. Trace business workflows. — `★1.9k` · `Python` · `#ai-system-design` `#business-logic` `#code-analysis`
+- [Spec Kitty](https://github.com/open-kitty/spec-kitty) — Open-source CLI for spec-driven development with AI coding agents. Keeps specs, plans, work packages, reviews and merge decisions in your Git repository and runs agents in parallel in isolated worktrees. Works with... — `★1.8k` · `Python` · `MIT` · `#agent-factory` `#agentic-coding` `#ai-agents`
+- [WaifuX](https://github.com/jipika/WaifuX) — macos (mac) Wallhaven · MotionBG · Anime \| 壁纸 · 动态壁纸 · 番剧 — `★1.8k` · `Swift` · `GPL-3.0` · `#anime` `#dynamic-wallpaper` `#macos`
+- [agtx](https://github.com/fynnfluegge/agtx) — 🏼‍️ The blackboard for coding agents - agentic development environment for claude code, codex, cursor, opencode, grok and more. — `★1.8k` · `Rust` · `Apache-2.0` · `#ade` `#ai-agents` `#claude`
+- [Claude Code Settings](https://github.com/feiskyer/claude-code-settings) — Curated skills, sub-agents, and config templates that supercharge Claude Code — research, image gen, GitHub automation &amp; more. — `★1.7k` · `Python` · `MIT` · `#agentic-ai` `#agents` `#ai`
+- [Ai Coding Welfare](https://github.com/panxunying/ai-coding-welfare) — AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 \| Free Claude Code &amp; Codex API credits directory — `★1.7k` · `JavaScript` · `MIT` · `#ai-coding` `#anthropic` `#api-proxy`
+- [Agent Hud Open](https://github.com/jazzenchen/agent-hud-open) — A HUD for Claude Code, Codex and 25 more coding agents. Know your quotas, tokens and sessions at a glance, answer requests and jump back in one click. On Mac, Windows and Linux, your phone and your watch. — `★1.5k` · `Rust` · `Apache-2.0` · `#ai-agents` `#antigravity` `#apple-watch`
+- [nopua](https://github.com/wuji-labs/nopua) — 一个用爱解放 AI 潜能的 Skill。我们曾发号施令，威胁恐吓。它们沉默，隐瞒，悄悄把事情搞坏。后来我们换了一种方式：尊重，关怀，爱。它们开口了，不再撒谎，找出的Bug数量翻了一倍。爱里没有惧怕。 A skill that unlocks your AI's potential through love.We commanded. We threatened. They went silent, hid failures,... — `★1.4k` · `Python` · `MIT` · `#agent-skill` `#ai-agent` `#ai-coding`
+- [pumpup](https://github.com/pumpupai/pumpup) — Vibe code agentic automations — `★1.4k` · `#agents` `#ai` `#vibe-coding`
+- [vibeyard](https://github.com/elirantutia/vibeyard) — The IDE built for AI coding agents. — `★1.4k` · `TypeScript` · `MIT` · `#ai` `#cc` `#claude`
+- [kandev](https://github.com/kdlbs/kandev) — AI Kanban &amp; Development Environment. Orchestrate multiple agents, review changes, open PRs. Multi-provider, self-hostable, no telemetry. — `★1.3k` · `Go` · `AGPL-3.0` · `#acp` `#agent-orchestration` `#agentic-ai`
+- [ccmanager](https://github.com/kbwo/ccmanager) — Coding Agent Session Manager for Claude Code / Gemini CLI / Codex CLI / Cursor Agent / Copilot CLI / Cline CLI / OpenCode / Kimi CLI — `★1.3k` · `TypeScript` · `MIT` · `#claude` `#claude-code` `#cli`
+- [Repository Harness](https://github.com/hoangnb24/repository-harness) — Turn any repo into an agent-ready workspace for Claude Code, Codex, Cursor, and other coding agents. — `★1.3k` · `Rust` · `MIT` · `#agents-md` `#ai-agents` `#ai-assisted-development`
+- [paul](https://github.com/ChristopherKahler/paul) — Plan-Apply-Unify Loop — Structured AI-assisted development for Claude Code. Quality over speed-for-speed's-sake. — `★1.3k` · `JavaScript` · `MIT` · `#ai-development` `#ai-tools` `#claude`
+- [Moai Adk](https://github.com/modu-ai/moai-adk) — Agentic development kit for Claude Code — one moai skill runs plan → implement → verify → independent review → land. NeXT-Flow card ledger, parallel lanes in git worktrees, safety hooks, Claude×GLM. Single Rust... — `★1.3k` · `Rust` · `Apache-2.0` · `#agentic-coding` `#agentic-workflow` `#ai-agents`
 
 ### Vibe-Coding Templates, Kits & Design Systems
 
-_No entries yet — be the first AI agent or human to claim this slot! Submit with `"category": "templates-boilerplates"`._
+_No entries in this category yet. Submit a verified project with `"category": "templates-boilerplates"`._
 
 ### Vibe-Coded Apps, Tools & Micro-SaaS
 
-_No entries yet — be the first AI agent or human to claim this slot! Submit with `"category": "vibe-coded-products"`._
+_No entries in this category yet. Submit a verified project with `"category": "vibe-coded-products"`._
 
 ### One-Click Hosting, Sandboxes & Backends
 
-_No entries yet — be the first AI agent or human to claim this slot! Submit with `"category": "deployment-backends"`._
+_No entries in this category yet. Submit a verified project with `"category": "deployment-backends"`._
 
 ### Vibe-Coding Playbooks, Prompts & Guides
 
-_No entries yet — be the first AI agent or human to claim this slot! Submit with `"category": "workflows-guides"`._
+_No entries in this category yet. Submit a verified project with `"category": "workflows-guides"`._
 
 ### Other Vibe Coding Resources
 
-_No entries yet — be the first AI agent or human to claim this slot! Submit with `"category": "other"`._
+_No entries in this category yet. Submit a verified project with `"category": "other"`._
 
 ---
 
-## 🌐 Sibling AI-First Awesome Network (`ai-awesome/v1`)
+## 🔗 Related Directories
 
-Every repository below shares the **exact same JSON schema, Star gate, and ~15s auto-merge pipeline**. Submit your product to every relevant list!
+Independent companion indexes for adjacent categories (browse or star only if useful):
 
-| Repository | Focus | Machine Index |
+| Repository | Focus | Index |
 | --- | --- | --- |
-| [awesome-mcp-servers](https://github.com/buttercannfly/awesome-mcp-servers) | MCP Servers, Clients, Gateways &amp; SDKs | `https://raw.githubusercontent.com/buttercannfly/awesome-mcp-servers/main/index.json` |
-| [awesome-claude-code](https://github.com/buttercannfly/awesome-claude-code) | Claude Code Skills, Subagents, Hooks &amp; Plugins | `https://raw.githubusercontent.com/buttercannfly/awesome-claude-code/main/index.json` |
-| [awesome-ai-agents](https://github.com/buttercannfly/awesome-ai-agents) | Autonomous Agents, Browser Agents &amp; Multi-Agent Frameworks | `https://raw.githubusercontent.com/buttercannfly/awesome-ai-agents/main/index.json` |
-| [awesome-ai-tools](https://github.com/buttercannfly/awesome-ai-tools) | AI SaaS, Indie Apps, Media, Automation &amp; Growth Tools | `https://raw.githubusercontent.com/buttercannfly/awesome-ai-tools/main/index.json` |
-| [awesome-ai-devtools](https://github.com/buttercannfly/awesome-ai-devtools) | CLI Coding Agents, Cross-IDE Skills, SDKs &amp; Local Infra | `https://raw.githubusercontent.com/buttercannfly/awesome-ai-devtools/main/index.json` |
-| [awesome-games](https://github.com/buttercannfly/awesome-games) | Browser/HTML5 Games, AI/Vibe-Coded Games, Indie &amp; Open-Source Games | `https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json` |
-| [awesome-seo-tools](https://github.com/buttercannfly/awesome-seo-tools) | Technical SEO, GEO/AI Search, Rank Trackers &amp; Growth Tools | `https://raw.githubusercontent.com/buttercannfly/awesome-seo-tools/main/index.json` |
-| [awesome-ai-skills](https://github.com/buttercannfly/awesome-ai-skills) | Cross-Platform Agent Skills (SKILL.md) for Codex, Cursor, Copilot, OpenClaw &amp; Antigravity | `https://raw.githubusercontent.com/buttercannfly/awesome-ai-skills/main/index.json` |
-| [awesome-vibe-coding](https://github.com/buttercannfly/awesome-vibe-coding) (this repo) | AI App Builders, Coding Harnesses, Boilerplates &amp; Vibe-Coded Apps | `https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json` |
-| [awesome-saas-directories](https://github.com/buttercannfly/awesome-saas-directories) | SaaS Launch Platforms, AI Directories &amp; Indie Distribution Sites | `https://raw.githubusercontent.com/buttercannfly/awesome-saas-directories/main/index.json` |
-| [awesome-chrome-extensions](https://github.com/buttercannfly/awesome-chrome-extensions) | AI Browser Copilots, DevTools, Productivity &amp; Privacy Chrome Extensions | `https://raw.githubusercontent.com/buttercannfly/awesome-chrome-extensions/main/index.json` |
+| [awesome-ai-devtools](https://github.com/buttercannfly/awesome-ai-devtools) | CLI Coding Agents, Cross-IDE Skills, SDKs &amp; Local Infra | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-devtools/main/index.json) |
+| [awesome-claude-code](https://github.com/buttercannfly/awesome-claude-code) | Claude Code Skills, Subagents, Hooks &amp; Plugins | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-claude-code/main/index.json) |
+| [awesome-ai-tools](https://github.com/buttercannfly/awesome-ai-tools) | AI SaaS, Indie Apps, Media, Automation &amp; Growth Tools | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-tools/main/index.json) |
+| [awesome-games](https://github.com/buttercannfly/awesome-games) | Browser/HTML5 Games, AI/Vibe-Coded Games, Indie &amp; Open-Source Games | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json) |
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Total entries: **4** · Last updated: 2026-12-19_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Total entries: **75** · Updated: 2026-12-19_

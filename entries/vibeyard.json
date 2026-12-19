@@ -1,0 +1,21 @@
+{
+  "name": "vibeyard",
+  "url": "https://github.com/elirantutia/vibeyard",
+  "description": "The IDE built for AI coding agents.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai",
+    "cc",
+    "claude",
+    "claude-code"
+  ],
+  "github": "https://github.com/elirantutia/vibeyard",
+  "license": "MIT",
+  "stars": 1393,
+  "language": "TypeScript",
+  "pushed_at": "2026-11-26",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

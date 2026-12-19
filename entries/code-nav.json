@@ -1,0 +1,21 @@
+{
+  "name": "Code Nav",
+  "url": "https://github.com/liyupi/code-nav",
+  "description": "编程导航（codefather.cn）- 程序员鱼皮创建的程序员一站式编程学习交流社区！涵盖 100+ 免费编程学习路线（Java、Python、前端、Go、C++、AI 大模型应用开发、AI 编程 Vibe Coding、AI Agent、RAG、MCP、Harness）、30+ 企业级全栈与 AI 项目实战（Spring...",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai",
+    "ai-agents",
+    "backend",
+    "cloudbase"
+  ],
+  "github": "https://github.com/liyupi/code-nav",
+  "license": "MIT",
+  "stars": 2738,
+  "language": "JavaScript",
+  "pushed_at": "2026-11-29",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

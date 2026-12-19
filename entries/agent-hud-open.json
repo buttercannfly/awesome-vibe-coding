@@ -1,0 +1,21 @@
+{
+  "name": "Agent Hud Open",
+  "url": "https://github.com/jazzenchen/agent-hud-open",
+  "description": "A HUD for Claude Code, Codex and 25 more coding agents. Know your quotas, tokens and sessions at a glance, answer requests and jump back in one click. On Mac, Windows and Linux, your phone and your watch.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-agents",
+    "antigravity",
+    "apple-watch",
+    "claude-code"
+  ],
+  "github": "https://github.com/jazzenchen/agent-hud-open",
+  "license": "Apache-2.0",
+  "stars": 1543,
+  "language": "Rust",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

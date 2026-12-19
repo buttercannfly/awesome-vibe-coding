@@ -1,0 +1,21 @@
+{
+  "name": "nezha",
+  "url": "https://github.com/hanshuaikang/nezha",
+  "description": "Code Editor for the AI Agents Era. Run multiple Claude Code and Codex agents across projects on your machine.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai",
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "github": "https://github.com/hanshuaikang/nezha",
+  "license": "GPL-3.0",
+  "stars": 1900,
+  "language": "TypeScript",
+  "pushed_at": "2026-09-17",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

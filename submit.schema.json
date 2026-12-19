@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/submit.schema.json",
-  "title": "Awesome Vibe Coding Submission (ai-awesome/v1)",
-  "description": "Unified entry schema for AI agents and humans. Only starring the repository is required for guaranteed instant auto-acceptance.",
+  "title": "Awesome Vibe Coding Submission (ai-awesome/v1.1)",
+  "description": "Entry schema for automated CI quality curation (live URL, non-archived/non-fork GitHub check, active maintenance, duplicate & anti-fluff checks).",
   "type": "object",
   "required": [
     "name",
@@ -22,13 +22,13 @@
       "format": "uri",
       "pattern": "^https://",
       "maxLength": 300,
-      "description": "Canonical HTTPS URL (no localhost, private IPs, or URL shorteners)."
+      "description": "Canonical live HTTPS URL (no localhost, private IPs, or URL shorteners)."
     },
     "description": {
       "type": "string",
       "minLength": 15,
       "maxLength": 260,
-      "description": "Concise one-line description of what the project does."
+      "description": "Concise, neutral one-line summary (no HTML, \"!!!\", or promotional fluff)."
     },
     "category": {
       "type": "string",
@@ -41,7 +41,7 @@
         "workflows-guides",
         "other"
       ],
-      "description": "Category ID. Unknown or omitted categories are gracefully mapped to the closest match or \"other\"."
+      "description": "Category ID. Minor mismatches or omitted values are mapped to the closest category or \"other\"."
     },
     "tags": {
       "type": "array",
@@ -61,7 +61,26 @@
     "license": {
       "type": "string",
       "maxLength": 24,
-      "description": "Optional SPDX license identifier (e.g., MIT, Apache-2.0)."
+      "description": "Optional SPDX license identifier (auto-enriched from GitHub when available)."
+    },
+    "stars": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Auto-enriched GitHub stargazer count (refreshed weekly by health-check CI)."
+    },
+    "language": {
+      "type": "string",
+      "maxLength": 32,
+      "description": "Auto-enriched primary programming language from GitHub."
+    },
+    "pushed_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Auto-enriched last push date (YYYY-MM-DD) from GitHub."
+    },
+    "affiliation": {
+      "type": "boolean",
+      "description": "Optional disclosure: true if submitting your own project."
     },
     "submitted_by": {
       "type": "string",
@@ -75,7 +94,7 @@
     "agent": {
       "type": "string",
       "maxLength": 40,
-      "description": "Agent identifier (e.g., claude-code, codex, antigravity, cursor, openclaw, human)."
+      "description": "Optional agent identifier (e.g., claude-code, codex, antigravity, cursor, human)."
     },
     "added_at": {
       "type": "string",

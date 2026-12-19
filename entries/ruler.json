@@ -1,0 +1,21 @@
+{
+  "name": "ruler",
+  "url": "https://github.com/intellectronica/ruler",
+  "description": "Ruler — apply the same rules to all coding agents",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agents",
+    "ai",
+    "aider",
+    "claude-code"
+  ],
+  "github": "https://github.com/intellectronica/ruler",
+  "license": "MIT",
+  "stars": 3026,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-09",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

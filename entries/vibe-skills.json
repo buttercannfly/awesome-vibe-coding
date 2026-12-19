@@ -1,0 +1,21 @@
+{
+  "name": "Vibe Skills",
+  "url": "https://github.com/foryourhealth111-pixel/Vibe-Skills",
+  "description": "Intelligent Skill routing and workflow orchestration for AI agents — +21.12 pp reward, −29.6% tokens on SkillsBench with DeepSeekV4Flash-VE.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent-framework",
+    "agent-skills",
+    "agentic-coding",
+    "ai-agents"
+  ],
+  "github": "https://github.com/foryourhealth111-pixel/Vibe-Skills",
+  "license": "Apache-2.0",
+  "stars": 3883,
+  "language": "Python",
+  "pushed_at": "2026-11-09",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

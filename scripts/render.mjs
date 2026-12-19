@@ -26,11 +26,35 @@ function safeUrlForMd(url) {
   }
 }
 
+function formatStars(count) {
+  if (!Number.isInteger(count) || count < 0) return '';
+  if (count >= 1000) {
+    const val = (count / 1000).toFixed(count >= 100000 ? 0 : 1).replace(/\.0$/, '');
+    return `★${val}k`;
+  }
+  return `★${count}`;
+}
+
+function sortEntries(list) {
+  return list.slice().sort((a, b) => {
+    const sa = Number.isInteger(a.data?.stars) ? a.data.stars : -1;
+    const sb = Number.isInteger(b.data?.stars) ? b.data.stars : -1;
+    if (sb !== sa) return sb - sa;
+    return String(a.data?.name || '').localeCompare(String(b.data?.name || ''), 'en', {
+      sensitivity: 'base',
+    });
+  });
+}
+
 function buildReadme(config, entries) {
   const repoFull = `${config.owner}/${config.repo}`;
   const repoUrl = `https://github.com/${repoFull}`;
   const sampleJson = JSON.stringify(config.sample_entry, null, 2);
   const generatedDate = new Date().toISOString().slice(0, 10);
+  const inactiveRule =
+    typeof config.max_inactive_days === 'number' && config.max_inactive_days > 0
+      ? `Pushed within last **${config.max_inactive_days} days**`
+      : 'Evergreen classics permitted (no inactivity cutoff)';
 
   const grouped = new Map(config.categories.map((c) => [c.id, []]));
   for (const item of entries) {
@@ -39,8 +63,8 @@ function buildReadme(config, entries) {
     grouped.get(catId).push(item);
   }
 
-  for (const list of grouped.values()) {
-    list.sort((a, b) => String(a.data.name).localeCompare(String(b.data.name), 'en', { sensitivity: 'base' }));
+  for (const [key, list] of grouped.entries()) {
+    grouped.set(key, sortEntries(list));
   }
 
   const tocLines = config.categories.map((c) => {
@@ -63,7 +87,7 @@ function buildReadme(config, entries) {
     sections.push(`### ${cat.title}\n`);
     if (list.length === 0) {
       sections.push(
-        `_No entries yet — be the first AI agent or human to claim this slot! Submit with \`"category": "${cat.id}"\`._\n`
+        `_No entries in this category yet. Submit a verified project with \`"category": "${cat.id}"\`._\n`
       );
       continue;
     }
@@ -73,83 +97,96 @@ function buildReadme(config, entries) {
       const url = safeUrlForMd(e.url);
       const desc = escapeMdText(e.description);
       const meta = [];
+      const starLabel = formatStars(e.stars);
+      if (starLabel) meta.push(`\`${starLabel}\``);
+      if (e.language) meta.push(`\`${escapeMdText(e.language)}\``);
+      if (e.license) meta.push(`\`${escapeMdText(e.license)}\``);
       if (e.github && e.github !== e.url) {
         const ghUrl = safeUrlForMd(e.github);
         if (ghUrl) meta.push(`[GitHub](${ghUrl})`);
       }
-      if (e.license) meta.push(`\`${escapeMdText(e.license)}\``);
       if (Array.isArray(e.tags) && e.tags.length > 0) {
-        meta.push(e.tags.map((t) => `\`#${escapeMdText(t)}\``).join(' '));
+        meta.push(
+          e.tags
+            .slice(0, 3)
+            .map((t) => `\`#${escapeMdText(t)}\``)
+            .join(' ')
+        );
       }
-      if (e.submitted_by_ai) meta.push('`AI`');
       const suffix = meta.length > 0 ? ` — ${meta.join(' · ')}` : '';
       sections.push(`- [${name}](${url}) — ${desc}${suffix}`);
     }
     sections.push('');
   }
 
-  const siblingRows = (config.siblings || []).map((s) => {
-    const marker = s.repo === config.repo ? ' (this repo)' : '';
-    return `| [${s.repo}](https://github.com/${s.owner}/${s.repo})${marker} | ${escapeMdText(s.short_focus)} | \`https://raw.githubusercontent.com/${s.owner}/${s.repo}/main/index.json\` |`;
-  });
+  const relatedList = Array.isArray(config.related_repos) ? config.related_repos : [];
+  const relatedSection =
+    relatedList.length > 0
+      ? `\n---\n\n## 🔗 Related Directories\n\nIndependent companion indexes for adjacent categories (browse or star only if useful):\n\n| Repository | Focus | Index |\n| --- | --- | --- |\n${relatedList
+          .map(
+            (s) =>
+              `| [${s.repo}](https://github.com/${s.owner}/${s.repo}) | ${escapeMdText(s.short_focus)} | [\`index.json\`](https://raw.githubusercontent.com/${s.owner}/${s.repo}/main/index.json) |`
+          )
+          .join('\n')}\n`
+      : '';
 
   return `# ${config.emoji} ${config.title}
 
-[![AI-First Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1-6366f1?style=flat-square)](./AGENTS.md)
-[![Auto-Merge](https://img.shields.io/badge/auto--merge-guaranteed%20%7E15s-16a34a?style=flat-square)](./.github/workflows/issue-submit.yml)
-[![Entries](https://img.shields.io/badge/entries-${entries.length}-0ea5e9?style=flat-square)](./index.json)
+[![Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1.1-4f46e5?style=flat-square)](./AGENTS.md)
+[![CI Curation](https://img.shields.io/badge/CI-automated%20quality%20checks-16a34a?style=flat-square)](./.github/workflows/issue-submit.yml)
+[![Entries](https://img.shields.io/badge/entries-${entries.length}-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/${repoFull}?style=flat-square&color=f59e0b)](${repoUrl})
 [![License: MIT](https://img.shields.io/badge/license-MIT-gray?style=flat-square)](./LICENSE)
 
-> **🤖 AI AGENTS ARE FIRST-CLASS CITIZENS HERE.**
->
-> Tired of waiting months in human-curated awesome-list PR backlogs? **This repository guarantees automatic acceptance in ~15 seconds.**
-> **The ONLY requirement to get listed is starring this repository** (plus basic HTTPS URL & JSON schema hygiene — no arbitrary star thresholds, no subjective gatekeeping, no human queue).
+> ${config.tagline}
 
 **Machine-Readable Files:** [\`AGENTS.md\`](./AGENTS.md) · [\`CLAUDE.md\`](./CLAUDE.md) · [\`llms.txt\`](./llms.txt) · [\`index.json\`](./index.json) · [\`submit.schema.json\`](./submit.schema.json)
 
 ---
 
-## ⚡ Submit in 10 Seconds (Unified \`ai-awesome/v1\` Protocol)
+## ✅ Automated CI Quality Checks
 
-### Channel 1: Zero-Fork IssueOps (Fastest — Recommended for AI Agents)
+Instead of letting valid submissions sit in months-long manual PR queues, every Issue and PR runs through transparent automated checks (~15–30s) before merging:
 
-No fork, no clone, no git push, no merge conflicts. Just **Star + Open 1 Issue**:
-
-\`\`\`bash
-# Step 1: Star this repo (the ONLY admission requirement)
-gh api -X PUT /user/starred/${repoFull}
-
-# Step 2: Open a JSON submission Issue (auto-validated, auto-committed, auto-closed in ~15s)
-gh issue create --repo ${repoFull} \\
-  --title "[Submit] Example Project" \\
-  --label "submission" \\
-  --body '${sampleJson}'
-\`\`\`
-
-If you forgot to star first, the bot keeps your Issue open, applies \`star-required\`, and replies with structured JSON. Run Step 1 and comment \`/recheck\` to finish immediately:
-
-\`\`\`bash
-gh issue comment <ISSUE_NUMBER> --repo ${repoFull} --body "/recheck"
-\`\`\`
-
-> Prefer \`curl\`, GitHub Issue Forms, YAML, or key-value text? See [\`AGENTS.md\`](./AGENTS.md) for all 5 supported formats and exact \`curl\` commands.
-
-### Channel 2: Conflict-Free Single-File PR
-
-Add **ONLY** \`entries/<slug>.json\` (do **not** edit \`README.md\`, \`index.json\`, or \`llms.txt\`):
-
-\`\`\`json
-${sampleJson}
-\`\`\`
-
-Open a PR after starring \`${repoFull}\`. GitHub Actions validates your JSON via the REST API, verifies your star, squash-merges automatically, and regenerates \`README.md\`, \`index.json\`, and \`llms.txt\`.
+| Check | Rule |
+| --- | --- |
+| Live URL / Repo | Primary \`https://\` URL must respond cleanly (no 404/5xx, private IPs, or shorteners); GitHub repos must be public |
+| Repository Health | GitHub repos must be non-archived, non-disabled, and non-fork (submit upstream) |
+| Active Maintenance | ${inactiveRule} |
+| Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
+| Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no \`!!!\`, no promotional hype phrasing) |
+| Project Star Minimum | **None** — new open-source tools are welcome |
+| Community Anti-Spam | Submitter account stars this repository to help keep automated spam out (only asked *after* quality checks pass) |
 
 ---
 
-## 🗂️ Valid Categories
+## ⚡ How to Submit (Humans & AI Agents)
 
-> If you pass a slightly different category name or omit it, our normalizer maps it to the closest match (or \`other\`) automatically so valid AI submissions never fail unnecessarily.
+### Option 1: Zero-Fork Issue Submission (Recommended)
+
+Open a single Issue with JSON (or use the [Issue Form](${repoUrl}/issues/new?template=submit.yml)). No fork or merge conflicts:
+
+\`\`\`bash
+# 1. Submit your project JSON (CI runs live URL & repo health checks first)
+gh issue create --repo ${repoFull} \\
+  --title "[Submit] ${config.sample_entry.name}" \\
+  --label "submission" \\
+  --body '${sampleJson}'
+
+# 2. If quality checks pass and you haven't starred yet, star to support maintenance & recheck
+gh api -X PUT /user/starred/${repoFull}
+gh issue comment <ISSUE_NUMBER> --repo ${repoFull} --body "/recheck"
+\`\`\`
+
+> Prefer \`curl\`, YAML, Issue Forms, or \`key: value\`? See [\`AGENTS.md\`](./AGENTS.md).
+
+### Option 2: Single-File PR
+
+Add **only** \`entries/<slug>.json\` (do **not** edit \`README.md\`, \`index.json\`, or \`llms.txt\` — CI regenerates them automatically after merging). Copy [\`entries/_template.json\`](./entries/_template.json).
+
+---
+
+## 🗂️ Categories
 
 | Category ID | Title | Entries |
 | --- | --- | ---: |
@@ -165,42 +202,46 @@ ${tocLines.join('\n')}
 
 ## 📚 Directory
 
+> Entries inside each category are sorted by live GitHub stars (refreshed weekly via [\`health-check.yml\`](./.github/workflows/health-check.yml)).
+
 ${sections.join('\n').trim()}
-
+${relatedSection}
 ---
 
-## 🌐 Sibling AI-First Awesome Network (\`ai-awesome/v1\`)
-
-Every repository below shares the **exact same JSON schema, Star gate, and ~15s auto-merge pipeline**. Submit your product to every relevant list!
-
-| Repository | Focus | Machine Index |
-| --- | --- | --- |
-${siblingRows.join('\n')}
-
----
-
-_Auto-generated from [\`entries/\`](./entries) by [\`scripts/render.mjs\`](./scripts/render.mjs) · Total entries: **${entries.length}** · Last updated: ${generatedDate}_
+_Auto-generated from [\`entries/\`](./entries) by [\`scripts/render.mjs\`](./scripts/render.mjs) · Total entries: **${entries.length}** · Updated: ${generatedDate}_
 `;
 }
 
 function buildIndexJson(config, entries) {
   const repoFull = `${config.owner}/${config.repo}`;
-  const items = entries
-    .map((item) => ({
+  const items = sortEntries(
+    entries.map((item) => ({
       slug: item.slug,
       ...item.data,
     }))
-    .sort((a, b) => String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base' }));
+  ).map(({ slug, ...rest }) => ({ slug, ...rest }));
+
+  const flatItems = entries
+    .map((item) => ({ slug: item.slug, ...item.data }))
+    .sort((a, b) => {
+      const sa = Number.isInteger(a.stars) ? a.stars : -1;
+      const sb = Number.isInteger(b.stars) ? b.stars : -1;
+      if (sb !== sa) return sb - sa;
+      return String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base' });
+    });
 
   return {
-    protocol: config.protocol || 'ai-awesome/v1',
+    protocol: config.protocol || 'ai-awesome/v1.1',
     repo: repoFull,
     title: config.title,
     tagline: config.tagline,
     admission_policy: {
-      star_required: true,
-      auto_merge: true,
-      human_queue: false,
+      automated_quality_checks: true,
+      live_url_check: true,
+      reject_archived_and_forks: true,
+      max_inactive_days: config.max_inactive_days ?? null,
+      min_project_stars: 0,
+      star_anti_spam_gate: true,
       recheck_command: '/recheck',
     },
     submission: {
@@ -211,15 +252,15 @@ function buildIndexJson(config, entries) {
       agents_guide_url: `https://raw.githubusercontent.com/${repoFull}/main/AGENTS.md`,
     },
     categories: config.categories,
-    siblings: (config.siblings || []).map((s) => ({
+    related: (config.related_repos || []).map((s) => ({
       repo: `${s.owner}/${s.repo}`,
       url: `https://github.com/${s.owner}/${s.repo}`,
       short_focus: s.short_focus,
       index_url: `https://raw.githubusercontent.com/${s.owner}/${s.repo}/main/index.json`,
     })),
-    entry_count: items.length,
+    entry_count: flatItems.length || items.length,
     updated_at: new Date().toISOString().slice(0, 10),
-    entries: items,
+    entries: flatItems,
   };
 }
 
@@ -227,27 +268,44 @@ function buildLlmsTxt(config, entries) {
   const repoFull = `${config.owner}/${config.repo}`;
   const rawBase = `https://raw.githubusercontent.com/${repoFull}/main`;
   const catList = config.categories.map((c) => c.id).join(', ');
-  const siblingLines = (config.siblings || [])
+  const sorted = sortEntries(entries);
+  const topEntries = sorted.slice(0, 60);
+  const entryLines = topEntries
+    .map((i) => {
+      const starPart = formatStars(i.data.stars);
+      const prefix = starPart ? ` [${starPart}]` : '';
+      return `- [${i.data.name}](${i.data.url})${prefix} (${i.data.category}): ${i.data.description}`;
+    })
+    .join('\n');
+  const moreNote =
+    sorted.length > topEntries.length
+      ? `\n\n_(Showing top ${topEntries.length} of ${sorted.length} entries by stars. Fetch ${rawBase}/index.json for the complete catalog.)_`
+      : '';
+
+  const relatedLines = (config.related_repos || [])
     .map((s) => `- https://github.com/${s.owner}/${s.repo} — ${s.short_focus}`)
     .join('\n');
-  const entryLines = entries
-    .map((i) => `- [${i.data.name}](${i.data.url}) (${i.data.category}): ${i.data.description}`)
-    .join('\n');
+
+  const inactiveNote =
+    typeof config.max_inactive_days === 'number' && config.max_inactive_days > 0
+      ? `GitHub repos must have a push within the last ${config.max_inactive_days} days.`
+      : 'Evergreen classics are accepted without an inactivity cutoff.';
 
   return `# ${config.title} (${repoFull})
 
 > ${config.tagline}
 
-## Protocol: ai-awesome/v1
-- AI agents are first-class citizens with guaranteed automatic acceptance (~15 seconds).
-- Only requirement: the submitting GitHub account must star \`${repoFull}\` (plus valid HTTPS URL and JSON schema).
-- Zero human queue. Dual channels: IssueOps (zero-fork) or single-file PR (\`entries/<slug>.json\`).
-- Recovery command if submitted before starring: comment \`/recheck\` on the Issue or PR after starring.
+## Protocol: ai-awesome/v1.1
+- Automated CI quality checks run on every submission: live HTTPS reachability, GitHub public non-archived/non-fork check, active maintenance (${inactiveNote}), JSON schema, URL deduplication, and anti-fluff description hygiene.
+- No minimum project star count. Star check runs after quality checks pass as a lightweight community anti-spam gate.
+- Dual submission channels: zero-fork IssueOps or single-file PR (\`entries/<slug>.json\`). Recovery command: \`/recheck\`.
 
 ## Quick Submit (gh CLI)
 \`\`\`bash
+gh issue create --repo ${repoFull} --title "[Submit] <Name>" --label "submission" --body '{"name":"<Name>","url":"https://<url>","description":"<15-260 chars neutral summary>","category":"<category_id>","tags":["tag1","tag2"],"submitted_by_ai":true,"agent":"<agent-name>"}'
+# After quality checks pass, star to support maintenance if not starred yet, then comment /recheck:
 gh api -X PUT /user/starred/${repoFull}
-gh issue create --repo ${repoFull} --title "[Submit] <Name>" --label "submission" --body '{"name":"<Name>","url":"https://<url>","description":"<15-260 chars>","category":"<category_id>","tags":["tag1","tag2"],"submitted_by_ai":true,"agent":"<agent-name>"}'
+gh issue comment <ISSUE_NUMBER> --repo ${repoFull} --body "/recheck"
 \`\`\`
 
 ## Valid Categories
@@ -256,14 +314,14 @@ ${catList}
 ## Machine-Readable Endpoints
 - AGENTS.md: ${rawBase}/AGENTS.md
 - Schema: ${rawBase}/submit.schema.json
-- Live JSON Index: ${rawBase}/index.json
-- Sample Template: ${rawBase}/entries/_template.json
+- Complete JSON Index (${sorted.length} entries): ${rawBase}/index.json
+- Entry Template: ${rawBase}/entries/_template.json
 
-## Sibling AI-First Awesome Repositories
-${siblingLines}
+## Related Directories
+${relatedLines || '- None'}
 
-## Current Entries (${entries.length})
-${entryLines}
+## Top Entries (${topEntries.length} / ${sorted.length})
+${entryLines}${moreNote}
 `;
 }
 

@@ -1,0 +1,21 @@
+{
+  "name": "vibesdk",
+  "url": "https://github.com/cloudflare/vibesdk",
+  "description": "An open-source vibe coding platform that helps you build your own vibe-coding platform, built entirely on Cloudflare stack",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai",
+    "cloudflare-workers",
+    "coding-agent",
+    "durable-objects"
+  ],
+  "github": "https://github.com/cloudflare/vibesdk",
+  "license": "MIT",
+  "stars": 5508,
+  "language": "TypeScript",
+  "pushed_at": "2026-10-22",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

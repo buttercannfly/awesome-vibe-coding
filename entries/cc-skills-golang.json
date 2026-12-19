@@ -1,0 +1,21 @@
+{
+  "name": "Cc Skills Golang",
+  "url": "https://github.com/samber/cc-skills-golang",
+  "description": "‍ A collection of Golang agentic skills that works",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent",
+    "agent-skills",
+    "ai",
+    "antigravity"
+  ],
+  "github": "https://github.com/samber/cc-skills-golang",
+  "license": "MIT",
+  "stars": 4171,
+  "language": "Go",
+  "pushed_at": "2026-12-01",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

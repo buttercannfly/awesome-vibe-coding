@@ -1,0 +1,20 @@
+{
+  "name": "Ai Guide",
+  "url": "https://github.com/liyupi/ai-guide",
+  "description": "程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（Agent Skills / RAG / MCP / A2A）、AI 编程教程（Harness Engineering）、AI 工具用法（Cursor / Claude...",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai",
+    "ai-agent",
+    "artificial-intelligence",
+    "chatgpt"
+  ],
+  "github": "https://github.com/liyupi/ai-guide",
+  "stars": 23056,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

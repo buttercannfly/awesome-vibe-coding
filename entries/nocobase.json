@@ -1,0 +1,20 @@
+{
+  "name": "nocobase",
+  "url": "https://github.com/nocobase/nocobase",
+  "description": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.",
+  "category": "ai-app-builders",
+  "tags": [
+    "admin-dashboard",
+    "agent-harness",
+    "agent-orchestration",
+    "ai-governance"
+  ],
+  "github": "https://github.com/nocobase/nocobase",
+  "stars": 25310,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

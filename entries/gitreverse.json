@@ -1,0 +1,20 @@
+{
+  "name": "gitreverse",
+  "url": "https://github.com/filiksyos/gitreverse",
+  "description": "Reverse engineer any repo into it's original prompt",
+  "category": "coding-agents-ides",
+  "tags": [
+    "prompt-engineering",
+    "reverse-engineering",
+    "vibe-coding"
+  ],
+  "github": "https://github.com/filiksyos/gitreverse",
+  "license": "MIT",
+  "stars": 2129,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-15",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

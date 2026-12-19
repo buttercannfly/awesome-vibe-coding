@@ -1,0 +1,19 @@
+{
+  "name": "Best Skills",
+  "url": "https://github.com/xstongxue/best-skills",
+  "description": "通用高质量 Skills 合集",
+  "category": "coding-agents-ides",
+  "tags": [
+    "skills",
+    "vibe-coding"
+  ],
+  "github": "https://github.com/xstongxue/best-skills",
+  "license": "Apache-2.0",
+  "stars": 3311,
+  "language": "Python",
+  "pushed_at": "2026-12-14",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

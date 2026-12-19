@@ -1,0 +1,21 @@
+{
+  "name": "Claude Code Best Practice",
+  "url": "https://github.com/shanraisshan/claude-code-best-practice",
+  "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agentic-ai",
+    "agentic-coding",
+    "agentic-engineering",
+    "agentic-workflow"
+  ],
+  "github": "https://github.com/shanraisshan/claude-code-best-practice",
+  "license": "MIT",
+  "stars": 73892,
+  "language": "HTML",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

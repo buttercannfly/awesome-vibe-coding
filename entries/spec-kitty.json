@@ -1,0 +1,21 @@
+{
+  "name": "Spec Kitty",
+  "url": "https://github.com/open-kitty/spec-kitty",
+  "description": "Open-source CLI for spec-driven development with AI coding agents. Keeps specs, plans, work packages, reviews and merge decisions in your Git repository and runs agents in parallel in isolated worktrees. Works with...",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent-factory",
+    "agentic-coding",
+    "ai-agents",
+    "ai-coding-workflow"
+  ],
+  "github": "https://github.com/open-kitty/spec-kitty",
+  "license": "MIT",
+  "stars": 1789,
+  "language": "Python",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

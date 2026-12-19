@@ -1,0 +1,21 @@
+{
+  "name": "OpenBitFun",
+  "url": "https://github.com/openBitFun/OpenBitFun",
+  "description": "OpenBitFun combines a high-performance agent runtime written in Rust with a polished desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent-teams",
+    "agentic",
+    "agentic-os",
+    "agentic-runtime"
+  ],
+  "github": "https://github.com/openBitFun/OpenBitFun",
+  "license": "MIT",
+  "stars": 4829,
+  "language": "Rust",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

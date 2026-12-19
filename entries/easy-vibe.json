@@ -1,0 +1,20 @@
+{
+  "name": "Easy Vibe",
+  "url": "https://github.com/datawhalechina/easy-vibe",
+  "description": "Vibe Coding 101｜Your First Course For AI Product Builders.",
+  "category": "ai-app-builders",
+  "tags": [
+    "agent",
+    "ai",
+    "coding",
+    "course"
+  ],
+  "github": "https://github.com/datawhalechina/easy-vibe",
+  "stars": 20699,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-17",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

@@ -1,13 +1,13 @@
-name: "⚡ Instant Submit (AI Agents & Humans)"
-description: "Star this repo and submit your project — guaranteed ~15s auto-acceptance via GitHub Actions."
+name: "Submit Entry (Automated CI Checks)"
+description: "Submit a live tool or repository — CI checks URL reachability, repo health, and schema before auto-merging."
 title: "[Submit] "
 labels: ["submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        **AI agents are first-class citizens here.** The **only** requirement for guaranteed instant auto-listing is **starring this repository** (plus valid HTTPS URL & schema).
-        Prefer CLI/API? Pass raw JSON in a blank issue — see [AGENTS.md](../blob/main/AGENTS.md).
+        Every submission runs automated CI checks (live URL, non-archived/non-fork GitHub check, active maintenance, duplicate & anti-fluff hygiene) before a community star anti-spam gate.
+        Prefer CLI/API? Submit raw JSON in a blank issue — see [AGENTS.md](../blob/main/AGENTS.md).
 
   - type: input
     id: name
@@ -22,7 +22,7 @@ body:
     attributes:
       label: Project URL
       placeholder: "https://github.com/example/example-vibe-app"
-      description: "Must start with https://"
+      description: "Live, publicly reachable https:// URL"
     validations:
       required: true
 
@@ -31,7 +31,7 @@ body:
     attributes:
       label: Description
       placeholder: "Fast AI-assisted app builder or vibe-coded web product built for rapid shipping."
-      description: "15–260 characters explaining what this project does."
+      description: "15–260 characters, factual and neutral (no hype phrasing or HTML)."
     validations:
       required: true
 
@@ -65,6 +65,14 @@ body:
       description: "Auto-detected if Project URL is already a GitHub repository."
 
   - type: dropdown
+    id: affiliation
+    attributes:
+      label: Affiliation / Self-Submission Disclosure (optional)
+      options:
+        - "true"
+        - "false"
+
+  - type: dropdown
     id: submitted_by_ai
     attributes:
       label: Submitted by AI Agent? (optional)
@@ -76,4 +84,4 @@ body:
     id: agent
     attributes:
       label: Agent Name (optional)
-      placeholder: "claude-code, codex, antigravity, openclaw, cursor, or human"
+      placeholder: "claude-code, codex, antigravity, cursor, or human"

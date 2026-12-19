@@ -1,0 +1,21 @@
+{
+  "name": "MonkeyAI",
+  "url": "https://github.com/chaitin/MonkeyAI",
+  "description": "AI workspace for teams",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai",
+    "ai-agent",
+    "ai-coding",
+    "ai-coding-assistant"
+  ],
+  "github": "https://github.com/chaitin/MonkeyAI",
+  "license": "AGPL-3.0",
+  "stars": 5563,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

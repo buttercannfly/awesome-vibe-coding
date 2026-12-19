@@ -1,0 +1,21 @@
+{
+  "name": "Frontend Slides",
+  "url": "https://github.com/zarazhangrui/frontend-slides",
+  "description": "Create beautiful slides on the web using a coding agent's frontend skills",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-slides",
+    "anthropic",
+    "claude",
+    "claude-code"
+  ],
+  "github": "https://github.com/zarazhangrui/frontend-slides",
+  "license": "MIT",
+  "stars": 34753,
+  "language": "JavaScript",
+  "pushed_at": "2026-06-23",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

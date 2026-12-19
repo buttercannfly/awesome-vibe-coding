@@ -1,0 +1,21 @@
+{
+  "name": "Claude Code Settings",
+  "url": "https://github.com/feiskyer/claude-code-settings",
+  "description": "Curated skills, sub-agents, and config templates that supercharge Claude Code — research, image gen, GitHub automation & more.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agentic-ai",
+    "agents",
+    "ai",
+    "claude-code"
+  ],
+  "github": "https://github.com/feiskyer/claude-code-settings",
+  "license": "MIT",
+  "stars": 1700,
+  "language": "Python",
+  "pushed_at": "2026-12-09",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

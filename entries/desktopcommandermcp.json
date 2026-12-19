@@ -1,0 +1,21 @@
+{
+  "name": "DesktopCommanderMCP",
+  "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+  "description": "This is MCP server for Claude that gives it terminal control, file system search and diff file editing capabilities",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent",
+    "ai",
+    "code-analysis",
+    "code-generation"
+  ],
+  "github": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+  "license": "MIT",
+  "stars": 10652,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

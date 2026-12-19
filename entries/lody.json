@@ -1,0 +1,21 @@
+{
+  "name": "Lody",
+  "url": "https://github.com/LodyAI/Lody",
+  "description": "Share coding agents with your team on phone and desktop",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ade",
+    "agent",
+    "agentic-workflow",
+    "coding-agent"
+  ],
+  "github": "https://github.com/LodyAI/Lody",
+  "license": "Apache-2.0",
+  "stars": 1957,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

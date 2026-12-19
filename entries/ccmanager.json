@@ -1,0 +1,21 @@
+{
+  "name": "ccmanager",
+  "url": "https://github.com/kbwo/ccmanager",
+  "description": "Coding Agent Session Manager for Claude Code / Gemini CLI / Codex CLI / Cursor Agent / Copilot CLI / Cline CLI / OpenCode / Kimi CLI",
+  "category": "coding-agents-ides",
+  "tags": [
+    "claude",
+    "claude-code",
+    "cli",
+    "cline"
+  ],
+  "github": "https://github.com/kbwo/ccmanager",
+  "license": "MIT",
+  "stars": 1292,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-03",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

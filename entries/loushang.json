@@ -1,0 +1,21 @@
+{
+  "name": "loushang",
+  "url": "https://github.com/zhnt/loushang",
+  "description": "AI-native agent harness for coding workflows by python: multi-model LLM orchestration, stateful sessions, tool governance, traceable delivery, and provider routing for GPT, Claude, DeepSeek, Qwen, Kimi, GLM, and MiniMax.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent",
+    "agent-harness",
+    "agentic",
+    "ai"
+  ],
+  "github": "https://github.com/zhnt/loushang",
+  "license": "Apache-2.0",
+  "stars": 2111,
+  "language": "Python",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

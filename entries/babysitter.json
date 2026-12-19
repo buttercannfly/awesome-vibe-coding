@@ -1,0 +1,21 @@
+{
+  "name": "babysitter",
+  "url": "https://github.com/a5c-ai/babysitter",
+  "description": "Babysitter enforces obedience on agentic workforces and enables them to manage extremely complex tasks and workflows through deterministic, hallucination-free self-orchestration",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent-orchestration",
+    "agent-skills",
+    "agentic-ai",
+    "agentic-workflow"
+  ],
+  "github": "https://github.com/a5c-ai/babysitter",
+  "license": "MIT",
+  "stars": 1968,
+  "language": "JavaScript",
+  "pushed_at": "2026-11-01",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

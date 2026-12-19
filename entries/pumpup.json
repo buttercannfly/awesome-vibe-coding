@@ -1,0 +1,18 @@
+{
+  "name": "pumpup",
+  "url": "https://github.com/pumpupai/pumpup",
+  "description": "Vibe code agentic automations",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agents",
+    "ai",
+    "vibe-coding"
+  ],
+  "github": "https://github.com/pumpupai/pumpup",
+  "stars": 1396,
+  "pushed_at": "2026-12-17",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Agent Of Empires",
+  "url": "https://github.com/agent-of-empires/agent-of-empires",
+  "description": "Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-coding",
+    "claude",
+    "claude-code",
+    "cli"
+  ],
+  "github": "https://github.com/agent-of-empires/agent-of-empires",
+  "license": "MIT",
+  "stars": 5510,
+  "language": "Rust",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

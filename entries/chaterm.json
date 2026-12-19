@@ -1,0 +1,20 @@
+{
+  "name": "Chaterm",
+  "url": "https://github.com/chaterm/Chaterm",
+  "description": "Open source AI terminal for cloud and infrastructure management, enabling you to deploy, troubleshoot, and automate services using natural language and intelligent agents.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "aiagent",
+    "bastion",
+    "codex-cli",
+    "cursor"
+  ],
+  "github": "https://github.com/chaterm/Chaterm",
+  "stars": 3121,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-16",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

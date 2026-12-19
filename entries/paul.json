@@ -1,0 +1,21 @@
+{
+  "name": "paul",
+  "url": "https://github.com/ChristopherKahler/paul",
+  "description": "Plan-Apply-Unify Loop — Structured AI-assisted development for Claude Code. Quality over speed-for-speed's-sake.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-development",
+    "ai-tools",
+    "claude",
+    "claude-code"
+  ],
+  "github": "https://github.com/ChristopherKahler/paul",
+  "license": "MIT",
+  "stars": 1283,
+  "language": "JavaScript",
+  "pushed_at": "2026-08-21",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

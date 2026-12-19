@@ -1,0 +1,21 @@
+{
+  "name": "WaifuX",
+  "url": "https://github.com/jipika/WaifuX",
+  "description": "macos (mac) Wallhaven · MotionBG · Anime | 壁纸 · 动态壁纸 · 番剧",
+  "category": "coding-agents-ides",
+  "tags": [
+    "anime",
+    "dynamic-wallpaper",
+    "macos",
+    "macos-app"
+  ],
+  "github": "https://github.com/jipika/WaifuX",
+  "license": "GPL-3.0",
+  "stars": 1778,
+  "language": "Swift",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

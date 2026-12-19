@@ -1,0 +1,21 @@
+{
+  "name": "fulling",
+  "url": "https://github.com/FullAgent/fulling",
+  "description": "Fulling is an AI-powered Full-stack Engineer Agent. Built with Next.js, Claude, shadcn/ui, and PostgreSQL. Use kubernetes as infra.",
+  "category": "ai-app-builders",
+  "tags": [
+    "ai-agent",
+    "claude",
+    "claude-code",
+    "docker"
+  ],
+  "github": "https://github.com/FullAgent/fulling",
+  "license": "MIT",
+  "stars": 2446,
+  "language": "TypeScript",
+  "pushed_at": "2026-08-17",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

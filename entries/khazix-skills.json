@@ -1,0 +1,21 @@
+{
+  "name": "Khazix Skills",
+  "url": "https://github.com/KKKKhazix/khazix-skills",
+  "description": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent-skills",
+    "ai-agents",
+    "claude",
+    "claude-code"
+  ],
+  "github": "https://github.com/KKKKhazix/khazix-skills",
+  "license": "MIT",
+  "stars": 24238,
+  "language": "Python",
+  "pushed_at": "2026-12-09",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

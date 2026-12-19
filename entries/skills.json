@@ -1,0 +1,20 @@
+{
+  "name": "skills",
+  "url": "https://github.com/vibe-motion/skills",
+  "description": "agent skills for vibe motion",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent",
+    "skills",
+    "vibe-coding",
+    "vibe-motion"
+  ],
+  "github": "https://github.com/vibe-motion/skills",
+  "stars": 2937,
+  "language": "HTML",
+  "pushed_at": "2026-11-11",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

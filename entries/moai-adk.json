@@ -1,0 +1,21 @@
+{
+  "name": "Moai Adk",
+  "url": "https://github.com/modu-ai/moai-adk",
+  "description": "Agentic development kit for Claude Code — one moai skill runs plan → implement → verify → independent review → land. NeXT-Flow card ledger, parallel lanes in git worktrees, safety hooks, Claude×GLM. Single Rust...",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agentic-coding",
+    "agentic-workflow",
+    "ai-agents",
+    "ai-coding"
+  ],
+  "github": "https://github.com/modu-ai/moai-adk",
+  "license": "Apache-2.0",
+  "stars": 1280,
+  "language": "Rust",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

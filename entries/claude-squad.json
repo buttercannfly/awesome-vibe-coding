@@ -1,0 +1,21 @@
+{
+  "name": "Claude Squad",
+  "url": "https://github.com/smtg-ai/claude-squad",
+  "description": "Manage multiple AI terminal agents like Claude Code, Codex, OpenCode, and Amp.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "claude-code",
+    "cli",
+    "codex",
+    "opencode"
+  ],
+  "github": "https://github.com/smtg-ai/claude-squad",
+  "license": "AGPL-3.0",
+  "stars": 9002,
+  "language": "Go",
+  "pushed_at": "2026-11-13",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

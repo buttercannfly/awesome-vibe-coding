@@ -1,0 +1,21 @@
+{
+  "name": "kandev",
+  "url": "https://github.com/kdlbs/kandev",
+  "description": "AI Kanban & Development Environment. Orchestrate multiple agents, review changes, open PRs. Multi-provider, self-hostable, no telemetry.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "acp",
+    "agent-orchestration",
+    "agentic-ai",
+    "agentic-development-envi"
+  ],
+  "github": "https://github.com/kdlbs/kandev",
+  "license": "AGPL-3.0",
+  "stars": 1306,
+  "language": "Go",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

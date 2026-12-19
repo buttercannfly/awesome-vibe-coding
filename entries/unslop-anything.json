@@ -1,0 +1,21 @@
+{
+  "name": "Unslop Anything",
+  "url": "https://github.com/erkamyaman/unslop-anything",
+  "description": "Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "accessibility",
+    "agent-skills",
+    "agent-skills-tools",
+    "agents"
+  ],
+  "github": "https://github.com/erkamyaman/unslop-anything",
+  "license": "MIT",
+  "stars": 4599,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-18",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

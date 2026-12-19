@@ -1,0 +1,21 @@
+{
+  "name": "floorplan",
+  "url": "https://github.com/haydenschmitty/floorplan",
+  "description": "See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-coding",
+    "architecture-diagram",
+    "claude",
+    "claude-code"
+  ],
+  "github": "https://github.com/haydenschmitty/floorplan",
+  "license": "MIT",
+  "stars": 8494,
+  "language": "JavaScript",
+  "pushed_at": "2026-11-16",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

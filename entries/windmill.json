@@ -1,0 +1,20 @@
+{
+  "name": "windmill",
+  "url": "https://github.com/windmill-labs/windmill",
+  "description": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships....",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-agents",
+    "airflow-alternative",
+    "internal-tools",
+    "open-source"
+  ],
+  "github": "https://github.com/windmill-labs/windmill",
+  "stars": 19155,
+  "language": "Rust",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

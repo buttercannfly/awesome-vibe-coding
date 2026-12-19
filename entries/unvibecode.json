@@ -1,0 +1,20 @@
+{
+  "name": "unvibecode",
+  "url": "https://github.com/FinanceFlash/unvibecode",
+  "description": "Complex code hides connections, workflows, and business risks.Unvibe complex code. Trace business workflows.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ai-system-design",
+    "business-logic",
+    "code-analysis",
+    "code-understanding"
+  ],
+  "github": "https://github.com/FinanceFlash/unvibecode",
+  "stars": 1880,
+  "language": "Python",
+  "pushed_at": "2026-12-16",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

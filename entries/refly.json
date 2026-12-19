@@ -1,0 +1,20 @@
+{
+  "name": "refly",
+  "url": "https://github.com/refly-ai/refly",
+  "description": "The first open-source agent skills builder. Define skills by vibe workflow, run on Claude Code, Cursor, Codex & more. Build Clawdbot · APIs for Lovable · Bots for Slack & Lark/Feishu · Skills are infrastructure, not...",
+  "category": "ai-app-builders",
+  "tags": [
+    "agent",
+    "agent-skills",
+    "automation",
+    "claude"
+  ],
+  "github": "https://github.com/refly-ai/refly",
+  "stars": 7587,
+  "language": "TypeScript",
+  "pushed_at": "2026-11-02",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

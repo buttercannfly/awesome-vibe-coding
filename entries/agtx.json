@@ -1,0 +1,21 @@
+{
+  "name": "agtx",
+  "url": "https://github.com/fynnfluegge/agtx",
+  "description": "🏼‍️ The blackboard for coding agents - agentic development environment for claude code, codex, cursor, opencode, grok and more.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "ade",
+    "ai-agents",
+    "claude",
+    "claude-code"
+  ],
+  "github": "https://github.com/fynnfluegge/agtx",
+  "license": "Apache-2.0",
+  "stars": 1771,
+  "language": "Rust",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

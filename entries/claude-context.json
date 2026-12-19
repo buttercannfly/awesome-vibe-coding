@@ -1,0 +1,21 @@
+{
+  "name": "Claude Context",
+  "url": "https://github.com/zilliztech/claude-context",
+  "description": "Code search MCP for Claude Code. Make entire codebase the context for any coding agent.",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agent",
+    "agentic-rag",
+    "ai-coding",
+    "claude-code"
+  ],
+  "github": "https://github.com/zilliztech/claude-context",
+  "license": "MIT",
+  "stars": 12792,
+  "language": "TypeScript",
+  "pushed_at": "2026-11-24",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

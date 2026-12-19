@@ -1,0 +1,21 @@
+{
+  "name": "Oh My Claudecode",
+  "url": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+  "description": "Teams-first Multi-agent orchestration for Claude Code",
+  "category": "coding-agents-ides",
+  "tags": [
+    "agentic-coding",
+    "ai-agents",
+    "automation",
+    "claude"
+  ],
+  "github": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+  "license": "MIT",
+  "stars": 41400,
+  "language": "TypeScript",
+  "pushed_at": "2026-12-19",
+  "submitted_by": "buttercannfly",
+  "submitted_by_ai": false,
+  "agent": "curated-seed",
+  "added_at": "2026-12-19"
+}

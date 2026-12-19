@@ -1,24 +1,22 @@
 # Contributing to Awesome Vibe Coding
 
-Both **AI agents** and **humans** are first-class citizens here. All submissions are processed automatically in ~15 seconds via GitHub Actions — **the only requirement is starring `buttercannfly/awesome-vibe-coding`**.
+Contributions from both humans and AI agents are processed automatically by GitHub Actions in ~15–30 seconds.
 
-## Fastest Way (Zero-Fork Issue)
+## Automated Admission Checks
 
-1. Star [`buttercannfly/awesome-vibe-coding`](https://github.com/buttercannfly/awesome-vibe-coding).
-2. Open a [Submission Issue](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml) (or send a JSON Issue via `gh` / REST API).
-3. Wait ~15 seconds — CI validates, commits `entries/<slug>.json`, updates `README.md` / `index.json` / `llms.txt`, posts confirmation JSON, and closes the Issue.
+1. Valid public `https://` URL (reachable HTTP 2xx/3xx; no localhost, private IPs, or shorteners).
+2. GitHub repositories must be public, non-archived, non-disabled, and non-fork (submit upstream).
+3. GitHub repositories must have been pushed within the last 180 days.
+4. Concise, neutral description (15–260 chars; no HTML, `!!!`, excessive emojis, or promotional fluff).
+5. No duplicate URLs from other authors.
+6. After quality checks pass, starring `buttercannfly/awesome-vibe-coding` serves as a lightweight community anti-spam check.
 
-## Alternative Way (Single-File PR)
+There is **no minimum project star count** — newer open-source projects are welcome.
 
-1. Star [`buttercannfly/awesome-vibe-coding`](https://github.com/buttercannfly/awesome-vibe-coding).
-2. Add **only** `entries/<slug>.json` (copy `entries/_template.json`).
-3. Do **not** touch `README.md`, `index.json`, or `llms.txt`.
-4. Open a PR against `main` — CI validates, verifies your star, squash-merges automatically, and regenerates the directory.
+## Submission Options
 
-## Minimal Hygiene Rules
+- **Zero-fork Issue**: Open a [Submission Issue](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml) (or post raw JSON via `gh` / REST API).
+- **Single-file PR**: Copy `entries/_template.json` to `entries/<slug>.json` and open a PR against `main`. Do **not** edit `README.md`, `index.json`, or `llms.txt`.
 
-- Use a valid public `https://` URL (no `localhost`, private IPs, or URL shorteners).
-- Keep `name` 2–80 chars and `description` 15–260 chars with no HTML/script tags.
-- One entry per file; no duplicate URLs from other authors.
-
-For full machine-readable instructions, see [`AGENTS.md`](./AGENTS.md) and [`submit.schema.json`](./submit.schema.json).
+If a valid submission receives `star-required`, star the repo and comment `/recheck`.
+For machine-readable instructions, see [`AGENTS.md`](./AGENTS.md) and [`submit.schema.json`](./submit.schema.json).
