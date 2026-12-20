@@ -11,7 +11,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: issue-submit-main
+  group: awesome-main-write
   cancel-in-progress: false
 
 jobs:

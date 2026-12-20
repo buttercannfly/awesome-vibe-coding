@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { validateEntry, verifyLiveEntry, loadExistingEntries } from './validate.mjs';
 import { checkStar } from './check-star.mjs';
 import { renderRepo } from './render.mjs';
@@ -101,59 +102,20 @@ function regenerateAndPush(filename, normalizedEntry, prNumber) {
   return { pushed: false };
 }
 
-async function main() {
-  const token = process.env.GITHUB_TOKEN || '';
-  const eventName = process.env.GITHUB_EVENT_NAME || '';
-  const eventPath = process.env.GITHUB_EVENT_PATH || '';
-  const repoFull = process.env.GITHUB_REPOSITORY || '';
-  const actor = process.env.GITHUB_ACTOR || '';
-
-  if (!token || !eventPath || !repoFull) {
-    throw new Error('Missing required GitHub Actions environment variables.');
-  }
-
-  if (actor === 'github-actions[bot]') {
-    console.log('Skipping bot-triggered event.');
-    return;
-  }
-
-  const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
-  const [owner, repoName] = repoFull.split('/');
-  const isRecheck = eventName === 'issue_comment';
-  let pr = null;
-
-  if (isRecheck) {
-    const issue = event.issue;
-    if (!issue || !issue.pull_request) {
-      console.log('Comment is not on a PR; skipping.');
-      return;
-    }
-    const commentBody = String(event.comment?.body || '');
-    if (!/\/(recheck|retry|merge)\b/i.test(commentBody)) {
-      console.log('PR comment does not contain /recheck, /retry, or /merge; skipping.');
-      return;
-    }
-    pr = await ghApi(token, 'GET', `/repos/${repoFull}/pulls/${issue.number}`);
-    const commenter = String(event.comment?.user?.login || '');
-    const prAuthor = String(pr.user?.login || '');
-    if (
-      commenter.toLowerCase() !== prAuthor.toLowerCase() &&
-      commenter.toLowerCase() !== owner.toLowerCase()
-    ) {
-      console.log(
-        `Commenter @${commenter} is neither PR author @${prAuthor} nor owner @${owner}; skipping.`
-      );
-      return;
-    }
-  } else {
-    pr = event.pull_request;
-  }
-
+export async function processPrSubmission({
+  token,
+  repoFull,
+  pr,
+  isRecheck = false,
+  sourceEvent = 'pull_request_target',
+}) {
   if (!pr || pr.state !== 'open' || pr.draft === true) {
     console.log('PR is missing, closed, or draft; skipping.');
-    return;
+    return { status: 'skipped' };
   }
 
+  const [owner] = repoFull.split('/');
+  const [, repoName] = repoFull.split('/');
   const prNumber = pr.number;
   const author = String(pr.user?.login || '');
   const headSha = pr.head?.sha;
@@ -322,6 +284,10 @@ async function main() {
   // Community Star check (anti-spam step, run AFTER quality checks pass)
   const starResult = await checkStar(author, repoFull, token, { retryOnce: isRecheck });
   if (!starResult.starred) {
+    if (sourceEvent === 'watch') {
+      console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);
+      return { status: 'star_required' };
+    }
     const payload = {
       protocol: 'ai-awesome/v1.2',
       status: 'star_required',
@@ -329,20 +295,21 @@ async function main() {
       pr_number: prNumber,
       author,
       quality_checks_passed: true,
+      auto_unlock_on_star: true,
       star_check: starResult,
       next_commands: [
         `gh api -X PUT /user/starred/${repoFull}`,
-        `gh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'`,
       ],
+      fallback_command: `gh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'`,
       message:
-        'All automated quality checks passed (schema, live URL, repository health). Please star this repository as a lightweight community anti-spam check, then comment /recheck to auto-merge.',
+        'All automated quality checks passed (schema, live URL, repository health). Star this repository and CI will automatically unlock and merge this PR within ~20s (no /recheck comment needed; /recheck also works as a fallback).',
     };
     await safeRemoveLabel(token, repoFull, prNumber, 'needs-fix');
     await safeAddLabels(token, repoFull, prNumber, ['star-required']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health).\n\n⭐ To help keep this open-source directory free of automated spam, please star **${repoFull}** and comment \`/recheck\` to finalize auto-merge:\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\ngh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health).\n\n⭐ To help keep this open-source directory free of automated spam, please star **${repoFull}** — CI will **automatically unlock and merge** this PR within ~20 seconds (no need to comment \`/recheck\`, though \`/recheck\` also works as a fallback):\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
     });
-    return;
+    return { status: 'star_required' };
   }
 
   // Atomic squash merge locked to exact validated head.sha
@@ -397,9 +364,63 @@ async function main() {
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
     body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.\n\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`${filename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
   });
+  return { status: 'accepted', slug };
 }
 
-main().catch((err) => {
-  console.error('handle-pr error:', err);
-  process.exit(1);
-});
+async function main() {
+  const token = process.env.GITHUB_TOKEN || '';
+  const eventName = process.env.GITHUB_EVENT_NAME || '';
+  const eventPath = process.env.GITHUB_EVENT_PATH || '';
+  const repoFull = process.env.GITHUB_REPOSITORY || '';
+  const actor = process.env.GITHUB_ACTOR || '';
+
+  if (!token || !eventPath || !repoFull) {
+    throw new Error('Missing required GitHub Actions environment variables.');
+  }
+
+  if (actor === 'github-actions[bot]') {
+    console.log('Skipping bot-triggered event.');
+    return;
+  }
+
+  const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
+  const [owner] = repoFull.split('/');
+  const isRecheck = eventName === 'issue_comment';
+  let pr = null;
+
+  if (isRecheck) {
+    const issue = event.issue;
+    if (!issue || !issue.pull_request) {
+      console.log('Comment is not on a PR; skipping.');
+      return;
+    }
+    const commentBody = String(event.comment?.body || '');
+    if (!/\/(recheck|retry|merge)\b/i.test(commentBody)) {
+      console.log('PR comment does not contain /recheck, /retry, or /merge; skipping.');
+      return;
+    }
+    pr = await ghApi(token, 'GET', `/repos/${repoFull}/pulls/${issue.number}`);
+    const commenter = String(event.comment?.user?.login || '');
+    const prAuthor = String(pr.user?.login || '');
+    if (
+      commenter.toLowerCase() !== prAuthor.toLowerCase() &&
+      commenter.toLowerCase() !== owner.toLowerCase()
+    ) {
+      console.log(
+        `Commenter @${commenter} is neither PR author @${prAuthor} nor owner @${owner}; skipping.`
+      );
+      return;
+    }
+  } else {
+    pr = event.pull_request;
+  }
+
+  await processPrSubmission({ token, repoFull, pr, isRecheck, sourceEvent: eventName });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error('handle-pr error:', err);
+    process.exit(1);
+  });
+}

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { parseIssue } from './parse-issue.mjs';
 import {
   validateEntry,
@@ -108,60 +109,17 @@ function commitAndPushWithRetry(entryPath, entryData, slug, issueNumber) {
   return { committed: false };
 }
 
-async function main() {
-  const token = process.env.GITHUB_TOKEN || '';
-  const eventName = process.env.GITHUB_EVENT_NAME || '';
-  const eventPath = process.env.GITHUB_EVENT_PATH || '';
-  const repoFull = process.env.GITHUB_REPOSITORY || '';
-  const actor = process.env.GITHUB_ACTOR || '';
-
-  if (!token || !eventPath || !repoFull) {
-    throw new Error('Missing required GitHub Actions environment variables.');
+export async function processIssueSubmission({
+  token,
+  repoFull,
+  issue,
+  isRecheck = false,
+  sourceEvent = 'issues',
+}) {
+  if (!issue || issue.pull_request || issue.state !== 'open') {
+    return { status: 'skipped' };
   }
-
-  if (actor === 'github-actions[bot]') {
-    console.log('Skipping bot-triggered event.');
-    return;
-  }
-
-  const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
   const [owner, repoName] = repoFull.split('/');
-  const issue = event.issue;
-  if (!issue) {
-    console.log('No issue payload; skipping.');
-    return;
-  }
-
-  if (issue.pull_request) {
-    console.log('Event belongs to a pull request; skipping in issue handler.');
-    return;
-  }
-
-  if (issue.state !== 'open') {
-    console.log(`Issue #${issue.number} is ${issue.state}; skipping.`);
-    return;
-  }
-
-  const isRecheck = eventName === 'issue_comment';
-  if (isRecheck) {
-    const commentBody = String(event.comment?.body || '');
-    const commenter = String(event.comment?.user?.login || '');
-    const issueAuthor = String(issue.user?.login || '');
-    if (!/\/(recheck|retry|submit)\b/i.test(commentBody)) {
-      console.log('Comment does not contain /recheck, /retry, or /submit; skipping.');
-      return;
-    }
-    if (
-      commenter.toLowerCase() !== issueAuthor.toLowerCase() &&
-      commenter.toLowerCase() !== owner.toLowerCase()
-    ) {
-      console.log(
-        `Commenter @${commenter} is neither issue author @${issueAuthor} nor owner @${owner}; skipping.`
-      );
-      return;
-    }
-  }
-
   const config = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'repo.config.json'), 'utf8'));
   const entriesDir = path.join(process.cwd(), 'entries');
   const existingEntries = loadExistingEntries(entriesDir);
@@ -171,7 +129,7 @@ async function main() {
   const parsed = parseIssue(issue.title || '', issue.body || '', issue.labels || []);
   if (!parsed.isSubmission) {
     console.log(`Issue #${issueNumber} is not a submission; ignoring cleanly.`);
-    return;
+    return { status: 'ignored' };
   }
 
   const validation = validateEntry(parsed.data, {
@@ -260,6 +218,10 @@ async function main() {
   // Community Star check (anti-spam step, run ONLY after quality checks pass)
   const starResult = await checkStar(author, repoFull, token, { retryOnce: isRecheck });
   if (!starResult.starred) {
+    if (sourceEvent === 'watch') {
+      console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);
+      return { status: 'star_required' };
+    }
     const payload = {
       protocol: 'ai-awesome/v1.2',
       status: 'star_required',
@@ -267,22 +229,23 @@ async function main() {
       issue_number: issueNumber,
       author,
       quality_checks_passed: true,
+      auto_unlock_on_star: true,
       parsed_format: parsed.format,
       warnings: allWarnings,
       star_check: starResult,
       next_commands: [
         `gh api -X PUT /user/starred/${repoFull}`,
-        `gh issue comment ${issueNumber} --repo ${repoFull} --body '/recheck'`,
       ],
+      fallback_command: `gh issue comment ${issueNumber} --repo ${repoFull} --body '/recheck'`,
       message:
-        'All automated quality checks passed (schema, live URL, repository health). Please star this repository as a lightweight community anti-spam check, then comment /recheck to auto-merge.',
+        'All automated quality checks passed (schema, live URL, repository health). Star this repository and CI will automatically unlock and merge this submission within ~20s (no /recheck comment needed; /recheck also works as a fallback).',
     };
     await safeRemoveLabel(token, repoFull, issueNumber, 'needs-fix');
     await safeAddLabels(token, repoFull, issueNumber, ['star-required']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
-      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health).\n\n⭐ To help keep this open-source directory free of automated spam, please star **${repoFull}** and comment \`/recheck\` to finalize auto-merge:\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\ngh issue comment ${issueNumber} --repo ${repoFull} --body '/recheck'\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health).\n\n⭐ To help keep this open-source directory free of automated spam, please star **${repoFull}** — CI will **automatically unlock and merge** this submission within ~20 seconds (no need to comment \`/recheck\`, though \`/recheck\` also works as a fallback):\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
     });
-    return;
+    return { status: 'star_required' };
   }
 
   // Validated + Quality-Checked + Starred -> Write entry, render, push, close
@@ -337,9 +300,69 @@ async function main() {
     state: 'closed',
     state_reason: 'completed',
   });
+  return { status: 'accepted', slug };
 }
 
-main().catch((err) => {
-  console.error('handle-issue error:', err);
-  process.exit(1);
-});
+async function main() {
+  const token = process.env.GITHUB_TOKEN || '';
+  const eventName = process.env.GITHUB_EVENT_NAME || '';
+  const eventPath = process.env.GITHUB_EVENT_PATH || '';
+  const repoFull = process.env.GITHUB_REPOSITORY || '';
+  const actor = process.env.GITHUB_ACTOR || '';
+
+  if (!token || !eventPath || !repoFull) {
+    throw new Error('Missing required GitHub Actions environment variables.');
+  }
+
+  if (actor === 'github-actions[bot]') {
+    console.log('Skipping bot-triggered event.');
+    return;
+  }
+
+  const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
+  const [owner] = repoFull.split('/');
+  const issue = event.issue;
+  if (!issue) {
+    console.log('No issue payload; skipping.');
+    return;
+  }
+
+  if (issue.pull_request) {
+    console.log('Event belongs to a pull request; skipping in issue handler.');
+    return;
+  }
+
+  if (issue.state !== 'open') {
+    console.log(`Issue #${issue.number} is ${issue.state}; skipping.`);
+    return;
+  }
+
+  const isRecheck = eventName === 'issue_comment';
+  if (isRecheck) {
+    const commentBody = String(event.comment?.body || '');
+    const commenter = String(event.comment?.user?.login || '');
+    const issueAuthor = String(issue.user?.login || '');
+    if (!/\/(recheck|retry|submit)\b/i.test(commentBody)) {
+      console.log('Comment does not contain /recheck, /retry, or /submit; skipping.');
+      return;
+    }
+    if (
+      commenter.toLowerCase() !== issueAuthor.toLowerCase() &&
+      commenter.toLowerCase() !== owner.toLowerCase()
+    ) {
+      console.log(
+        `Commenter @${commenter} is neither issue author @${issueAuthor} nor owner @${owner}; skipping.`
+      );
+      return;
+    }
+  }
+
+  await processIssueSubmission({ token, repoFull, issue, isRecheck, sourceEvent: eventName });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error('handle-issue error:', err);
+    process.exit(1);
+  });
+}

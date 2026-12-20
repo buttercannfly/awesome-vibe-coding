@@ -12,7 +12,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: pr-submit-main
+  group: awesome-main-write
   cancel-in-progress: false
 
 jobs:

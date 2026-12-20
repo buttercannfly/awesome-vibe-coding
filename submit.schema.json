@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/submit.schema.json",
-  "title": "Awesome Vibe Coding Submission (ai-awesome/v1.1)",
+  "title": "Awesome Vibe Coding Submission (ai-awesome/v1.2)",
   "description": "Entry schema for automated CI quality curation (live URL, non-archived/non-fork GitHub check, active maintenance, duplicate & anti-fluff checks).",
   "type": "object",
   "required": [

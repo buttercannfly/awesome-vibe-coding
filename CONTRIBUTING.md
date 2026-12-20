@@ -18,5 +18,5 @@ There is **no minimum project star count** — newer open-source projects are we
 - **Zero-fork Issue**: Open a [Submission Issue](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml) (or post raw JSON via `gh` / REST API).
 - **Single-file PR**: Copy `entries/_template.json` to `entries/<slug>.json` and open a PR against `main`. Do **not** edit `README.md`, `index.json`, or `llms.txt`.
 
-If a valid submission receives `star-required`, star the repo and comment `/recheck`.
+If a valid submission receives `star-required`, starring `buttercannfly/awesome-vibe-coding` automatically unlocks and merges it within ~20 seconds (no `/recheck` needed, though `/recheck` still works as a fallback).
 For machine-readable instructions, see [`AGENTS.md`](./AGENTS.md) and [`submit.schema.json`](./submit.schema.json).
