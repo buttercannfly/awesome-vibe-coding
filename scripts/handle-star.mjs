@@ -26,6 +26,50 @@ async function ghApi(token, method, apiPath, body = null) {
   return res.json().catch(() => null);
 }
 
+async function processAuthorItems(token, repoFull, author, items, retryOnce) {
+  console.log(`Checking ${items.length} open star-required item(s) for @${author}...`);
+  const starCheck = await checkStar(author, repoFull, token, {
+    retryOnce,
+    retryDelayMs: 3000,
+  });
+  if (!starCheck.starred) {
+    console.log(
+      `@${author} has not starred ${repoFull} (${starCheck.method}: ${starCheck.reason || 'not_starred'}); skipping without posting duplicate comments.`
+    );
+    return 0;
+  }
+
+  let errorCount = 0;
+  for (const item of items) {
+    try {
+      if (item.pull_request) {
+        console.log(`Unlocking PR #${item.number} for @${author}...`);
+        const pr = await ghApi(token, 'GET', `/repos/${repoFull}/pulls/${item.number}`);
+        await processPrSubmission({
+          token,
+          repoFull,
+          pr,
+          isRecheck: true,
+          sourceEvent: 'watch',
+        });
+      } else {
+        console.log(`Unlocking Issue #${item.number} for @${author}...`);
+        await processIssueSubmission({
+          token,
+          repoFull,
+          issue: item,
+          isRecheck: true,
+          sourceEvent: 'watch',
+        });
+      }
+    } catch (err) {
+      errorCount += 1;
+      console.error(`Failed unlocking #${item.number} for @${author}:`, err);
+    }
+  }
+  return errorCount;
+}
+
 async function main() {
   const token = process.env.GITHUB_TOKEN || '';
   const eventName = process.env.GITHUB_EVENT_NAME || '';
@@ -37,83 +81,69 @@ async function main() {
   }
 
   const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
-  let stargazer = '';
+  let targetUser = '';
+  let sweepMode = false;
 
   if (eventName === 'watch') {
     if (event.action !== 'started') {
       console.log(`Ignoring watch event action "${event.action}".`);
       return;
     }
-    stargazer = String(event.sender?.login || '').trim();
+    targetUser = String(event.sender?.login || '').trim();
+    if (!targetUser) {
+      console.log('No stargazer username resolved; skipping.');
+      return;
+    }
+  } else if (eventName === 'schedule') {
+    sweepMode = true;
   } else if (eventName === 'workflow_dispatch') {
-    stargazer = String(process.env.INPUT_USERNAME || event.inputs?.username || '').trim();
+    targetUser = String(process.env.INPUT_USERNAME || event.inputs?.username || '').trim();
+    if (!targetUser) sweepMode = true;
   } else {
     console.log(`Unsupported event "${eventName}"; skipping.`);
     return;
   }
 
-  if (!stargazer) {
-    console.log('No username resolved for star unlock check; skipping.');
+  if (!sweepMode) {
+    const items = await ghApi(
+      token,
+      'GET',
+      `/repos/${repoFull}/issues?state=open&labels=star-required&creator=${encodeURIComponent(targetUser)}&per_page=20&sort=created&direction=asc`
+    );
+    if (!Array.isArray(items) || items.length === 0) {
+      console.log(`No open star-required submissions for @${targetUser}; skipping.`);
+      return;
+    }
+    const errors = await processAuthorItems(token, repoFull, targetUser, items, true);
+    if (errors > 0) process.exit(1);
     return;
   }
 
-  // Fast zero-noise path: find open star-required Issues/PRs authored by this user
-  const items = await ghApi(
+  // Scheduled/manual sweep fallback: catch any missed watch events without duplicate comments
+  const allItems = await ghApi(
     token,
     'GET',
-    `/repos/${repoFull}/issues?state=open&labels=star-required&creator=${encodeURIComponent(stargazer)}&per_page=20&sort=created&direction=asc`
+    `/repos/${repoFull}/issues?state=open&labels=star-required&per_page=50&sort=created&direction=asc`
   );
-
-  if (!Array.isArray(items) || items.length === 0) {
-    console.log(`No open star-required submissions for @${stargazer}; skipping.`);
+  if (!Array.isArray(allItems) || allItems.length === 0) {
+    console.log('No open star-required submissions found during sweep.');
     return;
   }
 
-  console.log(`Found ${items.length} open star-required item(s) for @${stargazer}. Verifying star...`);
-  const starCheck = await checkStar(stargazer, repoFull, token, {
-    retryOnce: true,
-    retryDelayMs: 3000,
-  });
-
-  if (!starCheck.starred) {
-    console.log(
-      `@${stargazer} has not starred ${repoFull} (${starCheck.method}: ${starCheck.reason || 'not_starred'}); skipping without posting duplicate comments.`
-    );
-    return;
+  const byAuthor = new Map();
+  for (const item of allItems) {
+    const login = String(item?.user?.login || '').trim();
+    if (!login) continue;
+    if (!byAuthor.has(login)) byAuthor.set(login, []);
+    byAuthor.get(login).push(item);
   }
 
-  let errorCount = 0;
-  for (const item of items) {
-    try {
-      if (item.pull_request) {
-        console.log(`Unlocking PR #${item.number} for @${stargazer}...`);
-        const pr = await ghApi(token, 'GET', `/repos/${repoFull}/pulls/${item.number}`);
-        await processPrSubmission({
-          token,
-          repoFull,
-          pr,
-          isRecheck: true,
-          sourceEvent: 'watch',
-        });
-      } else {
-        console.log(`Unlocking Issue #${item.number} for @${stargazer}...`);
-        await processIssueSubmission({
-          token,
-          repoFull,
-          issue: item,
-          isRecheck: true,
-          sourceEvent: 'watch',
-        });
-      }
-    } catch (err) {
-      errorCount += 1;
-      console.error(`Failed unlocking #${item.number} for @${stargazer}:`, err);
-    }
+  console.log(`Sweeping ${allItems.length} open star-required item(s) across ${byAuthor.size} author(s).`);
+  let totalErrors = 0;
+  for (const [author, items] of byAuthor.entries()) {
+    totalErrors += await processAuthorItems(token, repoFull, author, items, false);
   }
-
-  if (errorCount > 0) {
-    process.exit(1);
-  }
+  if (totalErrors > 0) process.exit(1);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

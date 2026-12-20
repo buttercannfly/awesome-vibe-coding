@@ -3,11 +3,13 @@ name: AI-First Star Auto-Unlock
 on:
   watch:
     types: [started]
+  schedule:
+    - cron: '37 */6 * * *'
   workflow_dispatch:
     inputs:
       username:
-        description: 'GitHub username to re-check open star-required submissions for'
-        required: true
+        description: 'Optional GitHub username (leave blank to sweep all open star-required items)'
+        required: false
         type: string
 
 permissions:
