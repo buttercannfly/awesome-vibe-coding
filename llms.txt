@@ -1,6 +1,6 @@
 # Awesome Vibe Coding (buttercannfly/awesome-vibe-coding)
 
-> Curated directory of AI app builders, coding agents, templates, and vibe-coded software with automated CI quality checks and fast auto-merge.
+> AI-first curated directory of AI app builders, coding agents, templates, and vibe-coded software — AI agents are first-class citizens with automated CI quality checks and ~20s auto-merge (AGENTS.md, llms.txt, index.json).
 
 ## Protocol: ai-awesome/v1.2
 - Automated CI quality checks run on every submission: live HTTPS reachability, GitHub public non-archived/non-fork check, active maintenance (GitHub repos must have a push within the last 180 days.), JSON schema, URL deduplication, and anti-fluff description hygiene.
