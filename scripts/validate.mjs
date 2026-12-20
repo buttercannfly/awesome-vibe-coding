@@ -47,6 +47,24 @@ export function countEmojis(value) {
   return matches ? matches.length : 0;
 }
 
+function trimDescription(text, maxLen = 260) {
+  if (text.length <= maxLen) return text;
+  const slice = text.slice(0, maxLen);
+  for (let i = slice.length - 1; i >= 100; i -= 1) {
+    const ch = slice[i];
+    if ('.!?。！？'.includes(ch)) {
+      const next = text[i + 1];
+      if (next === undefined || /\s/.test(next)) {
+        return text.slice(0, i + 1).trim();
+      }
+    }
+  }
+  const hard = text.slice(0, maxLen - 3);
+  const lastSpace = hard.lastIndexOf(' ');
+  const cut = lastSpace >= 100 ? hard.slice(0, lastSpace) : hard;
+  return `${cut.replace(/[,;:\-\s]+$/, '')}...`;
+}
+
 export function normalizeUrl(rawUrl) {
   if (typeof rawUrl !== 'string') return '';
   const trimmed = rawUrl.trim();
@@ -407,11 +425,6 @@ export function validateEntry(rawEntry, options = {}) {
     errors.push('Field "description" is required and must be 15-260 characters.');
   } else {
     description = rawEntry.description.replace(/\s+/g, ' ').trim();
-    if (description.length < 15 || description.length > 260) {
-      errors.push(
-        `Field "description" must be between 15 and 260 characters (got ${description.length}).`
-      );
-    }
     if (hasDangerousMarkup(description)) {
       errors.push('Field "description" contains forbidden HTML or script content.');
     }
@@ -423,6 +436,21 @@ export function validateEntry(rawEntry, options = {}) {
     }
     if (SPAM_PHRASE_RE.test(description)) {
       errors.push('Field "description" contains promotional fluff phrasing; use a neutral summary.');
+    }
+    if (description.length < 15) {
+      errors.push(
+        `Field "description" must be between 15 and 260 characters (got ${description.length}).`
+      );
+    } else if (description.length > 600) {
+      errors.push(
+        `Field "description" must be between 15 and 260 characters (max 600 with auto-trim; got ${description.length}).`
+      );
+    } else if (description.length > 260) {
+      const originalLen = description.length;
+      description = trimDescription(description, 260);
+      warnings.push(
+        `Description exceeded 260 characters (${originalLen}) and was trimmed to ${description.length} characters.`
+      );
     }
   }
 

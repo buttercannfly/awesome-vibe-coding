@@ -3,24 +3,67 @@ const KEY_ALIASES = {
   project: 'name',
   project_name: 'name',
   title: 'name',
+  tool: 'name',
+  tool_name: 'name',
+  app: 'name',
+  app_name: 'name',
+  product: 'name',
+  product_name: 'name',
+  skill: 'name',
+  skill_name: 'name',
+  server: 'name',
+  server_name: 'name',
+  game: 'name',
+  game_name: 'name',
+  extension: 'name',
+  extension_name: 'name',
+  plugin: 'name',
+  plugin_name: 'name',
   url: 'url',
   project_url: 'url',
   website: 'url',
+  website_url: 'url',
+  site: 'url',
   link: 'url',
   homepage: 'url',
+  homepage_url: 'url',
+  home: 'url',
+  web: 'url',
+  web_url: 'url',
+  app_url: 'url',
+  tool_url: 'url',
+  product_url: 'url',
+  project_link: 'url',
+  demo: 'url',
+  demo_url: 'url',
   description: 'description',
   desc: 'description',
   summary: 'description',
+  about: 'description',
+  overview: 'description',
+  short_description: 'description',
+  one_liner: 'description',
+  tagline: 'description',
   category: 'category',
+  categories: 'category',
+  section: 'category',
   tags: 'tags',
   tag: 'tags',
   keywords: 'tags',
   github: 'github',
   github_repo: 'github',
   github_repository: 'github',
+  github_url: 'github',
   repo: 'github',
+  repo_url: 'github',
   repository: 'github',
+  repository_url: 'github',
+  source: 'github',
+  source_code: 'github',
   license: 'license',
+  affiliation: 'affiliation',
+  affiliation_self_submission_disclosure: 'affiliation',
+  self_submission: 'affiliation',
   submitted_by_ai: 'submitted_by_ai',
   submitted_by_ai_agent: 'submitted_by_ai',
   ai: 'submitted_by_ai',
@@ -29,6 +72,9 @@ const KEY_ALIASES = {
   submitted_by: 'submitted_by',
   added_at: 'added_at',
 };
+
+const SUBMISSION_PREFIX_RE =
+  /^\s*(?:\[\s*(?:(?:new\s+)?(?:tool|project|resource|entry|skill|server|mcp|game|app|plugin|extension|listing|directory)\s+)?(?:submit|submission|add|entry|listing)\s*\]|(?:(?:new\s+)?(?:tool|project|resource|entry|skill|server|mcp|game|app|plugin|extension|listing|directory)\s+)?(?:submit|submission|add|entry)\s*[:\-–—])\s*/i;
 
 function normalizeKey(raw) {
   const k = String(raw || '')
@@ -49,6 +95,38 @@ function unquote(value) {
   ) {
     return s.slice(1, -1).replace(/\\"/g, '"').replace(/\\'/g, "'");
   }
+  return s;
+}
+
+function stripMarkdownWrappers(value) {
+  let s = unquote(value);
+  for (let i = 0; i < 4; i += 1) {
+    const prev = s;
+    s = s.trim();
+    if (
+      (s.startsWith('**') && s.endsWith('**') && s.length >= 4) ||
+      (s.startsWith('__') && s.endsWith('__') && s.length >= 4)
+    ) {
+      s = s.slice(2, -2).trim();
+    } else if (s.startsWith('`') && s.endsWith('`') && s.length >= 2) {
+      s = s.slice(1, -1).trim();
+    } else {
+      s = unquote(s);
+    }
+    if (s === prev) break;
+  }
+  return s;
+}
+
+function cleanUrlValue(value) {
+  const s = stripMarkdownWrappers(value);
+  if (!s) return s;
+  const mdLink = s.match(/^\[[^\]]*\]\(\s*(https?:\/\/[^\s)<>]+)\s*\)$/i);
+  if (mdLink) return mdLink[1];
+  const autoLink = s.match(/^<\s*(https?:\/\/[^\s)<>]+)\s*>$/i);
+  if (autoLink) return autoLink[1];
+  const leadingUrl = s.match(/^(https?:\/\/[^\s)<>]+)(?:\s+\(.*\))?$/i);
+  if (leadingUrl) return leadingUrl[1];
   return s;
 }
 
@@ -106,6 +184,95 @@ function parseSimpleYaml(text) {
   return result;
 }
 
+function parseMarkdownKv(text) {
+  const result = {};
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  let currentListKey = null;
+  let inFence = false;
+  let usedMarkdown = false;
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (trimmed.startsWith('```')) {
+      inFence = !inFence;
+      currentListKey = null;
+      continue;
+    }
+    if (inFence || !trimmed || trimmed.startsWith('#') || trimmed === '---' || trimmed === '...') {
+      continue;
+    }
+
+    const bulletMatch = trimmed.match(/^(?:[-*+•]|\d+[.)])\s+(.*)$/);
+    const hadBullet = Boolean(bulletMatch);
+    const content = bulletMatch ? bulletMatch[1].trim() : trimmed;
+
+    const wrappedKv = content.match(
+      /^(\*\*|__|[*`])([A-Za-z0-9][A-Za-z0-9 _/()?-]*?)(?::\1|\1\s*:)\s*(.*)$/
+    );
+    const plainKv = wrappedKv
+      ? null
+      : content.match(/^([A-Za-z0-9][A-Za-z0-9 _/()?-]*?)\s*:\s*(.*)$/);
+    const isKvLine = Boolean(wrappedKv || plainKv);
+
+    if (currentListKey && hadBullet && !isKvLine) {
+      const item = stripMarkdownWrappers(content);
+      if (item) {
+        result[currentListKey].push(item);
+      }
+      continue;
+    }
+
+    if (!isKvLine) {
+      currentListKey = null;
+      continue;
+    }
+
+    const rawKey = wrappedKv ? wrappedKv[2] : plainKv[1];
+    const rawVal = (wrappedKv ? wrappedKv[3] : plainKv[2]).trim();
+    const mappedKey = normalizeKey(rawKey);
+
+    if (!mappedKey) {
+      currentListKey = null;
+      continue;
+    }
+
+    if (Object.prototype.hasOwnProperty.call(result, mappedKey)) {
+      currentListKey = null;
+      continue;
+    }
+
+    if (hadBullet || Boolean(wrappedKv)) {
+      usedMarkdown = true;
+    }
+
+    if (!rawVal) {
+      result[mappedKey] = [];
+      currentListKey = mappedKey;
+      continue;
+    }
+
+    currentListKey = null;
+    if (rawVal.startsWith('[') && rawVal.endsWith(']') && !/^\[[^\]]*\]\(https?:\/\//i.test(rawVal)) {
+      const inner = rawVal.slice(1, -1).trim();
+      result[mappedKey] = inner
+        ? inner.split(',').map((p) => stripMarkdownWrappers(p)).filter(Boolean)
+        : [];
+    } else if (rawVal === 'true') {
+      result[mappedKey] = true;
+    } else if (rawVal === 'false') {
+      result[mappedKey] = false;
+    } else if (mappedKey === 'url' || mappedKey === 'github') {
+      result[mappedKey] = cleanUrlValue(rawVal);
+    } else if (['name', 'category', 'license', 'agent'].includes(mappedKey)) {
+      result[mappedKey] = stripMarkdownWrappers(rawVal);
+    } else {
+      result[mappedKey] = unquote(rawVal);
+    }
+  }
+
+  return { data: result, usedMarkdown };
+}
+
 function parseIssueForm(body) {
   const result = {};
   const normalized = body.replace(/\r\n/g, '\n');
@@ -120,7 +287,8 @@ function parseIssueForm(body) {
     if (!mappedKey) continue;
     const content = section.slice(nl + 1).trim();
     if (!content || content === '_No response_' || content.toLowerCase() === 'none') continue;
-    result[mappedKey] = content;
+    result[mappedKey] =
+      mappedKey === 'url' || mappedKey === 'github' ? cleanUrlValue(content) : content;
   }
 
   return Object.keys(result).length > 0 ? result : null;
@@ -137,12 +305,16 @@ function mapObjectKeys(obj) {
 
 function extractTitleName(title) {
   const t = String(title || '').trim();
-  const match = t.match(/^\s*(?:\[\s*(?:submit|add|entry)\s*\]|(?:submit|add|entry)\s*:)\s*(.+)$/i);
-  return match ? match[1].trim() : '';
+  const match = t.match(SUBMISSION_PREFIX_RE);
+  if (!match) return '';
+  const remainder = t.slice(match[0].length).trim();
+  if (!remainder) return '';
+  const parts = remainder.split(/\s+[—–-]\s+/);
+  return (parts[0] || remainder).trim();
 }
 
 function hasSubmissionPrefix(title) {
-  return /^\s*(?:\[\s*(?:submit|add|entry)\s*\]|(?:submit|add|entry)\s*[:\-])\s*/i.test(String(title || ''));
+  return SUBMISSION_PREFIX_RE.test(String(title || ''));
 }
 
 export function parseIssue(title = '', body = '', labels = []) {
@@ -203,18 +375,23 @@ export function parseIssue(title = '', body = '', labels = []) {
     }
   }
 
-  // 5. Plain key: value lines fallback
+  // 5. Markdown bullet lists or plain key: value lines fallback
   if (!data) {
-    const parsedKv = parseSimpleYaml(text);
+    const { data: parsedKv, usedMarkdown } = parseMarkdownKv(text);
     if (Object.keys(parsedKv).length >= 2) {
       data = parsedKv;
-      format = 'key_value';
+      format = usedMarkdown ? 'markdown_kv' : 'key_value';
     }
   }
 
   const titleIndicatesSubmission = hasSubmissionPrefix(title);
   const labelIndicatesSubmission = labelNames.includes('submission');
-  const bodyIndicatesSubmission = Boolean(data && data.url && (data.name || data.description));
+  const bodyIndicatesSubmission = Boolean(
+    data &&
+      typeof data.url === 'string' &&
+      /^https?:\/\//i.test(data.url.trim()) &&
+      (data.name || data.description)
+  );
   const isSubmission = titleIndicatesSubmission || labelIndicatesSubmission || bodyIndicatesSubmission;
 
   if (!isSubmission) {

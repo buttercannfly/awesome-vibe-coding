@@ -61,7 +61,7 @@ curl -fsS -X POST \
   }'
 ```
 
-Accepted Issue formats: fenced JSON, raw JSON, fenced YAML, GitHub Issue Form markdown, or plain `key: value` lines.
+Accepted Issue formats: fenced JSON, raw JSON, fenced YAML, GitHub Issue Form markdown, Markdown bullet lists (`- **Name**: ...`), or plain `key: value` lines.
 
 ---
 
