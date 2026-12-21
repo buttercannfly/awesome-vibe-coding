@@ -219,7 +219,10 @@ export async function processIssueSubmission({
   }
 
   // Community Star check (anti-spam step, run ONLY after quality checks pass)
-  const starResult = await checkStar(author, repoFull, token, { retryOnce: isRecheck });
+  const starResult = await checkStar(author, repoFull, token, {
+    retryOnce: sourceEvent !== 'schedule',
+    retryDelayMs: 3000,
+  });
   if (!starResult.starred) {
     if (sourceEvent === 'watch') {
       console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);

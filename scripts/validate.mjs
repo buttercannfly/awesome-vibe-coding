@@ -92,7 +92,14 @@ export function normalizeUrl(rawUrl) {
 
 export function extractGithubRepoUrl(rawUrl) {
   try {
-    const parsed = new URL(rawUrl);
+    const trimmed = String(rawUrl || '').trim();
+    const shorthand = trimmed.match(/^([a-z0-9_.-]+)\/([a-z0-9_.-]+)$/i);
+    if (shorthand) {
+      const owner = shorthand[1];
+      const repo = shorthand[2].replace(/\.git$/i, '');
+      if (owner && repo) return `https://github.com/${owner}/${repo}`;
+    }
+    const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:') return null;
     if (parsed.hostname.toLowerCase().replace(/^www\./, '') !== 'github.com') return null;
     const parts = parsed.pathname.split('/').filter(Boolean);

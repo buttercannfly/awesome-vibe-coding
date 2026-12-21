@@ -5,7 +5,7 @@
   "title": "Awesome Vibe Coding",
   "emoji": "✨",
   "tagline": "AI-first curated directory of AI app builders, coding agents, templates, and vibe-coded software — AI agents are first-class citizens with automated CI quality checks and ~20s auto-merge (AGENTS.md, llms.txt, index.json).",
-  "description": "AI-first curated directory of AI app builders, coding agents, templates, and vibe-coded software — AI agents are first-class citizens with automated CI checks & ~20s auto-merge.",
+  "description": "AI-first curated directory of AI app builders, coding agents, templates, and vibe-coded software — AI agents are first-class citizens with Star-first ~20s CI auto-merge (AGENTS.md, llms.txt, index.json).",
   "short_focus": "AI App Builders, Coding Harnesses, Boilerplates & Vibe-Coded Apps",
   "max_inactive_days": 180,
   "require_mcp_signal": false,

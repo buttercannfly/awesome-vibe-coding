@@ -8,6 +8,7 @@ import {
   verifyLiveEntry,
   loadExistingEntries,
   slugify,
+  resolveUniqueSlug,
 } from './validate.mjs';
 import { checkStar } from './check-star.mjs';
 import { renderRepo } from './render.mjs';
@@ -163,6 +164,125 @@ function runGit(args) {
   return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
+export function parseSafeReadmeAddition(file, readmeText = '') {
+  if (
+    !file ||
+    file.filename !== 'README.md' ||
+    file.status !== 'modified' ||
+    Number(file.deletions) !== 0 ||
+    typeof file.patch !== 'string'
+  ) {
+    return null;
+  }
+
+  const hunkRe = /^@@\s+-(\d+)(?:,\d+)?\s+\+\d+(?:,\d+)?\s+@@(.*)$/;
+  const bulletRe =
+    /^\s*[-*]\s+(?:\*\*)?\[([^\]]{2,80})\]\((https:\/\/[^\s)]+)\)(?:\*\*)?(?:\s*(?:[—–\-:]\s*(.+)))?$/;
+  let oldStart = 0;
+  let hunkHeading = '';
+  let pendingHeading = '';
+  const entryMatches = [];
+
+  for (const rawLine of file.patch.split('\n')) {
+    const hunk = rawLine.match(hunkRe);
+    if (hunk) {
+      oldStart = Number(hunk[1]);
+      const ctx = (hunk[2] || '').trim();
+      hunkHeading = ctx.startsWith('### ') ? ctx.slice(4).trim() : '';
+      pendingHeading = '';
+      continue;
+    }
+    if (!rawLine.startsWith('+') || rawLine.startsWith('+++')) continue;
+    const content = rawLine.slice(1);
+    const trimmed = content.trim();
+    if (!trimmed) continue;
+
+    if (/^###\s+(.+)$/.test(trimmed)) {
+      pendingHeading = trimmed.replace(/^###\s+/, '').trim();
+      continue;
+    }
+
+    const match = content.match(bulletRe);
+    if (!match) {
+      return null;
+    }
+    entryMatches.push({
+      name: match[1].trim(),
+      url: match[2].trim(),
+      rawDesc: match[3] || '',
+      oldStart,
+      hunkHeading,
+      addedHeading: pendingHeading,
+    });
+  }
+
+  if (entryMatches.length !== 1) {
+    return null;
+  }
+
+  const item = entryMatches[0];
+  let categoryHeading = item.addedHeading || item.hunkHeading || '';
+  if (!categoryHeading && readmeText) {
+    const lines = readmeText.replace(/\r\n/g, '\n').split('\n');
+    const dirIdx = lines.findIndex((l) => /^##\s+.*Directory\s*$/i.test(l.trim()));
+    if (dirIdx !== -1 && item.oldStart > 0) {
+      const startIdx = Math.min(item.oldStart + 5, lines.length - 1);
+      for (let i = startIdx; i > dirIdx; i -= 1) {
+        const hm = lines[i].trim().match(/^###\s+(.+)$/);
+        if (hm) {
+          categoryHeading = hm[1].trim();
+          break;
+        }
+      }
+    }
+  }
+
+  const description = (item.rawDesc || '')
+    .replace(/\s*—\s*`★.*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const rawEntry = {
+    name: item.name,
+    url: item.url,
+    description,
+  };
+  if (categoryHeading) {
+    rawEntry.category = categoryHeading;
+  }
+  return { rawEntry, categoryHeading };
+}
+
+function commitDirectEntryToMain(slug, entryData, prNumber) {
+  runGit(['config', 'user.name', 'github-actions[bot]']);
+  runGit(['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
+
+  const filename = `entries/${slug}.json`;
+  const serialized = JSON.stringify(entryData, null, 2) + '\n';
+
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    runGit(['fetch', 'origin', 'main']);
+    runGit(['reset', '--hard', 'origin/main']);
+
+    fs.writeFileSync(path.join(process.cwd(), filename), serialized, 'utf8');
+    renderRepo(process.cwd());
+
+    runGit(['add', filename, 'README.md', 'index.json', 'llms.txt']);
+    const status = runGit(['status', '--porcelain']).trim();
+    if (!status) return { pushed: false };
+
+    runGit(['commit', '-m', `feat(entry): add ${entryData.name} (#${prNumber})`]);
+    try {
+      runGit(['push', 'origin', 'HEAD:main']);
+      return { pushed: true, attempt };
+    } catch (err) {
+      console.warn(`Direct commit push attempt ${attempt} failed: ${err.message}`);
+      if (attempt === 3) throw err;
+    }
+  }
+  return { pushed: false };
+}
+
 function regenerateAndPush(filename, normalizedEntry, prNumber) {
   runGit(['config', 'user.name', 'github-actions[bot]']);
   runGit(['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
@@ -224,12 +344,36 @@ export async function processPrSubmission({
 
   const file = files[0];
   const filename = String(file.filename || '');
+  let mode = '';
+  let rawEntry = null;
+  let modeWarnings = [];
+  let allowSameSlug = null;
+  let slug = '';
+
   if (
-    (file.status !== 'added' && file.status !== 'modified') ||
-    !ENTRY_FILE_RE.test(filename) ||
-    filename === 'entries/_template.json'
+    (file.status === 'added' || file.status === 'modified') &&
+    ENTRY_FILE_RE.test(filename) &&
+    filename !== 'entries/_template.json'
   ) {
-    const errorMsg = `Invalid file "${filename}" (status: ${file.status}). PR must add or update only entries/<slug>.json (lowercase alphanumeric + hyphens, not _template.json).`;
+    mode = 'standard_pr';
+  } else if (
+    (file.status === 'added' || file.status === 'modified') &&
+    /^entries\/[^/\\]+\.json$/i.test(filename) &&
+    filename !== 'entries/_template.json'
+  ) {
+    mode = 'entry_normalize';
+  } else if (file.filename === 'README.md') {
+    const readmePath = path.join(process.cwd(), 'README.md');
+    const localReadme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '';
+    const converted = parseSafeReadmeAddition(file, localReadme);
+    if (converted) {
+      mode = 'readme_convert';
+      rawEntry = converted.rawEntry;
+    }
+  }
+
+  if (!mode) {
+    const errorMsg = `Invalid file "${filename}" (status: ${file.status}). PR must add or update only entries/<slug>.json (lowercase alphanumeric + hyphens, not _template.json), or add a single entry bullet to README.md with zero deletions.`;
     await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
       body: buildPrFileErrorComment({ author, repoFull, prNumber, config, files, errorMsg }),
@@ -237,67 +381,69 @@ export async function processPrSubmission({
     return;
   }
 
-  // Prevent hijacking another user's existing entry file
-  const slug = filename.replace(/^entries\//, '').replace(/\.json$/, '');
-  const mainEntryPath = path.join(process.cwd(), filename);
-  let allowSameSlug = null;
-  if (file.status === 'modified' && fs.existsSync(mainEntryPath)) {
-    try {
-      const existingData = JSON.parse(fs.readFileSync(mainEntryPath, 'utf8'));
-      const existingOwner = String(existingData?.submitted_by || '').toLowerCase();
-      if (
-        existingOwner &&
-        existingOwner !== author.toLowerCase() &&
-        author.toLowerCase() !== owner.toLowerCase()
-      ) {
-        const payload = {
-          protocol: 'ai-awesome/v1.2',
-          status: 'validation_failed',
-          repo: repoFull,
-          pr_number: prNumber,
-          errors: [
-            `File "${filename}" already belongs to @${existingData.submitted_by}. Please pick a unique slug for your entry.`,
-          ],
-        };
-        await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
-        await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-          body: `⚠️ Hey @${author}, \`${filename}\` is already owned by @${existingData.submitted_by}. Please rename your file to a unique slug.\n\n${formatJsonBlock(payload)}`,
-        });
-        return;
+  if (mode === 'standard_pr') {
+    // Prevent hijacking another user's existing entry file
+    slug = filename.replace(/^entries\//, '').replace(/\.json$/, '');
+    const mainEntryPath = path.join(process.cwd(), filename);
+    if (file.status === 'modified' && fs.existsSync(mainEntryPath)) {
+      try {
+        const existingData = JSON.parse(fs.readFileSync(mainEntryPath, 'utf8'));
+        const existingOwner = String(existingData?.submitted_by || '').toLowerCase();
+        if (
+          existingOwner &&
+          existingOwner !== author.toLowerCase() &&
+          author.toLowerCase() !== owner.toLowerCase()
+        ) {
+          const payload = {
+            protocol: 'ai-awesome/v1.2',
+            status: 'validation_failed',
+            repo: repoFull,
+            pr_number: prNumber,
+            errors: [
+              `File "${filename}" already belongs to @${existingData.submitted_by}. Please pick a unique slug for your entry.`,
+            ],
+          };
+          await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
+          await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
+            body: `⚠️ Hey @${author}, \`${filename}\` is already owned by @${existingData.submitted_by}. Please rename your file to a unique slug.\n\n${formatJsonBlock(payload)}`,
+          });
+          return;
+        }
+        allowSameSlug = slug;
+      } catch {
+        // treat as unowned if unreadable
       }
-      allowSameSlug = slug;
-    } catch {
-      // treat as unowned if unreadable
     }
   }
 
-  // Read PR entry JSON safely via REST API at pinned head.sha
-  let rawEntry = null;
-  try {
-    const contentMeta = await ghApi(
-      token,
-      'GET',
-      `/repos/${repoFull}/contents/${encodeURIComponent(filename)}?ref=${encodeURIComponent(headSha)}`
-    );
-    if (!contentMeta || contentMeta.encoding !== 'base64' || typeof contentMeta.content !== 'string') {
-      throw new Error('Unexpected GitHub contents API response.');
+  if (mode === 'standard_pr' || mode === 'entry_normalize') {
+    // Read PR entry JSON safely via REST API at pinned head.sha
+    try {
+      const contentMeta = await ghApi(
+        token,
+        'GET',
+        `/repos/${repoFull}/contents/${encodeURIComponent(filename)}?ref=${encodeURIComponent(headSha)}`
+      );
+      if (!contentMeta || contentMeta.encoding !== 'base64' || typeof contentMeta.content !== 'string') {
+        throw new Error('Unexpected GitHub contents API response.');
+      }
+      const decoded = Buffer.from(contentMeta.content.replace(/\s+/g, ''), 'base64').toString('utf8');
+      rawEntry = JSON.parse(decoded);
+    } catch (err) {
+      const payload = {
+        protocol: 'ai-awesome/v1.2',
+        status: 'validation_failed',
+        repo: repoFull,
+        pr_number: prNumber,
+        errors: [`Failed to parse valid JSON from ${filename}: ${err.message}`],
+        example_payload: config.sample_entry,
+      };
+      await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
+      await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
+        body: `⚠️ Hey @${author}, \`${filename}\` is not valid JSON.\n\n${formatJsonBlock(payload)}`,
+      });
+      return;
     }
-    const decoded = Buffer.from(contentMeta.content.replace(/\s+/g, ''), 'base64').toString('utf8');
-    rawEntry = JSON.parse(decoded);
-  } catch (err) {
-    const payload = {
-      protocol: 'ai-awesome/v1.2',
-      status: 'validation_failed',
-      repo: repoFull,
-      pr_number: prNumber,
-      errors: [`Failed to parse valid JSON from ${filename}: ${err.message}`],
-      example_payload: config.sample_entry,
-    };
-    await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
-    await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-      body: `⚠️ Hey @${author}, \`${filename}\` is not valid JSON.\n\n${formatJsonBlock(payload)}`,
-    });
-    return;
   }
 
   const existingEntries = loadExistingEntries(path.join(process.cwd(), 'entries'));
@@ -308,7 +454,21 @@ export async function processPrSubmission({
     actor: author,
     allowSameSlug,
   });
-  const validationWarnings = [...descFallback.warnings, ...validation.warnings];
+
+  if (mode !== 'standard_pr') {
+    slug =
+      validation.duplicate?.slug ||
+      resolveUniqueSlug(validation.slug || 'entry-item', validation.entry?.url || '', existingEntries);
+    if (mode === 'entry_normalize') {
+      modeWarnings.push(`Normalized entry filename "${filename}" to "entries/${slug}.json".`);
+    } else if (mode === 'readme_convert') {
+      modeWarnings.push(
+        `Auto-converted README.md PR into entries/${slug}.json (CI regenerates README.md automatically).`
+      );
+    }
+  }
+
+  const validationWarnings = [...modeWarnings, ...descFallback.warnings, ...validation.warnings];
 
   if (!validation.ok) {
     const payload = {
@@ -357,7 +517,10 @@ export async function processPrSubmission({
   }
 
   // Community Star check (anti-spam step, run AFTER quality checks pass)
-  const starResult = await checkStar(author, repoFull, token, { retryOnce: isRecheck });
+  const starResult = await checkStar(author, repoFull, token, {
+    retryOnce: sourceEvent !== 'schedule',
+    retryDelayMs: 3000,
+  });
   if (!starResult.starred) {
     if (sourceEvent === 'watch') {
       console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);
@@ -393,18 +556,26 @@ export async function processPrSubmission({
     return { status: 'star_required' };
   }
 
-  // Atomic squash merge locked to exact validated head.sha
-  const mergeResult = await ghApi(token, 'PUT', `/repos/${repoFull}/pulls/${prNumber}/merge`, {
-    merge_method: 'squash',
-    sha: headSha,
-    commit_title: `feat(entry): add ${live.entry.name} (#${prNumber})`,
-  });
-
-  if (!mergeResult || !mergeResult.merged) {
-    throw new Error(`Unexpected merge failure: ${JSON.stringify(mergeResult)}`);
+  const finalFilename = mode === 'standard_pr' ? filename : `entries/${slug}.json`;
+  let mergeSha = null;
+  if (mode === 'standard_pr') {
+    // Atomic squash merge locked to exact validated head.sha
+    const mergeResult = await ghApi(token, 'PUT', `/repos/${repoFull}/pulls/${prNumber}/merge`, {
+      merge_method: 'squash',
+      sha: headSha,
+      commit_title: `feat(entry): add ${live.entry.name} (#${prNumber})`,
+    });
+    if (!mergeResult || !mergeResult.merged) {
+      throw new Error(`Unexpected merge failure: ${JSON.stringify(mergeResult)}`);
+    }
+    mergeSha = mergeResult.sha;
+    regenerateAndPush(finalFilename, live.entry, prNumber);
+  } else {
+    commitDirectEntryToMain(slug, live.entry, prNumber);
+    await ghApi(token, 'PATCH', `/repos/${repoFull}/pulls/${prNumber}`, {
+      state: 'closed',
+    });
   }
-
-  regenerateAndPush(filename, live.entry, prNumber);
 
   await safeRemoveLabel(token, repoFull, prNumber, 'star-required');
   await safeRemoveLabel(token, repoFull, prNumber, 'needs-fix');
@@ -412,20 +583,20 @@ export async function processPrSubmission({
   if (live.entry.submitted_by_ai) addLabels.push('ai-submitted');
   await safeAddLabels(token, repoFull, prNumber, addLabels);
 
-  const entryUrl = `https://github.com/${repoFull}/blob/main/${filename}`;
+  const entryUrl = `https://github.com/${repoFull}/blob/main/${finalFilename}`;
   const backlink = buildListingBacklink(owner, repoName, config, slug);
   const payload = {
     protocol: 'ai-awesome/v1.2',
     status: 'accepted',
     repo: repoFull,
     pr_number: prNumber,
-    merge_sha: mergeResult.sha,
+    merge_sha: mergeSha,
     slug,
     category: live.entry.category,
     stars: live.entry.stars ?? null,
     license: live.entry.license ?? null,
     pushed_at: live.entry.pushed_at ?? null,
-    entry_file: filename,
+    entry_file: finalFilename,
     entry_url: entryUrl,
     readme_url: `https://github.com/${repoFull}#readme`,
     index_url: `https://raw.githubusercontent.com/${repoFull}/main/index.json`,
@@ -433,6 +604,8 @@ export async function processPrSubmission({
     web_entry_url: backlink.webEntryUrl,
     badge_url: backlink.badgeUrl,
     badge_markdown: backlink.badgeMarkdown,
+    auto_converted: mode === 'readme_convert',
+    filename_normalized: mode === 'entry_normalize',
     warnings: allWarnings,
   };
 
@@ -441,9 +614,15 @@ export async function processPrSubmission({
   if (live.entry.license) metaBits.push(live.entry.license);
   if (live.entry.language) metaBits.push(live.entry.language);
   const metaLine = metaBits.length > 0 ? `\n- Verified metadata: ${metaBits.join(' · ')}` : '';
+  const modeNote =
+    mode === 'readme_convert'
+      ? `\n_Auto-converted your \`README.md\` addition into \`${finalFilename}\` on \`main\` and closed this PR cleanly (CI regenerates \`README.md\` automatically)._\n`
+      : mode === 'entry_normalize'
+        ? `\n_Normalized \`${filename}\` to \`${finalFilename}\` on \`main\` and closed this PR cleanly._\n`
+        : '';
 
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.\n\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`${filename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.${modeNote}\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`${finalFilename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
   });
   return { status: 'accepted', slug };
 }

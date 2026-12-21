@@ -313,6 +313,54 @@ function extractTitleName(title) {
   return (parts[0] || remainder).trim();
 }
 
+function parseProseSubmission(text, titleName = '') {
+  const withoutFences = String(text || '').replace(/```[\s\S]*?```/g, ' ');
+  const isSelfUrl = (u) => /github\.com\/buttercannfly\//i.test(u);
+
+  let foundUrl = '';
+  let foundName = '';
+  let rawMatch = '';
+
+  const mdLinkRe = /\[([^\]]{2,80})\]\((https:\/\/[^\s)]+)\)/gi;
+  for (const m of withoutFences.matchAll(mdLinkRe)) {
+    const label = m[1].trim();
+    const url = m[2].replace(/[.,;:!?]+$/, '');
+    if (isSelfUrl(url)) continue;
+    foundUrl = url;
+    rawMatch = m[0];
+    if (!titleName && !/^https?:\/\//i.test(label)) {
+      foundName = label;
+    }
+    break;
+  }
+
+  if (!foundUrl) {
+    const bareUrlRe = /https:\/\/[^\s<>)"'\]]+/gi;
+    for (const m of withoutFences.matchAll(bareUrlRe)) {
+      const url = m[0].replace(/[.,;:!?]+$/, '');
+      if (isSelfUrl(url)) continue;
+      foundUrl = url;
+      rawMatch = m[0];
+      break;
+    }
+  }
+
+  if (!foundUrl) return null;
+
+  const cleaned = withoutFences
+    .replace(rawMatch, foundName ? foundName : ' ')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/gi, '$1')
+    .replace(/\(\s*\)/g, ' ')
+    .replace(/[`*_]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const out = { url: foundUrl };
+  if (foundName) out.name = foundName;
+  if (cleaned) out.description = cleaned;
+  return out;
+}
+
 function hasSubmissionPrefix(title) {
   return SUBMISSION_PREFIX_RE.test(String(title || ''));
 }
@@ -386,6 +434,16 @@ export function parseIssue(title = '', body = '', labels = []) {
 
   const titleIndicatesSubmission = hasSubmissionPrefix(title);
   const labelIndicatesSubmission = labelNames.includes('submission');
+
+  // 6. Freeform prose fallback (ONLY when title or label explicitly indicates a submission)
+  if ((titleIndicatesSubmission || labelIndicatesSubmission) && (!data || !data.url)) {
+    const prose = parseProseSubmission(text, extractTitleName(title));
+    if (prose) {
+      data = { ...(data || {}), ...prose };
+      if (!format) format = 'prose_fallback';
+    }
+  }
+
   const bodyIndicatesSubmission = Boolean(
     data &&
       typeof data.url === 'string' &&

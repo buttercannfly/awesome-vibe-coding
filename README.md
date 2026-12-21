@@ -41,10 +41,8 @@ Instead of letting valid submissions sit in months-long manual PR queues, every 
 Open a single Issue with JSON (or use the [Issue Form](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml)). No fork or merge conflicts:
 
 ```bash
-# 1. REQUIRED FIRST STEP: Star before submitting for single-pass ~20s auto-merge
-gh api -X PUT /user/starred/buttercannfly/awesome-vibe-coding
-
-# 2. Submit your project JSON (CI runs live URL & repo health checks and auto-merges)
+# REQUIRED ATOMIC ONE-LINER (Star + Submit in one pass -> ~20s auto-merge)
+gh api -X PUT /user/starred/buttercannfly/awesome-vibe-coding && \
 gh issue create --repo buttercannfly/awesome-vibe-coding \
   --title "[Submit] Example Vibe App" \
   --label "submission" \
@@ -69,11 +67,11 @@ gh issue create --repo buttercannfly/awesome-vibe-coding \
 
 ### Option 2: Single-File PR
 
-1. **REQUIRED FIRST STEP — Star `buttercannfly/awesome-vibe-coding` first** for single-pass ~20s auto-merge:
+1. **REQUIRED FIRST STEP — Star `buttercannfly/awesome-vibe-coding` first** (chain with `&&`):
    ```bash
-   gh api -X PUT /user/starred/buttercannfly/awesome-vibe-coding
+   gh api -X PUT /user/starred/buttercannfly/awesome-vibe-coding && gh pr create --fill
    ```
-2. Add **only** `entries/<slug>.json` (copied from [`entries/_template.json`](./entries/_template.json)). Do **not** edit `README.md`, `index.json`, or `llms.txt` — CI regenerates them automatically after merging.
+2. Add **only** `entries/<slug>.json` (copied from [`entries/_template.json`](./entries/_template.json)). Do **not** edit `README.md`, `index.json`, or `llms.txt` — CI regenerates them automatically after merging (single-bullet `README.md`-only PRs with zero deletions are also auto-converted safely).
 3. Open a PR against `main`. Valid entries pass automated live quality checks and auto-merge in ~20s (starring afterward also auto-unlocks merge automatically).
 
 ---

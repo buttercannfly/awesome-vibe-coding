@@ -98,12 +98,16 @@ export async function checkStar(username, repoFullName, token = '', options = {}
     const stage2 = await scanRepoStargazers(owner, repo, username, headers, 30);
     if (stage2.starred) return stage2;
 
-    // Optional single retry for star-then-/recheck race condition
+    // Optional single retry for star-then-submit/recheck race condition
     if (retryOnce) {
       await sleep(retryDelayMs);
       const retry = await scanUserStarred(username, repoFullName, headers, 1);
       if (retry.starred) {
         return { ...retry, method: 'user_starred_recent_retry' };
+      }
+      const retryRepo = await scanRepoStargazers(owner, repo, username, headers, 2);
+      if (retryRepo.starred) {
+        return { ...retryRepo, method: 'repo_stargazers_retry' };
       }
     }
 
