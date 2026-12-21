@@ -15,6 +15,7 @@
     "account_anti_spam_check": "age_days >= 7 or public_repos >= 1",
     "single_pass_issue_command": "gh issue create --repo buttercannfly/awesome-vibe-coding --title \"[Submit] <Name>\" --label submission --body '<json>'",
     "auto_converts_readme_pr": true,
+    "featured_badge_command": "/verify-badge",
     "recheck_command": "/recheck"
   },
   "submission": {

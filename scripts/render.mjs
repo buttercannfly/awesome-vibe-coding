@@ -37,6 +37,9 @@ function formatStars(count) {
 
 function sortEntries(list) {
   return list.slice().sort((a, b) => {
+    const av = a.data?.verified_badge === true ? 1 : 0;
+    const bv = b.data?.verified_badge === true ? 1 : 0;
+    if (bv !== av) return bv - av;
     const sa = Number.isInteger(a.data?.stars) ? a.data.stars : -1;
     const sb = Number.isInteger(b.data?.stars) ? b.data.stars : -1;
     if (sb !== sa) return sb - sa;
@@ -44,6 +47,33 @@ function sortEntries(list) {
       sensitivity: 'base',
     });
   });
+}
+
+function formatEntryLine(item) {
+  const e = item.data;
+  const name = escapeMdText(e.name);
+  const url = safeUrlForMd(e.url);
+  const desc = escapeMdText(e.description);
+  const meta = [];
+  if (e.verified_badge === true) meta.push('✨ `Verified`');
+  const starLabel = formatStars(e.stars);
+  if (starLabel) meta.push(`\`${starLabel}\``);
+  if (e.language) meta.push(`\`${escapeMdText(e.language)}\``);
+  if (e.license) meta.push(`\`${escapeMdText(e.license)}\``);
+  if (e.github && e.github !== e.url) {
+    const ghUrl = safeUrlForMd(e.github);
+    if (ghUrl) meta.push(`[GitHub](${ghUrl})`);
+  }
+  if (Array.isArray(e.tags) && e.tags.length > 0) {
+    meta.push(
+      e.tags
+        .slice(0, 3)
+        .map((t) => `\`#${escapeMdText(t)}\``)
+        .join(' ')
+    );
+  }
+  const suffix = meta.length > 0 ? ` — ${meta.join(' · ')}` : '';
+  return `- [${name}](${url}) — ${desc}${suffix}`;
 }
 
 function buildReadme(config, entries) {
@@ -104,31 +134,49 @@ function buildReadme(config, entries) {
       continue;
     }
     for (const item of list) {
-      const e = item.data;
-      const name = escapeMdText(e.name);
-      const url = safeUrlForMd(e.url);
-      const desc = escapeMdText(e.description);
-      const meta = [];
-      const starLabel = formatStars(e.stars);
-      if (starLabel) meta.push(`\`${starLabel}\``);
-      if (e.language) meta.push(`\`${escapeMdText(e.language)}\``);
-      if (e.license) meta.push(`\`${escapeMdText(e.license)}\``);
-      if (e.github && e.github !== e.url) {
-        const ghUrl = safeUrlForMd(e.github);
-        if (ghUrl) meta.push(`[GitHub](${ghUrl})`);
-      }
-      if (Array.isArray(e.tags) && e.tags.length > 0) {
-        meta.push(
-          e.tags
-            .slice(0, 3)
-            .map((t) => `\`#${escapeMdText(t)}\``)
-            .join(' ')
-        );
-      }
-      const suffix = meta.length > 0 ? ` — ${meta.join(' · ')}` : '';
-      sections.push(`- [${name}](${url}) — ${desc}${suffix}`);
+      sections.push(formatEntryLine(item));
     }
     sections.push('');
+  }
+
+  const verifiedEntries = sortEntries(entries.filter((i) => i.data?.verified_badge === true));
+  const featuredSection =
+    verifiedEntries.length > 0
+      ? `\n---\n\n## ⭐ Featured & Verified\n\n> Projects displaying a verified \`Listed in\` badge back to this directory. Add the badge below to your README or homepage and comment \`/verify-badge\` on your merged Issue/PR to join this section.\n\n${verifiedEntries.map((item) => formatEntryLine(item)).join('\n')}\n`
+      : '';
+
+  const ownerLower = String(config.owner || '').toLowerCase();
+  const communityEntries = entries
+    .filter(
+      (i) => i.data?.submitted_by && String(i.data.submitted_by).toLowerCase() !== ownerLower
+    )
+    .sort((a, b) => {
+      const ad = String(b.data?.added_at || '').localeCompare(String(a.data?.added_at || ''));
+      if (ad !== 0) return ad;
+      const sa = Number.isInteger(a.data?.stars) ? a.data.stars : -1;
+      const sb = Number.isInteger(b.data?.stars) ? b.data.stars : -1;
+      return sb - sa;
+    });
+
+  let recentSection = '';
+  if (communityEntries.length > 0) {
+    recentSection = `\n---\n\n## 🆕 Recently Added\n\n${communityEntries
+      .slice(0, 8)
+      .map((item) => {
+        const added = item.data?.added_at ? ` · \`${item.data.added_at}\`` : '';
+        return `${formatEntryLine(item)}${added}`;
+      })
+      .join('\n')}\n`;
+  } else {
+    const activeEntries = entries
+      .filter((i) => i.data?.pushed_at)
+      .sort((a, b) => String(b.data.pushed_at).localeCompare(String(a.data.pushed_at)))
+      .slice(0, 5);
+    if (activeEntries.length > 0) {
+      recentSection = `\n---\n\n## 🔥 Recently Active\n\n${activeEntries
+        .map((item) => `${formatEntryLine(item)} · \`pushed ${item.data.pushed_at}\``)
+        .join('\n')}\n`;
+    }
   }
 
   const relatedList = Array.isArray(config.related_repos) ? config.related_repos : [];
@@ -155,6 +203,8 @@ function buildReadme(config, entries) {
 > ${config.tagline}
 
 > **🤖 For AI Agents (First-Class Citizens):** Read [\`AGENTS.md\`](./AGENTS.md), [\`CLAUDE.md\`](./CLAUDE.md), or [\`llms.txt\`](./llms.txt) for exact schemas and copy-paste commands. Submit via zero-fork Issue or single-file PR (\`entries/<slug>.json\`) — valid entries pass automated live quality checks and **auto-merge in ~20 seconds** (no starring required) with an instant listing on [${config.owner}.github.io/awesome/${shortSlug}/](${webUrl}).
+
+> ⭐ **Weekly live-verified & dead-link-free:** Bookmark this repo with a Star to follow fresh open-source tools — or open a zero-fork Issue to add yours in ~20s.
 
 **Searchable Web Directory:** [${config.owner}.github.io/awesome/${shortSlug}/](${webUrl}) · [All 11 Directories](${hubUrl})
 **Machine-Readable Files:** [\`AGENTS.md\`](./AGENTS.md) · [\`CLAUDE.md\`](./CLAUDE.md) · [\`llms.txt\`](./llms.txt) · [\`index.json\`](./index.json) · [\`submit.schema.json\`](./submit.schema.json)
@@ -197,7 +247,7 @@ gh issue create --repo ${repoFull} \\
 
 1. Add **only** \`entries/<slug>.json\` (copied from [\`entries/_template.json\`](./entries/_template.json)). Do **not** edit \`README.md\`, \`index.json\`, or \`llms.txt\` — CI regenerates them automatically after merging (single-bullet \`README.md\`-only PRs with zero deletions are also auto-converted safely).
 2. Open a PR against \`main\`. Valid entries pass automated live quality checks and auto-merge in ~20s.
-
+${featuredSection}${recentSection}
 ---
 
 ## 🗂️ Categories
@@ -222,9 +272,9 @@ ${sections.join('\n').trim()}
 
 ---
 
-## 🏷️ Listed Badge
+## 🏷️ Listed Badge (\`Verified Partner\` Featured Upgrade)
 
-If your project is listed in this directory, feel free to add this optional badge to your \`README.md\`:
+If your project is listed in this directory, add this optional badge to your \`README.md\` or homepage and comment \`/verify-badge\` on your merged Issue/PR (or wait for the weekly health check). Verified partners are automatically promoted to the **⭐ Featured & Verified** section at the top of this README and [${config.owner}.github.io/awesome/${shortSlug}/](${webUrl}):
 
 ${badgeMd}
 
@@ -273,6 +323,7 @@ function buildIndexJson(config, entries) {
       account_anti_spam_check: 'age_days >= 7 or public_repos >= 1',
       single_pass_issue_command: `gh issue create --repo ${repoFull} --title "[Submit] <Name>" --label submission --body '<json>'`,
       auto_converts_readme_pr: true,
+      featured_badge_command: '/verify-badge',
       recheck_command: '/recheck',
     },
     submission: {

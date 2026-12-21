@@ -7,6 +7,7 @@ import {
   validateEntry,
   enrichShortDescriptionFromGithub,
   verifyAuthorReputation,
+  verifyReciprocalBadge,
   verifyLiveEntry,
   loadExistingEntries,
   resolveUniqueSlug,
@@ -58,6 +59,114 @@ async function safeRemoveLabel(token, repoFull, issueNumber, label) {
 
 function formatJsonBlock(payload) {
   return `\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+}
+
+function formatFoldedJsonBlock(payload) {
+  return `<details>\n<summary>Machine-readable JSON payload (<code>ai-awesome/v1.2</code>)</summary>\n\n${formatJsonBlock(payload)}\n\n</details>`;
+}
+
+function commitBadgeUpdateWithRetry(entryPath, entryData, slug, issueNumber) {
+  runGit(['config', 'user.name', 'github-actions[bot]']);
+  runGit(['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
+  const commitMsg = `feat(badge): verify reciprocal badge for ${entryData.name} (#${issueNumber})`;
+  const serialized = JSON.stringify(entryData, null, 2) + '\n';
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    runGit(['fetch', 'origin', 'main']);
+    runGit(['reset', '--hard', 'origin/main']);
+    fs.writeFileSync(entryPath, serialized, 'utf8');
+    renderRepo(process.cwd());
+    runGit(['add', `entries/${slug}.json`, 'README.md', 'index.json', 'llms.txt']);
+    const status = runGit(['status', '--porcelain']).trim();
+    if (!status) return { committed: false };
+    runGit(['commit', '-m', commitMsg]);
+    try {
+      runGit(['push', 'origin', 'HEAD:main']);
+      return { committed: true, attempt };
+    } catch (err) {
+      console.warn(`Badge push attempt ${attempt} failed: ${err.message}`);
+      if (attempt === 3) throw err;
+    }
+  }
+  return { committed: false };
+}
+
+async function handleVerifyBadgeCommand({ token, repoFull, issueNumber, author, commenter }) {
+  const [owner, repoName] = repoFull.split('/');
+  if (
+    commenter.toLowerCase() !== author.toLowerCase() &&
+    commenter.toLowerCase() !== owner.toLowerCase()
+  ) {
+    console.log(`Commenter @${commenter} is neither author @${author} nor owner @${owner}; skipping /verify-badge.`);
+    return;
+  }
+
+  const config = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'repo.config.json'), 'utf8'));
+  const entriesDir = path.join(process.cwd(), 'entries');
+  const comments = await ghApi(token, 'GET', `/repos/${repoFull}/issues/${issueNumber}/comments?per_page=100`);
+
+  let slug = '';
+  for (const c of Array.isArray(comments) ? comments.slice().reverse() : []) {
+    if (c?.user?.login !== 'github-actions[bot]') continue;
+    const body = String(c?.body || '');
+    if (!/"status"\s*:\s*"accepted"/.test(body)) continue;
+    const sm = body.match(/"slug"\s*:\s*"([a-z0-9-]+)"/i);
+    if (sm) {
+      slug = sm[1];
+      break;
+    }
+  }
+
+  if (!slug) {
+    const existing = loadExistingEntries(entriesDir).filter(
+      (item) => String(item.data?.submitted_by || '').toLowerCase() === author.toLowerCase()
+    );
+    if (existing.length === 1) {
+      slug = existing[0].slug;
+    }
+  }
+
+  const entryPath = slug ? path.join(entriesDir, `${slug}.json`) : '';
+  if (!slug || !fs.existsSync(entryPath)) {
+    await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
+      body: `ℹ️ Hey @${commenter}, we couldn't find a merged entry linked to #${issueNumber} yet. Once your submission is accepted, add the \`Listed in\` badge and comment \`/verify-badge\`.`,
+    });
+    return;
+  }
+
+  const entry = JSON.parse(fs.readFileSync(entryPath, 'utf8'));
+  const backlink = buildListingBacklink(owner, repoName, config, slug);
+  const check = await verifyReciprocalBadge(entry, { owner, repo: repoName, token });
+
+  if (check.verified) {
+    const alreadyVerified = entry.verified_badge === true;
+    if (!alreadyVerified) {
+      entry.verified_badge = true;
+      entry.badge_verified_at = new Date().toISOString().slice(0, 10);
+      commitBadgeUpdateWithRetry(entryPath, entry, slug, issueNumber);
+    }
+    await safeAddLabels(token, repoFull, issueNumber, ['verified-partner']);
+    const payload = {
+      protocol: 'ai-awesome/v1.2',
+      status: 'badge_verified',
+      repo: repoFull,
+      issue_number: issueNumber,
+      slug,
+      source: check.source,
+      web_entry_url: backlink.webEntryUrl,
+    };
+    await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
+      body: `✨ **Verified Partner badge confirmed for ${entry.name}!**\n\nFound reciprocal link via \`${check.source}\`. Your listing is now promoted to the **⭐ Featured & Verified** section at the top of [\`README.md\`](https://github.com/${repoFull}#readme) and [${backlink.webEntryUrl}](${backlink.webEntryUrl})!\n\n${formatFoldedJsonBlock(payload)}`,
+    });
+    return;
+  }
+
+  const checkedList = check.checked.length > 0 ? check.checked.join(', ') : 'none reachable';
+  const transientNote = check.hadTransientError
+    ? '\n\n_Note: one or more pages returned a temporary error/403 during verification — please try `/verify-badge` again in a moment._'
+    : '';
+  await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
+    body: `ℹ️ Hey @${commenter}, we checked ${checkedList} for a link to \`${repoFull}\` or \`${owner}.github.io/awesome/\` and didn't spot it yet.${transientNote}\n\nPaste this badge into your project's \`README.md\` or homepage, then comment \`/verify-badge\` to unlock the **⭐ Featured & Verified** spot:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\``,
+  });
 }
 
 function buildListingBacklink(owner, repoName, config, slug) {
@@ -285,7 +394,7 @@ export async function processIssueSubmission({
   const warningNote = allWarnings.length > 0 ? `\n_Notes: ${allWarnings.join(' ')}_\n` : '';
 
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
-    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**.${warningNote}\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`entries/${slug}.json\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n> If this directory saved you time, feel free to star [${repoFull}](https://github.com/${repoFull}) or add the optional badge below to your README.\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**.${warningNote}\n- **Web Directory:** [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- **Entry JSON:** [\`entries/${slug}.json\`](${entryUrl})\n- **Directory:** [\`README.md\`](https://github.com/${repoFull}#readme) · [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### ✨ Free Upgrade: Get Featured at the Top (\`Verified Partner\`)\n\n${backlink.badgeMarkdown}\n\nAdd this badge to your project's \`README.md\` or homepage and comment \`/verify-badge\` here — CI will automatically promote **${live.entry.name}** into the **⭐ Featured & Verified** section at the top of \`README.md\` and the web directory:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n> 💡 If this ~20s automated directory saved you time, feel free to bookmark [**${repoFull}**](https://github.com/${repoFull}) with a ⭐ Star so more builders can discover it (completely optional).\n\n${formatFoldedJsonBlock(payload)}`,
   });
 
   await ghApi(token, 'PATCH', `/repos/${repoFull}/issues/${issueNumber}`, {
@@ -324,18 +433,27 @@ async function main() {
     return;
   }
 
-  if (issue.state !== 'open') {
-    console.log(`Issue #${issue.number} is ${issue.state}; skipping.`);
-    return;
-  }
-
   const isRecheck = eventName === 'issue_comment';
   if (isRecheck) {
     const commentBody = String(event.comment?.body || '');
     const commenter = String(event.comment?.user?.login || '');
     const issueAuthor = String(issue.user?.login || '');
+    if (/\/verify-badge\b/i.test(commentBody)) {
+      await handleVerifyBadgeCommand({
+        token,
+        repoFull,
+        issueNumber: issue.number,
+        author: issueAuthor,
+        commenter,
+      });
+      return;
+    }
+    if (issue.state !== 'open') {
+      console.log(`Issue #${issue.number} is ${issue.state}; skipping.`);
+      return;
+    }
     if (!/\/(recheck|retry|submit)\b/i.test(commentBody)) {
-      console.log('Comment does not contain /recheck, /retry, or /submit; skipping.');
+      console.log('Comment does not contain /recheck, /retry, /submit, or /verify-badge; skipping.');
       return;
     }
     if (
@@ -347,6 +465,9 @@ async function main() {
       );
       return;
     }
+  } else if (issue.state !== 'open') {
+    console.log(`Issue #${issue.number} is ${issue.state}; skipping.`);
+    return;
   }
 
   await processIssueSubmission({ token, repoFull, issue, isRecheck, sourceEvent: eventName });

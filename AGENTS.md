@@ -100,6 +100,7 @@ Accepted Issue formats: fenced JSON, raw JSON, fenced YAML, GitHub Issue Form ma
 - `quality_check_failed` — URL returned 404/5xx or GitHub repo is private/archived/fork/inactive. Resolve and comment `/recheck`.
 - `account_check_failed` — Submitting GitHub account did not meet the anti-spam threshold (≥ 7 days old or ≥ 1 public repo).
 - `already_listed` — Normalized URL already exists (same author can resubmit to update).
+- `badge_verified` — Comment `/verify-badge` on a merged Issue/PR after adding the optional `Listed in` badge to promote your entry to **⭐ Featured & Verified**.
 
 ---
 

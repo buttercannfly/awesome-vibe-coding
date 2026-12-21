@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { loadExistingEntries, parseGithubOwnerRepo } from './validate.mjs';
+import { loadExistingEntries, parseGithubOwnerRepo, verifyReciprocalBadge } from './validate.mjs';
 import { renderRepo } from './render.mjs';
 
 const MAX_CHECKS_PER_RUN = 80;
+const MAX_BADGE_CHECKS_PER_RUN = 25;
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -106,6 +107,48 @@ async function main() {
     console.log('Archived entries spotted:', archived.join(', '));
   }
 
+  // Reciprocal Verified Partner badge scan on community entries
+  const config = JSON.parse(fs.readFileSync(path.join(repoRoot, 'repo.config.json'), 'utf8'));
+  const owner = String(config.owner || 'buttercannfly');
+  const repoName = String(config.repo || '');
+  const latestEntries = loadExistingEntries(entriesDir);
+  const communityEntries = latestEntries
+    .filter(
+      (item) =>
+        item.data?.submitted_by &&
+        String(item.data.submitted_by).toLowerCase() !== owner.toLowerCase()
+    )
+    .sort((a, b) => {
+      const av = a.data?.verified_badge ? 0 : 1;
+      const bv = b.data?.verified_badge ? 0 : 1;
+      if (av !== bv) return av - bv;
+      return String(b.data?.added_at || '').localeCompare(String(a.data?.added_at || ''));
+    })
+    .slice(0, MAX_BADGE_CHECKS_PER_RUN);
+
+  let badgesUpdated = 0;
+  const today = new Date().toISOString().slice(0, 10);
+  for (const item of communityEntries) {
+    try {
+      const res = await verifyReciprocalBadge(item.data, { owner, repo: repoName, token });
+      if (res.verified && item.data.verified_badge !== true) {
+        const next = { ...item.data, verified_badge: true, badge_verified_at: today };
+        fs.writeFileSync(path.join(entriesDir, item.file), JSON.stringify(next, null, 2) + '\n', 'utf8');
+        badgesUpdated += 1;
+      } else if (!res.verified && !res.hadTransientError && item.data.verified_badge === true) {
+        const next = { ...item.data };
+        delete next.verified_badge;
+        delete next.badge_verified_at;
+        fs.writeFileSync(path.join(entriesDir, item.file), JSON.stringify(next, null, 2) + '\n', 'utf8');
+        badgesUpdated += 1;
+      }
+      await sleep(100);
+    } catch (err) {
+      console.warn(`Error checking badge for ${item.file}: ${err.message}`);
+    }
+  }
+  console.log(`Badge check: scanned=${communityEntries.length}, updated=${badgesUpdated}`);
+
   renderRepo(repoRoot);
 
   if (process.env.GITHUB_ACTIONS === 'true') {
@@ -117,7 +160,7 @@ async function main() {
     runGit(['config', 'user.name', 'github-actions[bot]']);
     runGit(['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
     runGit(['add', 'entries/', 'README.md', 'index.json', 'llms.txt']);
-    runGit(['commit', '-m', `chore(health): refresh metadata for ${updated} entries`]);
+    runGit(['commit', '-m', `chore(health): refresh metadata (${updated}) & badges (${badgesUpdated})`]);
     runGit(['push', 'origin', 'HEAD:main']);
     console.log('Committed and pushed refreshed metadata.');
   }

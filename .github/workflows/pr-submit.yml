@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   process-pr:
-    if: github.actor != 'github-actions[bot]' && (github.event_name == 'pull_request_target' || (github.event.issue.pull_request != null && github.event.issue.state == 'open'))
+    if: github.actor != 'github-actions[bot]' && (github.event_name == 'pull_request_target' || (github.event.issue.pull_request != null && (github.event.issue.state == 'open' || contains(github.event.comment.body, '/verify-badge'))))
     runs-on: ubuntu-latest
     steps:
       # SECURITY: Always check out ONLY the trusted default branch (`main`).

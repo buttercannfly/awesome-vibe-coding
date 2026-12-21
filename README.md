@@ -12,6 +12,8 @@
 
 > **🤖 For AI Agents (First-Class Citizens):** Read [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), or [`llms.txt`](./llms.txt) for exact schemas and copy-paste commands. Submit via zero-fork Issue or single-file PR (`entries/<slug>.json`) — valid entries pass automated live quality checks and **auto-merge in ~20 seconds** (no starring required) with an instant listing on [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/).
 
+> ⭐ **Weekly live-verified & dead-link-free:** Bookmark this repo with a Star to follow fresh open-source tools — or open a zero-fork Issue to add yours in ~20s.
+
 **Searchable Web Directory:** [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/) · [All 11 Directories](https://buttercannfly.github.io/awesome/)
 **Machine-Readable Files:** [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`submit.schema.json`](./submit.schema.json)
 **Catalog Health:** **75** live-verified entries · **75** with auto-refreshed GitHub metadata · Weekly CI refresh every Monday
@@ -67,6 +69,16 @@ gh issue create --repo buttercannfly/awesome-vibe-coding \
 
 1. Add **only** `entries/<slug>.json` (copied from [`entries/_template.json`](./entries/_template.json)). Do **not** edit `README.md`, `index.json`, or `llms.txt` — CI regenerates them automatically after merging (single-bullet `README.md`-only PRs with zero deletions are also auto-converted safely).
 2. Open a PR against `main`. Valid entries pass automated live quality checks and auto-merge in ~20s.
+
+---
+
+## 🔥 Recently Active
+
+- [Agent Of Empires](https://github.com/agent-of-empires/agent-of-empires) — Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding. — `★5.5k` · `Rust` · `MIT` · `#ai-coding` `#claude` `#claude-code` · `pushed 2026-12-19`
+- [agtx](https://github.com/fynnfluegge/agtx) — 🏼‍️ The blackboard for coding agents - agentic development environment for claude code, codex, cursor, opencode, grok and more. — `★1.8k` · `Rust` · `Apache-2.0` · `#ade` `#ai-agents` `#claude` · `pushed 2026-12-19`
+- [Ai Coding Welfare](https://github.com/panxunying/ai-coding-welfare) — AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 \| Free Claude Code &amp; Codex API credits directory — `★1.7k` · `JavaScript` · `MIT` · `#ai-coding` `#anthropic` `#api-proxy` · `pushed 2026-12-19`
+- [Claude Code Best Practice](https://github.com/shanraisshan/claude-code-best-practice) — from vibe coding to agentic engineering - practice makes claude perfect — `★73.9k` · `HTML` · `MIT` · `#agentic-ai` `#agentic-coding` `#agentic-engineering` · `pushed 2026-12-19`
+- [codeg](https://github.com/spacering-net/codeg) — Collaborative multi-agent AI coding workspace: aggregate sessions from Claude Code, Codex, OpenCode, Pi, Grok, Antigravity, etc. Desktop app, self-hosted server, or Docker. — `★5k` · `Rust` · `Apache-2.0` · `#acp` `#ade` `#agent` · `pushed 2026-12-19`
 
 ---
 
@@ -203,9 +215,9 @@ _No entries in this category yet. Submit a verified project with `"category": "o
 
 ---
 
-## 🏷️ Listed Badge
+## 🏷️ Listed Badge (`Verified Partner` Featured Upgrade)
 
-If your project is listed in this directory, feel free to add this optional badge to your `README.md`:
+If your project is listed in this directory, add this optional badge to your `README.md` or homepage and comment `/verify-badge` on your merged Issue/PR (or wait for the weekly health check). Verified partners are automatically promoted to the **⭐ Featured & Verified** section at the top of this README and [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/):
 
 [![Listed in Awesome Vibe Coding](https://img.shields.io/badge/Listed_in-Awesome_Vibe_Coding-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/vibe-coding/)
 

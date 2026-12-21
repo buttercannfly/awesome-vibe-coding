@@ -17,5 +17,6 @@ There is **no minimum project star count** — newer open-source projects are we
 
 - **Zero-fork Issue**: Open a [Submission Issue](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml) (or post raw JSON via `gh` / REST API).
 - **Single-file PR**: Copy `entries/_template.json` to `entries/<slug>.json` and open a PR against `main`. Do **not** edit `README.md`, `index.json`, or `llms.txt`.
+- **Optional Featured Upgrade (`/verify-badge`)**: After your entry merges, add the optional `Listed in` badge to your project's `README.md` or homepage and comment `/verify-badge` on your merged Issue/PR (or wait for the weekly health check) to join the **⭐ Featured & Verified** section at the top.
 
 For machine-readable instructions, see [`AGENTS.md`](./AGENTS.md) and [`submit.schema.json`](./submit.schema.json).

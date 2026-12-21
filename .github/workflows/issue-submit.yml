@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   process-submission:
-    if: github.actor != 'github-actions[bot]' && (github.event_name == 'issues' || (github.event.issue.pull_request == null && github.event.issue.state == 'open'))
+    if: github.actor != 'github-actions[bot]' && (github.event_name == 'issues' || (github.event.issue.pull_request == null && (github.event.issue.state == 'open' || contains(github.event.comment.body, '/verify-badge'))))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout trusted main branch

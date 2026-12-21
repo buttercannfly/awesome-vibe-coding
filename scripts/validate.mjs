@@ -594,6 +594,22 @@ export function validateEntry(rawEntry, options = {}) {
   if (agent) entry.agent = agent;
   entry.added_at = addedAt;
 
+  // Never trust user-supplied verified_badge fields; preserve only from existing verified entry
+  const existingMatch = allowSameSlug
+    ? existingEntries.find((item) => item.slug === allowSameSlug)
+    : duplicate
+      ? existingEntries.find((item) => item.slug === duplicate.slug)
+      : null;
+  if (existingMatch?.data?.verified_badge === true) {
+    entry.verified_badge = true;
+    if (
+      typeof existingMatch.data.badge_verified_at === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(existingMatch.data.badge_verified_at)
+    ) {
+      entry.badge_verified_at = existingMatch.data.badge_verified_at;
+    }
+  }
+
   return {
     ok: errors.length === 0,
     errors,
@@ -602,6 +618,94 @@ export function validateEntry(rawEntry, options = {}) {
     entry,
     slug,
   };
+}
+
+function escapeRegExp(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Verifies whether a listed project's GitHub README or homepage displays a
+ * reciprocal link/badge back to this directory or the searchable web hub.
+ * Distinguishes transient errors from confirmed removals so weekly checks
+ * never revoke Verified status on temporary timeouts or 403s.
+ */
+export async function verifyReciprocalBadge(entry, options = {}) {
+  const { owner = 'buttercannfly', repo = '', token = '' } = options;
+  const shortSlug = String(repo || '').replace(/^awesome-/, '');
+  const patterns = [];
+  if (owner && repo) {
+    patterns.push(`github\\.com\\/${escapeRegExp(owner)}\\/${escapeRegExp(repo)}(?=[/"')\\]\\?#\\s]|$)`);
+  }
+  if (owner && shortSlug) {
+    patterns.push(`${escapeRegExp(owner)}\\.github\\.io\\/awesome\\/${escapeRegExp(shortSlug)}(?=[/"')\\]\\?#\\s]|$)`);
+  }
+  if (owner) {
+    patterns.push(`${escapeRegExp(owner)}\\.github\\.io\\/awesome(?=[/"')\\]\\?#\\s]|$)`);
+  }
+  if (patterns.length === 0) {
+    return { verified: false, checked: [], hadTransientError: false };
+  }
+  const matchRe = new RegExp(patterns.join('|'), 'i');
+  const checked = [];
+  let hadTransientError = false;
+
+  const gh = parseGithubOwnerRepo(entry?.github || entry?.url || '');
+  if (gh) {
+    checked.push(`GitHub README (${gh.owner}/${gh.repo})`);
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'ai-awesome-badge-check/1.2',
+    };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    try {
+      const res = await fetch(
+        `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/readme`,
+        { headers, signal: AbortSignal.timeout(10000) }
+      );
+      if (res.ok) {
+        const meta = await res.json();
+        if (meta?.encoding === 'base64' && typeof meta.content === 'string') {
+          const decoded = Buffer.from(meta.content.replace(/\s+/g, ''), 'base64')
+            .toString('utf8')
+            .slice(0, 250000);
+          if (matchRe.test(decoded)) {
+            return { verified: true, source: 'github_readme', checked, hadTransientError };
+          }
+        }
+      } else if (res.status === 403 || res.status === 429 || res.status >= 500) {
+        hadTransientError = true;
+      }
+    } catch {
+      hadTransientError = true;
+    }
+  }
+
+  const entryUrl = typeof entry?.url === 'string' ? entry.url.trim() : '';
+  if (entryUrl && /^https:\/\//i.test(entryUrl) && !parseGithubOwnerRepo(entryUrl)) {
+    checked.push(entryUrl);
+    try {
+      const res = await fetch(entryUrl, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: { 'User-Agent': `ai-awesome-badge-check/1.2 (+https://github.com/${owner})` },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (res.ok) {
+        const html = (await res.text()).slice(0, 250000);
+        if (matchRe.test(html)) {
+          return { verified: true, source: 'homepage', checked, hadTransientError };
+        }
+      } else if (res.status === 403 || res.status === 429 || res.status >= 500) {
+        hadTransientError = true;
+      }
+    } catch {
+      hadTransientError = true;
+    }
+  }
+
+  return { verified: false, checked, hadTransientError };
 }
 
 /**
