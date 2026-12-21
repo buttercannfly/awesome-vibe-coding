@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Validate single JSON entry via REST API, check star, and auto-merge
+      - name: Validate entry via REST API and auto-merge
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/handle-pr.mjs

@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Validate, check star, and auto-accept submission
+      - name: Validate quality checks and auto-accept submission
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/handle-issue.mjs

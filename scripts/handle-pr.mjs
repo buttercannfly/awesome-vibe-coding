@@ -5,12 +5,12 @@ import { pathToFileURL } from 'node:url';
 import {
   validateEntry,
   enrichShortDescriptionFromGithub,
+  verifyAuthorReputation,
   verifyLiveEntry,
   loadExistingEntries,
   slugify,
   resolveUniqueSlug,
 } from './validate.mjs';
-import { checkStar } from './check-star.mjs';
 import { renderRepo } from './render.mjs';
 
 const API_BASE = 'https://api.github.com';
@@ -116,7 +116,6 @@ export function extractSuggestedEntryFromReadmePatch(files, config) {
 
 function buildPrFileErrorComment({ author, repoFull, prNumber, config, files, errorMsg }) {
   const suggestion = extractSuggestedEntryFromReadmePatch(files, config);
-  const starUrl = `https://github.com/${repoFull}`;
   const issueSubmitUrl = `https://github.com/${repoFull}/issues/new?template=submit.yml`;
   const suggestedFile = `entries/${suggestion.slug}.json`;
   const payload = {
@@ -126,21 +125,19 @@ function buildPrFileErrorComment({ author, repoFull, prNumber, config, files, er
     pr_number: prNumber,
     errors: [errorMsg],
     changed_files: Array.isArray(files) ? files.map((f) => f.filename) : [],
-    star_url: starUrl,
     issue_submit_url: issueSubmitUrl,
     suggested_file: suggestedFile,
     suggested_entry: suggestion.entry,
     valid_categories: (config?.categories || []).map((c) => c.id),
   };
 
-  return `⚠️ Hey @${author}, our CI automatically regenerates \`README.md\`, \`index.json\`, and \`llms.txt\` to prevent merge conflicts — so PRs must **only** add or update 1 file: \`entries/<slug>.json\`.
+  return `⚠️ Hey @${author}, our CI automatically regenerates \`README.md\`, \`index.json\`, and \`llms.txt\` to prevent merge conflicts — so PRs must **only** add or update 1 file: \`entries/<slug>.json\` (or add a single entry bullet to \`README.md\` with zero deletions).
 
 ### Fastest fix — Option A: Zero-Fork Issue (~20s auto-merge, no PR edits needed)
-1. [**⭐ Star ${repoFull}**](${starUrl})
-2. Open a [**Submission Issue**](${issueSubmitUrl}) (or paste the JSON below into a blank Issue titled \`[Submit] ${suggestion.entry.name}\`)
+Open a [**Submission Issue**](${issueSubmitUrl}) (or paste the JSON below into a blank Issue titled \`[Submit] ${suggestion.entry.name}\`) — CI runs automated quality checks and auto-merges in ~20s.
 
 ### Option B: Fix this PR
-Revert \`README.md\` and add **only** \`${suggestedFile}\` with the JSON below, push, and star [**${repoFull}**](${starUrl}) to auto-merge in ~20s.
+Revert \`README.md\` and add **only** \`${suggestedFile}\` with the JSON below, then push to auto-merge in ~20s.
 
 ${formatJsonBlock(suggestion.entry)}
 
@@ -516,45 +513,27 @@ export async function processPrSubmission({
     return;
   }
 
-  // Community Star check (anti-spam step, run AFTER quality checks pass)
-  const starResult = await checkStar(author, repoFull, token, {
-    retryOnce: sourceEvent !== 'schedule',
-    retryDelayMs: 3000,
-  });
-  if (!starResult.starred) {
-    if (sourceEvent === 'watch') {
-      console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);
-      return { status: 'star_required' };
-    }
-    const shortSlug = String(config.repo || repoName || '').replace(/^awesome-/, '');
-    const webUrl = `https://${owner}.github.io/awesome/${shortSlug}/`;
-    const starUrl = `https://github.com/${repoFull}`;
+  // Compliant account-reputation anti-spam check (no starring required)
+  const rep = await verifyAuthorReputation(author, { token, owner });
+  if (!rep.ok) {
     const payload = {
       protocol: 'ai-awesome/v1.2',
-      status: 'star_required',
+      status: 'account_check_failed',
       repo: repoFull,
       pr_number: prNumber,
       author,
-      quality_checks_passed: true,
-      auto_unlock_on_star: true,
-      star_url: starUrl,
-      web_url: webUrl,
-      warnings: allWarnings,
-      star_check: starResult,
-      next_commands: [
-        `gh api -X PUT /user/starred/${repoFull}`,
-      ],
-      fallback_command: `gh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'`,
-      message:
-        `All automated quality checks passed (schema, live URL, repository health). Star ${repoFull} and CI will automatically unlock and merge this PR within ~20s (no /recheck comment needed; /recheck also works as a fallback) and publish your listing to ${webUrl}.`,
+      errors: rep.errors,
+      warnings: [...allWarnings, ...rep.warnings],
+      retry: `Once the account meets the threshold, comment '/recheck' to re-run automated checks.`,
     };
-    await safeRemoveLabel(token, repoFull, prNumber, 'needs-fix');
-    await safeAddLabels(token, repoFull, prNumber, ['star-required']);
+    await safeRemoveLabel(token, repoFull, prNumber, 'star-required');
+    await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health)!\n\n👉 **Final step (1 click):** [**⭐ Star ${repoFull} now**](${starUrl})\n\nOnce you star the repo, CI will **automatically unlock and merge** this PR within ~20 seconds (no \`/recheck\` needed) and publish your verified listing + backlink to **[${owner}.github.io/awesome/${shortSlug}/](${webUrl})**.\n\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+      body: `⚠️ Hey @${author}, this PR did not pass our automated account anti-spam check.\n\n${formatJsonBlock(payload)}`,
     });
-    return { status: 'star_required' };
+    return { status: 'account_check_failed' };
   }
+  allWarnings.push(...rep.warnings);
 
   const finalFilename = mode === 'standard_pr' ? filename : `entries/${slug}.json`;
   let mergeSha = null;
@@ -622,7 +601,7 @@ export async function processPrSubmission({
         : '';
 
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.${modeNote}\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`${finalFilename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.${modeNote}\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`${finalFilename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n> If this directory saved you time, feel free to star [${repoFull}](https://github.com/${repoFull}) or add the optional badge below to your README.\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
   });
   return { status: 'accepted', slug };
 }

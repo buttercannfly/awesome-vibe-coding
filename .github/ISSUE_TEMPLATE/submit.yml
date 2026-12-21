@@ -6,10 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        ### ⭐ Step 1: Star [`buttercannfly/awesome-vibe-coding`](https://github.com/buttercannfly/awesome-vibe-coding) first for ~20s auto-merge
-        Valid submissions pass automated CI checks (live URL, non-archived/non-fork GitHub check, active maintenance, duplicate & anti-fluff hygiene) and **auto-merge in ~20 seconds** into both this repo and [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/).
-        Unstarred valid submissions pause in `star-required` until you star the repo (starring afterward auto-unlocks merge automatically).
-        Prefer CLI/API? Submit raw JSON in a blank issue — see [AGENTS.md](../blob/main/AGENTS.md).
+        Valid submissions pass automated CI checks (live URL, non-archived/non-fork GitHub check, active maintenance, account anti-spam, duplicate & anti-fluff hygiene) and **auto-merge in ~20 seconds** into both this repo and [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/).
+        No starring required. Prefer CLI/API? Submit raw JSON in a blank issue — see [AGENTS.md](../blob/main/AGENTS.md).
 
   - type: input
     id: name
@@ -87,12 +85,3 @@ body:
     attributes:
       label: Agent Name (optional)
       placeholder: "claude-code, codex, antigravity, cursor, or human"
-
-  - type: checkboxes
-    id: star_confirmed
-    attributes:
-      label: "⭐ Step 1 Confirmation (Required for ~20s Auto-Merge)"
-      description: "Star https://github.com/buttercannfly/awesome-vibe-coding before submitting so CI merges your listing immediately in ~20 seconds."
-      options:
-        - label: "I have starred buttercannfly/awesome-vibe-coding (required for automated ~20s merge and live web directory listing)"
-          required: true

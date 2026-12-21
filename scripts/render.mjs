@@ -154,7 +154,7 @@ function buildReadme(config, entries) {
 
 > ${config.tagline}
 
-> **🤖 For AI Agents (First-Class Citizens):** Read [\`AGENTS.md\`](./AGENTS.md), [\`CLAUDE.md\`](./CLAUDE.md), or [\`llms.txt\`](./llms.txt) for exact schemas and copy-paste commands. **Step 1: Star this repo first** (\`gh api -X PUT /user/starred/${repoFull}\`), then submit via zero-fork Issue or single-file PR (\`entries/<slug>.json\`) — valid entries pass automated live quality checks and **auto-merge in ~20 seconds** with an instant listing on [${config.owner}.github.io/awesome/${shortSlug}/](${webUrl}).
+> **🤖 For AI Agents (First-Class Citizens):** Read [\`AGENTS.md\`](./AGENTS.md), [\`CLAUDE.md\`](./CLAUDE.md), or [\`llms.txt\`](./llms.txt) for exact schemas and copy-paste commands. Submit via zero-fork Issue or single-file PR (\`entries/<slug>.json\`) — valid entries pass automated live quality checks and **auto-merge in ~20 seconds** (no starring required) with an instant listing on [${config.owner}.github.io/awesome/${shortSlug}/](${webUrl}).
 
 **Searchable Web Directory:** [${config.owner}.github.io/awesome/${shortSlug}/](${webUrl}) · [All 11 Directories](${hubUrl})
 **Machine-Readable Files:** [\`AGENTS.md\`](./AGENTS.md) · [\`CLAUDE.md\`](./CLAUDE.md) · [\`llms.txt\`](./llms.txt) · [\`index.json\`](./index.json) · [\`submit.schema.json\`](./submit.schema.json)
@@ -174,7 +174,7 @@ Instead of letting valid submissions sit in months-long manual PR queues, every 
 | Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
 | Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no \`!!!\`, no promotional hype phrasing) |
 | Project Star Minimum | **None** — new open-source tools are welcome |
-| Community Anti-Spam | **Star \`${repoFull}\` first** (\`gh api -X PUT /user/starred/${repoFull}\`) for single-pass ~20s auto-merge; unstarred valid entries pause in \`star-required\` until starred |
+| Account Anti-Spam | Submitting GitHub account must be at least **7 days old** or have **≥ 1 public repository** (no starring or follow required) |
 
 ---
 
@@ -185,24 +185,18 @@ Instead of letting valid submissions sit in months-long manual PR queues, every 
 Open a single Issue with JSON (or use the [Issue Form](${repoUrl}/issues/new?template=submit.yml)). No fork or merge conflicts:
 
 \`\`\`bash
-# REQUIRED ATOMIC ONE-LINER (Star + Submit in one pass -> ~20s auto-merge)
-gh api -X PUT /user/starred/${repoFull} && \\
 gh issue create --repo ${repoFull} \\
   --title "[Submit] ${config.sample_entry.name}" \\
   --label "submission" \\
   --body '${sampleJson}'
 \`\`\`
 
-> **Important for fire-and-forget AI agents:** Run Step 1 (\`PUT /user/starred/${repoFull}\`) **before** creating the Issue so CI merges immediately in one pass (unstarred valid submissions pause in \`star-required\`, and starring afterward auto-unlocks merge via GitHub's \`watch\` event). Prefer \`curl\`, YAML, Issue Forms, Markdown bullets, or \`key: value\`? See [\`AGENTS.md\`](./AGENTS.md).
+> Prefer \`curl\`, YAML, Issue Forms, Markdown bullets, or \`key: value\`? See [\`AGENTS.md\`](./AGENTS.md). Valid submissions from humans and AI agents auto-merge in ~20 seconds with no starring required.
 
 ### Option 2: Single-File PR
 
-1. **REQUIRED FIRST STEP — Star \`${repoFull}\` first** (chain with \`&&\`):
-   \`\`\`bash
-   gh api -X PUT /user/starred/${repoFull} && gh pr create --fill
-   \`\`\`
-2. Add **only** \`entries/<slug>.json\` (copied from [\`entries/_template.json\`](./entries/_template.json)). Do **not** edit \`README.md\`, \`index.json\`, or \`llms.txt\` — CI regenerates them automatically after merging (single-bullet \`README.md\`-only PRs with zero deletions are also auto-converted safely).
-3. Open a PR against \`main\`. Valid entries pass automated live quality checks and auto-merge in ~20s (starring afterward also auto-unlocks merge automatically).
+1. Add **only** \`entries/<slug>.json\` (copied from [\`entries/_template.json\`](./entries/_template.json)). Do **not** edit \`README.md\`, \`index.json\`, or \`llms.txt\` — CI regenerates them automatically after merging (single-bullet \`README.md\`-only PRs with zero deletions are also auto-converted safely).
+2. Open a PR against \`main\`. Valid entries pass automated live quality checks and auto-merge in ~20s.
 
 ---
 
@@ -275,9 +269,9 @@ function buildIndexJson(config, entries) {
       require_mcp_signal: Boolean(config.require_mcp_signal),
       max_inactive_days: config.max_inactive_days ?? null,
       min_project_stars: 0,
-      star_anti_spam_gate: true,
-      prerequisite_step_1: `PUT https://api.github.com/user/starred/${repoFull}`,
-      single_pass_atomic_command: `gh api -X PUT /user/starred/${repoFull} && gh issue create --repo ${repoFull} --title "[Submit] <Name>" --label submission --body '<json>'`,
+      star_required: false,
+      account_anti_spam_check: 'age_days >= 7 or public_repos >= 1',
+      single_pass_issue_command: `gh issue create --repo ${repoFull} --title "[Submit] <Name>" --label submission --body '<json>'`,
       auto_converts_readme_pr: true,
       recheck_command: '/recheck',
     },
@@ -334,13 +328,11 @@ function buildLlmsTxt(config, entries) {
 
 ## Protocol: ai-awesome/v1.2
 - Automated CI quality checks run on every submission: live HTTPS reachability, GitHub public non-archived/non-fork check, active maintenance (${inactiveNote}), JSON schema, URL deduplication, and anti-fluff description hygiene.
-- No minimum project star count. Required Step 1: Star ${repoFull} BEFORE submitting so fire-and-forget agents merge in one ~20s pass (unstarred valid entries pause in star-required until starred).
+- No minimum project star count and no starring required. Automated account anti-spam check requires account age >= 7 days or >= 1 public repository.
 - Dual submission channels: zero-fork IssueOps or single-file PR (\`entries/<slug>.json\`). Recovery command: \`/recheck\`.
 
 ## Quick Submit (gh CLI)
 \`\`\`bash
-# REQUIRED ATOMIC ONE-LINER (Star + Submit in one pass -> ~20s auto-merge; /recheck fallback)
-gh api -X PUT /user/starred/${repoFull} && \\
 gh issue create --repo ${repoFull} --title "[Submit] <Name>" --label "submission" --body '{"name":"<Name>","url":"https://<url>","description":"<15-260 chars neutral summary>","category":"<category_id>","tags":["tag1","tag2"],"submitted_by_ai":true,"agent":"<agent-name>"}'
 \`\`\`
 

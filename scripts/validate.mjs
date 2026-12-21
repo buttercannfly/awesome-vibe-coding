@@ -605,6 +605,77 @@ export function validateEntry(rawEntry, options = {}) {
 }
 
 /**
+ * Compliant account-reputation anti-spam check (replaces star-gating).
+ * Requires account age >= minAccountAgeDays OR public_repos >= minPublicRepos.
+ * Fails open on transient API/network errors so valid submissions are not blocked.
+ */
+export async function verifyAuthorReputation(username, options = {}) {
+  const {
+    token = '',
+    owner = '',
+    minAccountAgeDays = 7,
+    minPublicRepos = 1,
+    now = Date.now(),
+  } = options;
+  if (!username || !String(username).trim()) {
+    return { ok: false, errors: ['Missing submitting GitHub username.'], warnings: [] };
+  }
+  const cleanUser = String(username).trim();
+  if (owner && cleanUser.toLowerCase() === String(owner).toLowerCase()) {
+    return { ok: true, errors: [], warnings: [], bypassed: 'owner' };
+  }
+
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'ai-awesome-ci/1.2',
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  try {
+    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(cleanUser)}`, {
+      headers,
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.status === 404) {
+      return {
+        ok: false,
+        errors: [`GitHub account @${cleanUser} could not be verified (HTTP 404).`],
+        warnings: [],
+      };
+    }
+    if (!res.ok) {
+      return {
+        ok: true,
+        errors: [],
+        warnings: [`GitHub account check returned HTTP ${res.status}; skipped anti-spam reputation check.`],
+      };
+    }
+    const data = await res.json();
+    const ageDays = data?.created_at ? (now - new Date(data.created_at).getTime()) / 86400000 : 0;
+    const publicRepos = Number(data?.public_repos || 0);
+    if (ageDays >= minAccountAgeDays || publicRepos >= minPublicRepos) {
+      return { ok: true, errors: [], warnings: [], ageDays: Math.floor(ageDays), publicRepos };
+    }
+    return {
+      ok: false,
+      errors: [
+        `Account @${cleanUser} did not meet automated anti-spam threshold (account must be at least ${minAccountAgeDays} days old or have at least ${minPublicRepos} public repository; got ${Math.floor(ageDays)}d old, ${publicRepos} public repos).`,
+      ],
+      warnings: [],
+    };
+  } catch (err) {
+    return {
+      ok: true,
+      errors: [],
+      warnings: [`GitHub account check error (${err.message}); skipped anti-spam reputation check.`],
+    };
+  }
+}
+
+/**
  * Fallback: if a submission provides a very short description (< 15 chars) for a
  * public non-fork GitHub repository, try auto-filling from the repository's own
  * GitHub description before rejecting on length. Never masks dangerous markup.

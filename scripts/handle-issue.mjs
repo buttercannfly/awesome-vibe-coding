@@ -6,11 +6,11 @@ import { parseIssue } from './parse-issue.mjs';
 import {
   validateEntry,
   enrichShortDescriptionFromGithub,
+  verifyAuthorReputation,
   verifyLiveEntry,
   loadExistingEntries,
   resolveUniqueSlug,
 } from './validate.mjs';
-import { checkStar } from './check-star.mjs';
 import { renderRepo } from './render.mjs';
 
 const API_BASE = 'https://api.github.com';
@@ -218,46 +218,27 @@ export async function processIssueSubmission({
     return;
   }
 
-  // Community Star check (anti-spam step, run ONLY after quality checks pass)
-  const starResult = await checkStar(author, repoFull, token, {
-    retryOnce: sourceEvent !== 'schedule',
-    retryDelayMs: 3000,
-  });
-  if (!starResult.starred) {
-    if (sourceEvent === 'watch') {
-      console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);
-      return { status: 'star_required' };
-    }
-    const shortSlug = String(config.repo || repoName || '').replace(/^awesome-/, '');
-    const webUrl = `https://${owner}.github.io/awesome/${shortSlug}/`;
-    const starUrl = `https://github.com/${repoFull}`;
+  // Compliant account-reputation anti-spam check (no starring required)
+  const rep = await verifyAuthorReputation(author, { token, owner });
+  if (!rep.ok) {
     const payload = {
       protocol: 'ai-awesome/v1.2',
-      status: 'star_required',
+      status: 'account_check_failed',
       repo: repoFull,
       issue_number: issueNumber,
       author,
-      quality_checks_passed: true,
-      auto_unlock_on_star: true,
-      parsed_format: parsed.format,
-      star_url: starUrl,
-      web_url: webUrl,
-      warnings: allWarnings,
-      star_check: starResult,
-      next_commands: [
-        `gh api -X PUT /user/starred/${repoFull}`,
-      ],
-      fallback_command: `gh issue comment ${issueNumber} --repo ${repoFull} --body '/recheck'`,
-      message:
-        `All automated quality checks passed (schema, live URL, repository health). Star ${repoFull} and CI will automatically unlock and merge this submission within ~20s (no /recheck comment needed; /recheck also works as a fallback) and publish your listing to ${webUrl}.`,
+      errors: rep.errors,
+      warnings: [...allWarnings, ...rep.warnings],
+      retry: `Once the account meets the threshold, comment '/recheck' to re-run automated checks.`,
     };
-    await safeRemoveLabel(token, repoFull, issueNumber, 'needs-fix');
-    await safeAddLabels(token, repoFull, issueNumber, ['star-required']);
+    await safeRemoveLabel(token, repoFull, issueNumber, 'star-required');
+    await safeAddLabels(token, repoFull, issueNumber, ['needs-fix']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
-      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health)!\n\n👉 **Final step (1 click):** [**⭐ Star ${repoFull} now**](${starUrl})\n\nOnce you star the repo, CI will **automatically unlock and merge** this submission within ~20 seconds (no \`/recheck\` needed) and publish your verified listing + backlink to **[${owner}.github.io/awesome/${shortSlug}/](${webUrl})**.\n\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+      body: `⚠️ Hey @${author}, this submission did not pass our automated account anti-spam check.\n\n${formatJsonBlock(payload)}`,
     });
-    return { status: 'star_required' };
+    return { status: 'account_check_failed' };
   }
+  allWarnings.push(...rep.warnings);
 
   // Validated + Quality-Checked + Starred -> Write entry, render, push, close
   const allowSameSlug = validation.duplicate?.slug || null;
@@ -304,7 +285,7 @@ export async function processIssueSubmission({
   const warningNote = allWarnings.length > 0 ? `\n_Notes: ${allWarnings.join(' ')}_\n` : '';
 
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
-    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**.${warningNote}\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`entries/${slug}.json\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**.${warningNote}\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`entries/${slug}.json\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n> If this directory saved you time, feel free to star [${repoFull}](https://github.com/${repoFull}) or add the optional badge below to your README.\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
   });
 
   await ghApi(token, 'PATCH', `/repos/${repoFull}/issues/${issueNumber}`, {
