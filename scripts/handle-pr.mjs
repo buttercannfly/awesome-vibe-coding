@@ -537,18 +537,34 @@ export async function processPrSubmission({
 
   const finalFilename = mode === 'standard_pr' ? filename : `entries/${slug}.json`;
   let mergeSha = null;
+  let usedDirectFallback = false;
   if (mode === 'standard_pr') {
-    // Atomic squash merge locked to exact validated head.sha
-    const mergeResult = await ghApi(token, 'PUT', `/repos/${repoFull}/pulls/${prNumber}/merge`, {
-      merge_method: 'squash',
-      sha: headSha,
-      commit_title: `feat(entry): add ${live.entry.name} (#${prNumber})`,
-    });
-    if (!mergeResult || !mergeResult.merged) {
-      throw new Error(`Unexpected merge failure: ${JSON.stringify(mergeResult)}`);
+    try {
+      // Atomic squash merge locked to exact validated head.sha
+      const mergeResult = await ghApi(token, 'PUT', `/repos/${repoFull}/pulls/${prNumber}/merge`, {
+        merge_method: 'squash',
+        sha: headSha,
+        commit_title: `feat(entry): add ${live.entry.name} (#${prNumber})`,
+      });
+      if (!mergeResult || !mergeResult.merged) {
+        throw new Error(`Unexpected merge failure: ${JSON.stringify(mergeResult)}`);
+      }
+      mergeSha = mergeResult.sha;
+      regenerateAndPush(finalFilename, live.entry, prNumber);
+    } catch (err) {
+      if (err?.status === 403 && sourceEvent === 'issue_comment') {
+        console.warn(
+          `PUT /pulls/${prNumber}/merge returned 403 on issue_comment; falling back to direct main commit + PR close.`
+        );
+        commitDirectEntryToMain(slug, live.entry, prNumber);
+        await ghApi(token, 'PATCH', `/repos/${repoFull}/pulls/${prNumber}`, {
+          state: 'closed',
+        });
+        usedDirectFallback = true;
+      } else {
+        throw err;
+      }
     }
-    mergeSha = mergeResult.sha;
-    regenerateAndPush(finalFilename, live.entry, prNumber);
   } else {
     commitDirectEntryToMain(slug, live.entry, prNumber);
     await ghApi(token, 'PATCH', `/repos/${repoFull}/pulls/${prNumber}`, {
@@ -598,7 +614,9 @@ export async function processPrSubmission({
       ? `\n_Auto-converted your \`README.md\` addition into \`${finalFilename}\` on \`main\` and closed this PR cleanly (CI regenerates \`README.md\` automatically)._\n`
       : mode === 'entry_normalize'
         ? `\n_Normalized \`${filename}\` to \`${finalFilename}\` on \`main\` and closed this PR cleanly._\n`
-        : '';
+        : usedDirectFallback
+          ? `\n_Committed \`${finalFilename}\` directly to \`main\` and closed this PR cleanly (GitHub Actions \`issue_comment\` token cannot invoke PR merge on fork PRs)._\n`
+          : '';
 
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
     body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.${modeNote}\n- Web Directory: [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- Entry JSON: [\`${finalFilename}\`](${entryUrl})\n- Directory: [\`README.md\`](https://github.com/${repoFull}#readme)\n- Machine Index: [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n> If this directory saved you time, feel free to star [${repoFull}](https://github.com/${repoFull}) or add the optional badge below to your README.\n\n### Optional README Badge\n\n${backlink.badgeMarkdown}\n\nIf you'd like to link back to your verified listing, copy and paste this into your project's \`README.md\`:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
