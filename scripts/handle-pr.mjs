@@ -7,6 +7,7 @@ import {
   enrichShortDescriptionFromGithub,
   verifyLiveEntry,
   loadExistingEntries,
+  slugify,
 } from './validate.mjs';
 import { checkStar } from './check-star.mjs';
 import { renderRepo } from './render.mjs';
@@ -59,6 +60,90 @@ async function safeRemoveLabel(token, repoFull, prNumber, label) {
 
 function formatJsonBlock(payload) {
   return `\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+}
+
+export function extractSuggestedEntryFromReadmePatch(files, config) {
+  const fallback = config?.sample_entry || {
+    name: 'Example Project',
+    url: 'https://example.com',
+    description: 'Concise one-line description of what this project does.',
+    category: 'other',
+  };
+  const readmeFile = Array.isArray(files)
+    ? files.find((f) => f?.filename === 'README.md' && typeof f.patch === 'string')
+    : null;
+
+  if (readmeFile) {
+    const bulletRe =
+      /^\+\s*[-*]\s+(?:\*\*)?\[([^\]]{2,80})\]\((https:\/\/[^\s)]+)\)(?:\*\*)?(?:\s*(?:[—–\-:]\s*(.+)))?$/;
+    for (const rawLine of readmeFile.patch.split('\n')) {
+      if (!rawLine.startsWith('+') || rawLine.startsWith('+++')) continue;
+      const m = rawLine.match(bulletRe);
+      if (!m) continue;
+      const name = m[1].trim();
+      const url = m[2].trim();
+      let rawDesc = (m[3] || '').replace(/\s*—\s*`★.*$/, '').replace(/\s+/g, ' ').trim();
+      let description = fallback.description;
+      if (rawDesc.length >= 15 && rawDesc.length <= 260) {
+        description = rawDesc;
+      } else if (rawDesc.length > 260) {
+        description = `${rawDesc.slice(0, 257).trimEnd()}...`;
+      }
+      const entry = {
+        name,
+        url,
+        description,
+        category: fallback.category || 'other',
+      };
+      if (url.startsWith('https://github.com/')) {
+        entry.github = url;
+      }
+      return {
+        slug: slugify(name, url),
+        entry,
+        extracted: true,
+      };
+    }
+  }
+
+  return {
+    slug: slugify(fallback.name || 'my-project', fallback.url || ''),
+    entry: fallback,
+    extracted: false,
+  };
+}
+
+function buildPrFileErrorComment({ author, repoFull, prNumber, config, files, errorMsg }) {
+  const suggestion = extractSuggestedEntryFromReadmePatch(files, config);
+  const starUrl = `https://github.com/${repoFull}`;
+  const issueSubmitUrl = `https://github.com/${repoFull}/issues/new?template=submit.yml`;
+  const suggestedFile = `entries/${suggestion.slug}.json`;
+  const payload = {
+    protocol: 'ai-awesome/v1.2',
+    status: 'validation_failed',
+    repo: repoFull,
+    pr_number: prNumber,
+    errors: [errorMsg],
+    changed_files: Array.isArray(files) ? files.map((f) => f.filename) : [],
+    star_url: starUrl,
+    issue_submit_url: issueSubmitUrl,
+    suggested_file: suggestedFile,
+    suggested_entry: suggestion.entry,
+    valid_categories: (config?.categories || []).map((c) => c.id),
+  };
+
+  return `⚠️ Hey @${author}, our CI automatically regenerates \`README.md\`, \`index.json\`, and \`llms.txt\` to prevent merge conflicts — so PRs must **only** add or update 1 file: \`entries/<slug>.json\`.
+
+### Fastest fix — Option A: Zero-Fork Issue (~20s auto-merge, no PR edits needed)
+1. [**⭐ Star ${repoFull}**](${starUrl})
+2. Open a [**Submission Issue**](${issueSubmitUrl}) (or paste the JSON below into a blank Issue titled \`[Submit] ${suggestion.entry.name}\`)
+
+### Option B: Fix this PR
+Revert \`README.md\` and add **only** \`${suggestedFile}\` with the JSON below, push, and star [**${repoFull}**](${starUrl}) to auto-merge in ~20s.
+
+${formatJsonBlock(suggestion.entry)}
+
+${formatJsonBlock(payload)}`;
 }
 
 function buildListingBacklink(owner, repoName, config, slug) {
@@ -129,19 +214,10 @@ export async function processPrSubmission({
   // Fetch changed files via REST API — NEVER checkout untrusted PR code
   const files = await ghApi(token, 'GET', `/repos/${repoFull}/pulls/${prNumber}/files?per_page=100`);
   if (!Array.isArray(files) || files.length !== 1) {
-    const payload = {
-      protocol: 'ai-awesome/v1.2',
-      status: 'validation_failed',
-      repo: repoFull,
-      pr_number: prNumber,
-      errors: [
-        `PR must modify exactly 1 file under entries/<slug>.json (found ${Array.isArray(files) ? files.length : 0}). Do NOT edit README.md, index.json, or llms.txt — CI regenerates them automatically.`,
-      ],
-      changed_files: (files || []).map((f) => f.filename),
-    };
+    const errorMsg = `PR must modify exactly 1 file under entries/<slug>.json (found ${Array.isArray(files) ? files.length : 0}). Do NOT edit README.md, index.json, or llms.txt — CI regenerates them automatically.`;
     await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-      body: `⚠️ Hey @${author}, for conflict-free auto-merge your PR must contain **only 1 file**: \`entries/<slug>.json\`.\n\n${formatJsonBlock(payload)}`,
+      body: buildPrFileErrorComment({ author, repoFull, prNumber, config, files, errorMsg }),
     });
     return;
   }
@@ -153,18 +229,10 @@ export async function processPrSubmission({
     !ENTRY_FILE_RE.test(filename) ||
     filename === 'entries/_template.json'
   ) {
-    const payload = {
-      protocol: 'ai-awesome/v1.2',
-      status: 'validation_failed',
-      repo: repoFull,
-      pr_number: prNumber,
-      errors: [
-        `Invalid file "${filename}" (status: ${file.status}). PR must add or update only entries/<slug>.json (lowercase alphanumeric + hyphens, not _template.json).`,
-      ],
-    };
+    const errorMsg = `Invalid file "${filename}" (status: ${file.status}). PR must add or update only entries/<slug>.json (lowercase alphanumeric + hyphens, not _template.json).`;
     await safeAddLabels(token, repoFull, prNumber, ['needs-fix']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-      body: `⚠️ Hey @${author}, only \`entries/<slug>.json\` (lowercase ASCII slug) may be added or updated via auto-merge PRs.\n\n${formatJsonBlock(payload)}`,
+      body: buildPrFileErrorComment({ author, repoFull, prNumber, config, files, errorMsg }),
     });
     return;
   }
