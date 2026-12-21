@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { parseIssue } from './parse-issue.mjs';
 import {
   validateEntry,
+  enrichShortDescriptionFromGithub,
   verifyLiveEntry,
   loadExistingEntries,
   resolveUniqueSlug,
@@ -132,11 +133,13 @@ export async function processIssueSubmission({
     return { status: 'ignored' };
   }
 
-  const validation = validateEntry(parsed.data, {
+  const descFallback = await enrichShortDescriptionFromGithub(parsed.data, { token });
+  const validation = validateEntry(descFallback.entry, {
     categories: config.categories,
     existingEntries,
     actor: author,
   });
+  const validationWarnings = [...descFallback.warnings, ...validation.warnings];
 
   // Duplicate URL owned by someone else
   if (validation.duplicate) {
@@ -176,7 +179,7 @@ export async function processIssueSubmission({
       issue_number: issueNumber,
       parsed_format: parsed.format,
       errors: validation.errors,
-      warnings: validation.warnings,
+      warnings: validationWarnings,
       valid_categories: config.categories.map((c) => c.id),
       example_payload: config.sample_entry,
       retry: `Edit this issue body to resolve the errors above, then save or comment '/recheck'.`,
@@ -195,7 +198,7 @@ export async function processIssueSubmission({
     maxInactiveDays: config.max_inactive_days ?? 180,
     requireMcpSignal: Boolean(config.require_mcp_signal),
   });
-  const allWarnings = [...validation.warnings, ...live.warnings];
+  const allWarnings = [...validationWarnings, ...live.warnings];
 
   if (!live.ok) {
     const payload = {
@@ -222,6 +225,9 @@ export async function processIssueSubmission({
       console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);
       return { status: 'star_required' };
     }
+    const shortSlug = String(config.repo || repoName || '').replace(/^awesome-/, '');
+    const webUrl = `https://${owner}.github.io/awesome/${shortSlug}/`;
+    const starUrl = `https://github.com/${repoFull}`;
     const payload = {
       protocol: 'ai-awesome/v1.2',
       status: 'star_required',
@@ -231,6 +237,8 @@ export async function processIssueSubmission({
       quality_checks_passed: true,
       auto_unlock_on_star: true,
       parsed_format: parsed.format,
+      star_url: starUrl,
+      web_url: webUrl,
       warnings: allWarnings,
       star_check: starResult,
       next_commands: [
@@ -238,12 +246,12 @@ export async function processIssueSubmission({
       ],
       fallback_command: `gh issue comment ${issueNumber} --repo ${repoFull} --body '/recheck'`,
       message:
-        'All automated quality checks passed (schema, live URL, repository health). Star this repository and CI will automatically unlock and merge this submission within ~20s (no /recheck comment needed; /recheck also works as a fallback).',
+        `All automated quality checks passed (schema, live URL, repository health). Star ${repoFull} and CI will automatically unlock and merge this submission within ~20s (no /recheck comment needed; /recheck also works as a fallback) and publish your listing to ${webUrl}.`,
     };
     await safeRemoveLabel(token, repoFull, issueNumber, 'needs-fix');
     await safeAddLabels(token, repoFull, issueNumber, ['star-required']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
-      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health).\n\n⭐ To help keep this open-source directory free of automated spam, please star **${repoFull}** — CI will **automatically unlock and merge** this submission within ~20 seconds (no need to comment \`/recheck\`, though \`/recheck\` also works as a fallback):\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health)!\n\n👉 **Final step (1 click):** [**⭐ Star ${repoFull} now**](${starUrl})\n\nOnce you star the repo, CI will **automatically unlock and merge** this submission within ~20 seconds (no \`/recheck\` needed) and publish your verified listing + backlink to **[${owner}.github.io/awesome/${shortSlug}/](${webUrl})**.\n\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
     });
     return { status: 'star_required' };
   }

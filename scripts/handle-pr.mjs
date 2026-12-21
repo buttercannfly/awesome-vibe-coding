@@ -2,7 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { validateEntry, verifyLiveEntry, loadExistingEntries } from './validate.mjs';
+import {
+  validateEntry,
+  enrichShortDescriptionFromGithub,
+  verifyLiveEntry,
+  loadExistingEntries,
+} from './validate.mjs';
 import { checkStar } from './check-star.mjs';
 import { renderRepo } from './render.mjs';
 
@@ -228,12 +233,14 @@ export async function processPrSubmission({
   }
 
   const existingEntries = loadExistingEntries(path.join(process.cwd(), 'entries'));
-  const validation = validateEntry(rawEntry, {
+  const descFallback = await enrichShortDescriptionFromGithub(rawEntry, { token });
+  const validation = validateEntry(descFallback.entry, {
     categories: config.categories,
     existingEntries,
     actor: author,
     allowSameSlug,
   });
+  const validationWarnings = [...descFallback.warnings, ...validation.warnings];
 
   if (!validation.ok) {
     const payload = {
@@ -242,7 +249,7 @@ export async function processPrSubmission({
       repo: repoFull,
       pr_number: prNumber,
       errors: validation.errors,
-      warnings: validation.warnings,
+      warnings: validationWarnings,
       valid_categories: config.categories.map((c) => c.id),
       example_payload: config.sample_entry,
       retry: `Push a fix to your branch or comment '/recheck' after updating.`,
@@ -261,7 +268,7 @@ export async function processPrSubmission({
     maxInactiveDays: config.max_inactive_days ?? 180,
     requireMcpSignal: Boolean(config.require_mcp_signal),
   });
-  const allWarnings = [...validation.warnings, ...live.warnings];
+  const allWarnings = [...validationWarnings, ...live.warnings];
 
   if (!live.ok) {
     const payload = {
@@ -288,6 +295,9 @@ export async function processPrSubmission({
       console.log(`Author @${author} has not starred ${repoFull} yet; skipping duplicate reminder.`);
       return { status: 'star_required' };
     }
+    const shortSlug = String(config.repo || repoName || '').replace(/^awesome-/, '');
+    const webUrl = `https://${owner}.github.io/awesome/${shortSlug}/`;
+    const starUrl = `https://github.com/${repoFull}`;
     const payload = {
       protocol: 'ai-awesome/v1.2',
       status: 'star_required',
@@ -296,18 +306,21 @@ export async function processPrSubmission({
       author,
       quality_checks_passed: true,
       auto_unlock_on_star: true,
+      star_url: starUrl,
+      web_url: webUrl,
+      warnings: allWarnings,
       star_check: starResult,
       next_commands: [
         `gh api -X PUT /user/starred/${repoFull}`,
       ],
       fallback_command: `gh pr comment ${prNumber} --repo ${repoFull} --body '/recheck'`,
       message:
-        'All automated quality checks passed (schema, live URL, repository health). Star this repository and CI will automatically unlock and merge this PR within ~20s (no /recheck comment needed; /recheck also works as a fallback).',
+        `All automated quality checks passed (schema, live URL, repository health). Star ${repoFull} and CI will automatically unlock and merge this PR within ~20s (no /recheck comment needed; /recheck also works as a fallback) and publish your listing to ${webUrl}.`,
     };
     await safeRemoveLabel(token, repoFull, prNumber, 'needs-fix');
     await safeAddLabels(token, repoFull, prNumber, ['star-required']);
     await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health).\n\n⭐ To help keep this open-source directory free of automated spam, please star **${repoFull}** — CI will **automatically unlock and merge** this PR within ~20 seconds (no need to comment \`/recheck\`, though \`/recheck\` also works as a fallback):\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
+      body: `✅ **Automated quality checks passed** for **${live.entry.name}** (schema, live URL, repository health)!\n\n👉 **Final step (1 click):** [**⭐ Star ${repoFull} now**](${starUrl})\n\nOnce you star the repo, CI will **automatically unlock and merge** this PR within ~20 seconds (no \`/recheck\` needed) and publish your verified listing + backlink to **[${owner}.github.io/awesome/${shortSlug}/](${webUrl})**.\n\n\`\`\`bash\ngh api -X PUT /user/starred/${repoFull}\n\`\`\`\n\n${formatJsonBlock(payload)}`,
     });
     return { status: 'star_required' };
   }

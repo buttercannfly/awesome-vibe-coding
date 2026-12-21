@@ -598,6 +598,73 @@ export function validateEntry(rawEntry, options = {}) {
 }
 
 /**
+ * Fallback: if a submission provides a very short description (< 15 chars) for a
+ * public non-fork GitHub repository, try auto-filling from the repository's own
+ * GitHub description before rejecting on length. Never masks dangerous markup.
+ */
+export async function enrichShortDescriptionFromGithub(rawEntry, options = {}) {
+  if (!rawEntry || typeof rawEntry !== 'object' || Array.isArray(rawEntry)) {
+    return { entry: rawEntry, warnings: [] };
+  }
+  const currentDesc =
+    typeof rawEntry.description === 'string'
+      ? rawEntry.description.replace(/\s+/g, ' ').trim()
+      : '';
+  if (currentDesc.length >= 15 || hasDangerousMarkup(currentDesc)) {
+    return { entry: rawEntry, warnings: [] };
+  }
+
+  const ghTarget = parseGithubOwnerRepo(rawEntry.github || rawEntry.url || '');
+  if (!ghTarget) {
+    return { entry: rawEntry, warnings: [] };
+  }
+
+  const { token = '' } = options;
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghTarget.owner)}/${encodeURIComponent(ghTarget.repo)}`;
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'ai-awesome-ci/1.2',
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  try {
+    const res = await fetch(apiUrl, {
+      headers,
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      return { entry: rawEntry, warnings: [] };
+    }
+    const data = await res.json();
+    if (
+      !data ||
+      data.private ||
+      data.archived ||
+      data.disabled ||
+      data.fork ||
+      typeof data.description !== 'string'
+    ) {
+      return { entry: rawEntry, warnings: [] };
+    }
+    const ghDesc = data.description.replace(/\s+/g, ' ').trim();
+    if (ghDesc.length >= 15 && !hasDangerousMarkup(ghDesc)) {
+      return {
+        entry: { ...rawEntry, description: ghDesc },
+        warnings: [
+          `Submitted description was shorter than 15 characters (${currentDesc.length}); auto-filled from GitHub repository description.`,
+        ],
+      };
+    }
+  } catch {
+    // fail-open cleanly so validateEntry reports the standard description error
+  }
+  return { entry: rawEntry, warnings: [] };
+}
+
+/**
  * Automated live quality verification run BEFORE the community Star check:
  * 1. If GitHub repo URL is present: verify public accessibility, non-archived,
  *    non-disabled, non-fork, and active maintenance window; auto-enrich stars,
