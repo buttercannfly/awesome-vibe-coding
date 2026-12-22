@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Valid submissions pass automated CI checks (live URL, non-archived/non-fork GitHub check, active maintenance, account anti-spam, duplicate & anti-fluff hygiene) and **auto-merge in ~20 seconds** into both this repo and [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/).
-        No starring required. Prefer CLI/API? Submit raw JSON in a blank issue — see [AGENTS.md](../blob/main/AGENTS.md).
+        Valid submissions pass automated CI checks (live URL, non-archived/non-fork GitHub check, active maintenance, account anti-spam, per-domain/per-submitter caps, duplicate & anti-fluff hygiene) and **auto-merge in ~20 seconds** into both this repo and [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/).
+        Fair-listing limits: max 2 entries per site domain and max 3 entries per submitter per repo (in-place updates allowed). No starring required. Prefer CLI/API? Submit raw JSON in a blank issue — see [AGENTS.md](../blob/main/AGENTS.md).
 
   - type: input
     id: name

@@ -247,6 +247,9 @@ export async function processIssueSubmission({
     categories: config.categories,
     existingEntries,
     actor: author,
+    owner,
+    maxEntriesPerDomain: config.max_entries_per_domain ?? 2,
+    maxEntriesPerAuthor: config.max_entries_per_author ?? 3,
   });
   const validationWarnings = [...descFallback.warnings, ...validation.warnings];
 
@@ -277,6 +280,37 @@ export async function processIssueSubmission({
       });
       return;
     }
+  }
+
+  // Per-domain / per-submitter anti-flooding cap
+  if (validation.quotaExceeded) {
+    const q = validation.quotaExceeded;
+    const message = validation.errors[0] || `Per-repository limit exceeded (${q.limit}).`;
+    const payload = {
+      protocol: 'ai-awesome/v1.2',
+      status: 'limit_exceeded',
+      repo: repoFull,
+      issue_number: issueNumber,
+      limit_kind: q.kind,
+      limit_key: q.key,
+      limit: q.limit,
+      existing_entries: q.existing,
+      message,
+    };
+    const existingList = q.existing
+      .map((e) => `- **${e.name}** ([\`${e.file}\`](https://github.com/${repoFull}/blob/main/${e.file})) — ${e.url}`)
+      .join('\n');
+    await safeRemoveLabel(token, repoFull, issueNumber, 'star-required');
+    await safeRemoveLabel(token, repoFull, issueNumber, 'needs-fix');
+    await safeAddLabels(token, repoFull, issueNumber, ['limit-exceeded']);
+    await ghApi(token, 'POST', `/repos/${repoFull}/issues/${issueNumber}/comments`, {
+      body: `⛔ Hey @${author}, to keep this directory fair and free from flooding, each repository caps listings at **${config.max_entries_per_domain ?? 2} per site domain** and **${config.max_entries_per_author ?? 3} per submitter**.\n\n${message}\n\nExisting entries counted:\n${existingList}\n\nYou can still **update an existing listing in-place** (by submitting its exact URL) or submit a distinct project to another relevant directory in the network.\n\n${formatJsonBlock(payload)}`,
+    });
+    await ghApi(token, 'PATCH', `/repos/${repoFull}/issues/${issueNumber}`, {
+      state: 'closed',
+      state_reason: 'not_planned',
+    });
+    return { status: 'limit_exceeded', limit_kind: q.kind };
   }
 
   // Schema / anti-fluff validation errors

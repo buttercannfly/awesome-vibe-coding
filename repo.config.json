@@ -9,6 +9,8 @@
   "short_focus": "AI App Builders, Coding Harnesses, Boilerplates & Vibe-Coded Apps",
   "max_inactive_days": 180,
   "require_mcp_signal": false,
+  "max_entries_per_domain": 2,
+  "max_entries_per_author": 3,
   "topics": [
     "awesome",
     "awesome-list",

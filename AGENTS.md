@@ -21,6 +21,7 @@ Every submission goes through automated verification in this exact order:
    - CI automatically enriches `stars`, `pushed_at`, `language`, and SPDX `license`.
 4. **No project star minimum**: Brand-new projects are welcome as long as they are live and valid.
 5. **Account anti-spam check**: Submitting GitHub account must be at least **7 days old** or have **≥ 1 public repository** (no starring required).
+6. **Fair-listing limits (per repository)**: Maximum **2 entries per site domain** and **3 entries per submitter** per repository (multi-tenant platforms like `github.com` and `chromewebstore.google.com` are exempt from the domain cap; subdomain-hosted apps like `*.vercel.app` are grouped by tenant subdomain). Cross-repo submissions and in-place updates of your existing entries are allowed.
 
 ---
 
@@ -100,6 +101,7 @@ Accepted Issue formats: fenced JSON, raw JSON, fenced YAML, GitHub Issue Form ma
 - `quality_check_failed` — URL returned 404/5xx or GitHub repo is private/archived/fork/inactive. Resolve and comment `/recheck`.
 - `account_check_failed` — Submitting GitHub account did not meet the anti-spam threshold (≥ 7 days old or ≥ 1 public repo).
 - `already_listed` — Normalized URL already exists (same author can resubmit to update).
+- `limit_exceeded` — Exceeded per-repository limit (max 2 entries per domain or 3 entries per submitter). Update an existing listing or submit to another relevant directory.
 - `badge_verified` — Comment `/verify-badge` on a merged Issue/PR after adding the optional `Listed in` badge to promote your entry to **⭐ Featured & Verified**.
 
 ---

@@ -19,6 +19,162 @@ const BLOCKED_HOSTS = new Set([
 const SPAM_PHRASE_RE =
   /\b(guaranteed #1|100% free forever|buy now|limited time offer|best ever|#1 rated|click here now|make money fast)\b/i;
 
+const MULTI_TENANT_PATH_HOSTS = new Set([
+  'github.com',
+  'gitlab.com',
+  'bitbucket.org',
+  'codeberg.org',
+  'sr.ht',
+  'huggingface.co',
+  'npmjs.com',
+  'pypi.org',
+  'crates.io',
+  'packagist.org',
+  'rubygems.org',
+  'pkg.go.dev',
+  'hub.docker.com',
+  'chromewebstore.google.com',
+  'chrome.google.com',
+  'addons.mozilla.org',
+  'microsoftedge.microsoft.com',
+  'marketplace.visualstudio.com',
+  'open-vsx.org',
+  'store.steampowered.com',
+  'itch.io',
+  'apps.apple.com',
+  'play.google.com',
+  'producthunt.com',
+  'smithery.ai',
+  'glama.ai',
+  'mcp.so',
+  'clawhub.ai',
+  'cursor.directory',
+  'raycast.com',
+  'zapier.com',
+  'poe.com',
+  'discord.com',
+  'discord.gg',
+  't.me',
+  'youtube.com',
+  'youtu.be',
+  'medium.com',
+  'dev.to',
+  'substack.com',
+  'reddit.com',
+  'x.com',
+  'twitter.com',
+]);
+
+const SUBDOMAIN_HOSTING_ROOTS = [
+  'github.io',
+  'pages.dev',
+  'vercel.app',
+  'netlify.app',
+  'workers.dev',
+  'fly.dev',
+  'onrender.com',
+  'streamlit.app',
+  'hf.space',
+  'itch.io',
+  'web.app',
+  'firebaseapp.com',
+  'railway.app',
+  'replit.app',
+  'lovable.app',
+  'notion.site',
+  'substack.com',
+  'medium.com',
+  'blogspot.com',
+  'wordpress.com',
+  'wixsite.com',
+  'webflow.io',
+  'framer.website',
+  'carrd.co',
+  'bubbleapps.io',
+  'pythonanywhere.com',
+  'herokuapp.com',
+  'azurewebsites.net',
+  'cloudfront.net',
+  's3.amazonaws.com',
+  'deno.dev',
+  'surge.sh',
+  'glitch.me',
+  'r2.dev',
+  'supabase.co',
+];
+
+const TWO_PART_PUBLIC_SUFFIXES = new Set([
+  'co.uk',
+  'org.uk',
+  'ac.uk',
+  'gov.uk',
+  'me.uk',
+  'com.au',
+  'net.au',
+  'org.au',
+  'edu.au',
+  'com.cn',
+  'net.cn',
+  'org.cn',
+  'com.hk',
+  'com.tw',
+  'com.sg',
+  'com.my',
+  'com.ph',
+  'com.vn',
+  'com.br',
+  'com.mx',
+  'com.tr',
+  'com.ar',
+  'com.co',
+  'com.pe',
+  'com.ua',
+  'co.jp',
+  'ne.jp',
+  'or.jp',
+  'co.kr',
+  'or.kr',
+  'co.in',
+  'co.nz',
+  'co.za',
+  'co.id',
+  'co.il',
+  'co.th',
+]);
+
+export function extractSiteDomainKey(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return null;
+  let host = '';
+  try {
+    const parsed = new URL(rawUrl.trim());
+    host = parsed.hostname.toLowerCase().replace(/\.$/, '').replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+  if (!host || !host.includes('.') || isPrivateIp(host) || /^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+    return null;
+  }
+  for (const root of SUBDOMAIN_HOSTING_ROOTS) {
+    if (host === root) return null;
+    if (host.endsWith(`.${root}`)) {
+      const labels = host.split('.').filter(Boolean);
+      const rootCount = root.split('.').length;
+      if (labels.length >= rootCount + 1) {
+        return labels.slice(-(rootCount + 1)).join('.');
+      }
+      return null;
+    }
+  }
+  if (MULTI_TENANT_PATH_HOSTS.has(host)) return null;
+  const labels = host.split('.').filter(Boolean);
+  if (labels.length < 2) return null;
+  const lastTwo = labels.slice(-2).join('.');
+  if (TWO_PART_PUBLIC_SUFFIXES.has(lastTwo)) {
+    return labels.length >= 3 ? labels.slice(-3).join('.') : null;
+  }
+  return lastTwo;
+}
+
 function isPrivateIp(hostname) {
   const host = hostname.replace(/^\[|\]$/g, '').toLowerCase();
   if (host === '::1' || host.startsWith('fc') || host.startsWith('fd') || host.startsWith('fe80:')) {
@@ -358,13 +514,17 @@ export function validateEntry(rawEntry, options = {}) {
     categories = [],
     existingEntries = [],
     actor = '',
+    owner = '',
     allowSameSlug = null,
+    maxEntriesPerDomain = 2,
+    maxEntriesPerAuthor = 3,
     today = new Date().toISOString().slice(0, 10),
   } = options;
 
   const errors = [];
   const warnings = [];
   let duplicate = null;
+  let quotaExceeded = null;
 
   if (!rawEntry || typeof rawEntry !== 'object' || Array.isArray(rawEntry)) {
     return {
@@ -372,6 +532,7 @@ export function validateEntry(rawEntry, options = {}) {
       errors: ['Submission must be a JSON object.'],
       warnings,
       duplicate: null,
+      quotaExceeded: null,
       entry: null,
       slug: null,
     };
@@ -575,6 +736,75 @@ export function validateEntry(rawEntry, options = {}) {
     }
   }
 
+  // Per-domain and per-submitter anti-flooding caps (per repository)
+  const cleanActor = String(actor || '').trim();
+  const cleanActorLower = cleanActor.toLowerCase();
+  const isOwner = Boolean(owner && cleanActorLower && cleanActorLower === String(owner).trim().toLowerCase());
+  const isSameAuthorDuplicate = Boolean(
+    duplicate &&
+      cleanActorLower &&
+      duplicate.submitted_by &&
+      duplicate.submitted_by.toLowerCase() === cleanActorLower
+  );
+  const isUpdatingOwnExisting = Boolean(
+    isSameAuthorDuplicate || (allowSameSlug && existingEntries.some((item) => item.slug === allowSameSlug))
+  );
+
+  if (!isOwner && !isUpdatingOwnExisting && !duplicate && existingEntries.length > 0) {
+    if (normalizedUrl && typeof maxEntriesPerDomain === 'number' && maxEntriesPerDomain > 0) {
+      const siteKey = extractSiteDomainKey(url);
+      if (siteKey) {
+        const domainMatches = existingEntries.filter(
+          (item) => extractSiteDomainKey(item.data?.url || '') === siteKey
+        );
+        if (domainMatches.length >= maxEntriesPerDomain) {
+          quotaExceeded = {
+            kind: 'domain_limit',
+            key: siteKey,
+            limit: maxEntriesPerDomain,
+            existing: domainMatches.map((m) => ({
+              slug: m.slug,
+              file: `entries/${m.file}`,
+              name: m.data?.name || m.slug,
+              url: m.data?.url || '',
+            })),
+          };
+          errors.push(
+            `Domain limit exceeded: "${siteKey}" already has ${domainMatches.length} entries in this repository (limit ${maxEntriesPerDomain} per domain per repo). Update an existing listing instead of adding more subpages.`
+          );
+        }
+      }
+    }
+
+    if (
+      !quotaExceeded &&
+      cleanActorLower &&
+      cleanActorLower !== 'community' &&
+      typeof maxEntriesPerAuthor === 'number' &&
+      maxEntriesPerAuthor > 0
+    ) {
+      const authorMatches = existingEntries.filter(
+        (item) => String(item.data?.submitted_by || '').trim().toLowerCase() === cleanActorLower
+      );
+      if (authorMatches.length >= maxEntriesPerAuthor) {
+        quotaExceeded = {
+          kind: 'author_limit',
+          key: cleanActor,
+          limit: maxEntriesPerAuthor,
+          existing: authorMatches.map((m) => ({
+            slug: m.slug,
+            file: `entries/${m.file}`,
+            name: m.data?.name || m.slug,
+            url: m.data?.url || '',
+          })),
+        };
+        errors.push(
+          `Submitter limit exceeded: @${cleanActor} already has ${authorMatches.length} entries in this repository (limit ${maxEntriesPerAuthor} per submitter per repo). Update an existing listing or submit to another relevant directory in the network.`
+        );
+      }
+    }
+  }
+
   const slug = duplicate?.slug || slugify(name, url);
   const entry = {
     name,
@@ -615,6 +845,7 @@ export function validateEntry(rawEntry, options = {}) {
     errors,
     warnings,
     duplicate,
+    quotaExceeded,
     entry,
     slug,
   };

@@ -558,7 +558,10 @@ export async function processPrSubmission({
     categories: config.categories,
     existingEntries,
     actor: author,
+    owner,
     allowSameSlug,
+    maxEntriesPerDomain: config.max_entries_per_domain ?? 2,
+    maxEntriesPerAuthor: config.max_entries_per_author ?? 3,
   });
 
   if (mode !== 'standard_pr') {
@@ -575,6 +578,36 @@ export async function processPrSubmission({
   }
 
   const validationWarnings = [...modeWarnings, ...descFallback.warnings, ...validation.warnings];
+
+  // Per-domain / per-submitter anti-flooding cap
+  if (validation.quotaExceeded) {
+    const q = validation.quotaExceeded;
+    const message = validation.errors[0] || `Per-repository limit exceeded (${q.limit}).`;
+    const payload = {
+      protocol: 'ai-awesome/v1.2',
+      status: 'limit_exceeded',
+      repo: repoFull,
+      pr_number: prNumber,
+      limit_kind: q.kind,
+      limit_key: q.key,
+      limit: q.limit,
+      existing_entries: q.existing,
+      message,
+    };
+    const existingList = q.existing
+      .map((e) => `- **${e.name}** ([\`${e.file}\`](https://github.com/${repoFull}/blob/main/${e.file})) — ${e.url}`)
+      .join('\n');
+    await safeRemoveLabel(token, repoFull, prNumber, 'star-required');
+    await safeRemoveLabel(token, repoFull, prNumber, 'needs-fix');
+    await safeAddLabels(token, repoFull, prNumber, ['limit-exceeded']);
+    await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
+      body: `⛔ Hey @${author}, to keep this directory fair and free from flooding, each repository caps listings at **${config.max_entries_per_domain ?? 2} per site domain** and **${config.max_entries_per_author ?? 3} per submitter**.\n\n${message}\n\nExisting entries counted:\n${existingList}\n\nYou can still **update an existing listing in-place** (by editing its existing entry JSON / URL) or submit a distinct project to another relevant directory in the network.\n\n${formatJsonBlock(payload)}`,
+    });
+    await ghApi(token, 'PATCH', `/repos/${repoFull}/pulls/${prNumber}`, {
+      state: 'closed',
+    });
+    return { status: 'limit_exceeded', limit_kind: q.kind };
+  }
 
   if (!validation.ok) {
     const payload = {

@@ -10,6 +10,7 @@ Contributions from both humans and AI agents are processed automatically by GitH
 4. Concise, neutral description (15–260 chars; no HTML, `!!!`, excessive emojis, or promotional fluff).
 5. No duplicate URLs from other authors.
 6. Submitting GitHub account must be at least 7 days old or have at least 1 public repository (no starring required).
+7. Fair-listing caps per repository: max 2 entries per site domain and max 3 entries per submitter (shared platforms like `github.com` and app stores are exempt from the domain cap; in-place updates and cross-repo submissions are allowed).
 
 There is **no minimum project star count** — newer open-source projects are welcome.
 
