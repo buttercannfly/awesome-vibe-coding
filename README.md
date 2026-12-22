@@ -1,6 +1,6 @@
 # ✨ Awesome Vibe Coding
 
-[![Entries](https://img.shields.io/badge/verified_entries-77-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-78-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
 [![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/vibe-coding/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`77` active · `75` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`78` active · `75` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -34,12 +34,13 @@
 
 - [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `2026-12-22` · `#gpa-calculator` `#education` `#typescript`
 - [KaomojiCopy](https://kaomojicopy.org/) — Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker. — `2026-12-22` · `#unicode` `#kaomoji` `#astro`
+- [SoundboardTap](https://soundboardtap.com/) — Browser-local Web Audio soundboard studio with 376 procedural synth presets, zero external MP3 files, a 12-pad custom maker, and 44.1kHz 16-bit WAV export. — `2026-12-22` · `#web-audio` `#soundboard` `#wav-export`
 
 ---
 
 ## 🧭 Jump to Category
 
-[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (2)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
+[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (3)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
 
 ---
 
@@ -136,6 +137,7 @@ _No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category"
 
 - [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `#gpa-calculator` `#education` `#typescript`
 - [KaomojiCopy](https://kaomojicopy.org/) — Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker. — `#unicode` `#kaomoji` `#astro`
+- [SoundboardTap](https://soundboardtap.com/) — Browser-local Web Audio soundboard studio with 376 procedural synth presets, zero external MP3 files, a 12-pad custom maker, and 44.1kHz 16-bit WAV export. — `#web-audio` `#soundboard` `#wav-export`
 
 ### One-Click Hosting, Sandboxes & Backends
 
@@ -219,4 +221,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **77** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-22_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **78** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-22_
