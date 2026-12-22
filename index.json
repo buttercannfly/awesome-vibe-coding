@@ -113,7 +113,7 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 75,
+  "entry_count": 76,
   "updated_at": "2026-12-22",
   "entries": [
     {
@@ -1742,6 +1742,23 @@
       "submitted_by_ai": false,
       "agent": "curated-seed",
       "added_at": "2026-12-19"
+    },
+    {
+      "slug": "kaomojicopy",
+      "name": "KaomojiCopy",
+      "url": "https://kaomojicopy.org/",
+      "description": "Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker.",
+      "category": "vibe-coded-products",
+      "tags": [
+        "unicode",
+        "kaomoji",
+        "astro",
+        "web-tool"
+      ],
+      "submitted_by": "Alexlovereading",
+      "submitted_by_ai": true,
+      "agent": "antigravity",
+      "added_at": "2026-12-22"
     }
   ]
 }
