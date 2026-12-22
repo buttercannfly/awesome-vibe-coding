@@ -261,8 +261,8 @@ function buildListingBacklink(owner, repoName, config, slug) {
   const badgeMsg = encodeURIComponent(
     badgeTitle.replace(/_/g, '__').replace(/-/g, '--').replace(/\s+/g, '_')
   );
-  const badgeUrl = `https://img.shields.io/badge/Listed_in-${badgeMsg}-2563eb?style=flat-square&logo=github`;
-  const badgeMarkdown = `[![Listed in ${badgeTitle}](${badgeUrl})](${webUrl})`;
+  const badgeUrl = `https://img.shields.io/badge/Live_Verified-${badgeMsg}-16a34a?style=flat-square&logo=github`;
+  const badgeMarkdown = `[![Live-Verified in ${badgeTitle}](${badgeUrl})](${webUrl})`;
   return { shortSlug, webUrl, webEntryUrl, badgeTitle, badgeUrl, badgeMarkdown };
 }
 
@@ -760,8 +760,10 @@ export async function processPrSubmission({
           ? `\n_Committed \`${finalFilename}\` directly to \`main\` and closed this PR cleanly (GitHub Actions \`issue_comment\` token cannot invoke PR merge on fork PRs)._\n`
           : '';
 
+  const shareText = encodeURIComponent(`${live.entry.name} is now live-verified in ${repoFull}!\n\n${backlink.webEntryUrl}`);
+  const shareOnXUrl = `https://x.com/intent/tweet?text=${shareText}`;
   await ghApi(token, 'POST', `/repos/${repoFull}/issues/${prNumber}/comments`, {
-    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.${modeNote}\n- **Web Directory:** [${backlink.webEntryUrl}](${backlink.webEntryUrl})\n- **Entry JSON:** [\`${finalFilename}\`](${entryUrl})\n- **Directory:** [\`README.md\`](https://github.com/${repoFull}#readme) · [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### ✨ Free Upgrade: Get Featured at the Top (\`Verified Partner\`)\n\n${backlink.badgeMarkdown}\n\nAdd this badge to your project's \`README.md\` or homepage and comment \`/verify-badge\` here — CI will automatically promote **${live.entry.name}** into the **⭐ Featured & Verified** section at the top of \`README.md\` and the web directory:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n> 💡 If this ~20s automated directory saved you time, feel free to bookmark [**${repoFull}**](https://github.com/${repoFull}) with a ⭐ Star so more builders can discover it (completely optional).\n\n${formatFoldedJsonBlock(payload)}`,
+    body: `✅ **Merged, @${author}.** **${live.entry.name}** passed automated quality checks and is now live in **${repoFull}**. \`README.md\`, \`index.json\`, and \`llms.txt\` have been regenerated.${modeNote}\n- **Web Directory:** [${backlink.webEntryUrl}](${backlink.webEntryUrl}) · [Share on X](${shareOnXUrl})\n- **Entry JSON:** [\`${finalFilename}\`](${entryUrl})\n- **Directory:** [\`README.md\`](https://github.com/${repoFull}#readme) · [\`index.json\`](https://raw.githubusercontent.com/${repoFull}/main/index.json)${metaLine}\n\n### ✨ Free Upgrade: Get Featured at the Top (\`Live-Verified\` Badge)\n\n${backlink.badgeMarkdown}\n\nAdd this green \`Live-Verified\` badge to your project's \`README.md\` or homepage and comment \`/verify-badge\` here — CI will automatically promote **${live.entry.name}** into **⭐ Featured & Verified** at the top of \`README.md\` and the web directory:\n\n\`\`\`markdown\n${backlink.badgeMarkdown}\n\`\`\`\n\n> 💡 If this dead-link-free directory is useful, feel free to bookmark [**${repoFull}**](https://github.com/${repoFull}) with a ⭐ Star so more builders can discover it (completely optional).\n\n${formatFoldedJsonBlock(payload)}`,
   });
   return { status: 'accepted', slug };
 }

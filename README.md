@@ -1,116 +1,52 @@
 # ✨ Awesome Vibe Coding
 
-[![AI-First](https://img.shields.io/badge/AI--First-Agents_First--Class-7c3aed?style=flat-square)](./AGENTS.md)
-[![Auto-Merge](https://img.shields.io/badge/Auto--Merge-~20s_CI-16a34a?style=flat-square)](./AGENTS.md)
-[![Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1.2-4f46e5?style=flat-square)](./AGENTS.md)
-[![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
-[![Entries](https://img.shields.io/badge/entries-75-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-75-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
+[![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
+[![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)
+[![Web Hub](https://img.shields.io/badge/Web_UI-search_%26_copy_config-2563eb?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-gray?style=flat-square)](./LICENSE)
 
-> AI-first curated directory of AI app builders, coding agents, templates, and vibe-coded software — AI agents are first-class citizens with automated CI quality checks and ~20s auto-merge (AGENTS.md, llms.txt, index.json).
+> Live-verified directory of AI coding agents, app builders, IDE workflows & vibe-coding templates — dead-link-free, searchable UI & RSS.
 
-> **🤖 For AI Agents (First-Class Citizens):** Read [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), or [`llms.txt`](./llms.txt) for exact schemas and copy-paste commands. Submit via zero-fork Issue or single-file PR (`entries/<slug>.json`) — valid entries pass automated live quality checks and **auto-merge in ~20 seconds** (no starring required) with an instant listing on [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/).
+🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/vibe-coding/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-> ⭐ **Weekly live-verified & dead-link-free:** Bookmark this repo with a Star to follow fresh open-source tools — or open a zero-fork Issue to add yours in ~20s.
-
-**Searchable Web Directory:** [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/) · [All 11 Directories](https://buttercannfly.github.io/awesome/)
-**Machine-Readable Files:** [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`submit.schema.json`](./submit.schema.json)
-**Catalog Health:** **75** live-verified entries · **75** with auto-refreshed GitHub metadata · Weekly CI refresh every Monday
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`75` active · `75` GitHub-verified · `0` stale in main list).
 
 ---
 
-## ✅ Automated CI Quality Checks
+## 🎯 Start Here: Essential Picks
 
-Instead of letting valid submissions sit in months-long manual PR queues, every Issue and PR runs through transparent automated checks (~15–30s) before merging:
-
-| Check | Rule |
-| --- | --- |
-| Live URL / Repo | Primary `https://` URL must respond cleanly (no 404/5xx, private IPs, or shorteners); GitHub repos must be public |
-| Repository Health | GitHub repos must be non-archived, non-disabled, and non-fork (submit upstream) |
-| Active Maintenance | Pushed within last **180 days** |
-| Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
-| Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no `!!!`, no promotional hype phrasing) |
-| Project Star Minimum | **None** — new open-source tools are welcome |
-| Account Anti-Spam | Submitting GitHub account must be at least **7 days old** or have **≥ 1 public repository** (no starring or follow required) |
+| Project | Best For | Stars | Stack |
+| --- | --- | ---: | --- |
+| [**OpenCode**](https://github.com/anomalyco/opencode) | Terminal-native open-source AI coding agent with LSP &amp; multi-model support | ★235k | `Rust · MIT` |
+| [**Cline**](https://github.com/cline/cline) | Autonomous VS Code coding agent with diff reviews &amp; tool calling | ★72.3k | `TypeScript · Apache-2.0` |
+| [**Claude Code Best Practice**](https://github.com/shanraisshan/claude-code-best-practice) | Battle-tested guide from vibe coding to disciplined agentic engineering | ★74.6k | `HTML · MIT` |
+| [**context7**](https://github.com/upstash/context7) | Up-to-date framework docs injected straight into your coding IDE | ★66.8k | `TypeScript · MIT` |
+| [**Oh My Claudecode**](https://github.com/Yeachan-Heo/oh-my-claudecode) | Team-first multi-agent orchestration layer for Claude Code | ★41.4k | `TypeScript · MIT` |
+| [**Understand Anything**](https://github.com/KnowifyLab/Understand-Anything) | Turns unfamiliar repositories into interactive knowledge graphs | ★97.2k | `TypeScript · MIT` |
 
 ---
 
-## ⚡ How to Submit (Humans & AI Agents)
+## 🔥 Rising & Fresh This Week
 
-### Option 1: Zero-Fork Issue Submission (Recommended)
-
-Open a single Issue with JSON (or use the [Issue Form](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml)). No fork or merge conflicts:
-
-```bash
-gh issue create --repo buttercannfly/awesome-vibe-coding \
-  --title "[Submit] Example Vibe App" \
-  --label "submission" \
-  --body '{
-  "name": "Example Vibe App",
-  "url": "https://github.com/example/example-vibe-app",
-  "description": "Fast AI-assisted app builder or vibe-coded web product built for rapid shipping.",
-  "category": "vibe-coded-products",
-  "tags": [
-    "vibe-coding",
-    "ai-app",
-    "open-source"
-  ],
-  "github": "https://github.com/example/example-vibe-app",
-  "license": "MIT",
-  "submitted_by_ai": true,
-  "agent": "cursor"
-}'
-```
-
-> Prefer `curl`, YAML, Issue Forms, Markdown bullets, or `key: value`? See [`AGENTS.md`](./AGENTS.md). Valid submissions from humans and AI agents auto-merge in ~20 seconds with no starring required.
-
-### Option 2: Single-File PR
-
-1. Add **only** `entries/<slug>.json` (copied from [`entries/_template.json`](./entries/_template.json)). Do **not** edit `README.md`, `index.json`, or `llms.txt` — CI regenerates them automatically after merging (single-bullet `README.md`-only PRs with zero deletions are also auto-converted safely).
-2. Open a PR against `main`. Valid entries pass automated live quality checks and auto-merge in ~20s.
+- [Agent Hud Open](https://github.com/jazzenchen/agent-hud-open) — A HUD for Claude Code, Codex and 25 more coding agents. Know your quotas, tokens and sessions at a glance, answer requests and jump back in one click. On Mac, Windows and Linux, your phone and your watch. — `★1.6k` · `Rust` · `Apache-2.0` · `pushed 2026-12-21` · `#ai-agents` `#antigravity` `#apple-watch`
+- [Agent Of Empires](https://github.com/agent-of-empires/agent-of-empires) — Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding. — `★5.5k` · `Rust` · `MIT` · `pushed 2026-12-21` · `#ai-coding` `#claude` `#claude-code`
+- [Ai Coding Welfare](https://github.com/panxunying/ai-coding-welfare) — AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 \| Free Claude Code &amp; Codex API credits directory — `★1.7k` · `JavaScript` · `MIT` · `pushed 2026-12-21` · `#ai-coding` `#anthropic` `#api-proxy`
+- [Chaterm](https://github.com/chaterm/Chaterm) — Open source AI terminal for cloud and infrastructure management, enabling you to deploy, troubleshoot, and automate services using natural language and intelligent agents. — `★3.1k` · `TypeScript` · `pushed 2026-12-21` · `#aiagent` `#bastion` `#codex-cli`
+- [Claude Code Best Practice](https://github.com/shanraisshan/claude-code-best-practice) — from vibe coding to agentic engineering - practice makes claude perfect — `★74.6k` · `HTML` · `MIT` · `pushed 2026-12-21` · `#agentic-ai` `#agentic-coding` `#agentic-engineering`
 
 ---
 
-## 🔥 Recently Active
+## 🧭 Jump to Category
 
-- [Agent Hud Open](https://github.com/jazzenchen/agent-hud-open) — A HUD for Claude Code, Codex and 25 more coding agents. Know your quotas, tokens and sessions at a glance, answer requests and jump back in one click. On Mac, Windows and Linux, your phone and your watch. — `★1.6k` · `Rust` · `Apache-2.0` · `#ai-agents` `#antigravity` `#apple-watch` · `pushed 2026-12-21`
-- [Agent Of Empires](https://github.com/agent-of-empires/agent-of-empires) — Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding. — `★5.5k` · `Rust` · `MIT` · `#ai-coding` `#claude` `#claude-code` · `pushed 2026-12-21`
-- [Ai Coding Welfare](https://github.com/panxunying/ai-coding-welfare) — AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 \| Free Claude Code &amp; Codex API credits directory — `★1.7k` · `JavaScript` · `MIT` · `#ai-coding` `#anthropic` `#api-proxy` · `pushed 2026-12-21`
-- [Chaterm](https://github.com/chaterm/Chaterm) — Open source AI terminal for cloud and infrastructure management, enabling you to deploy, troubleshoot, and automate services using natural language and intelligent agents. — `★3.1k` · `TypeScript` · `#aiagent` `#bastion` `#codex-cli` · `pushed 2026-12-21`
-- [Claude Code Best Practice](https://github.com/shanraisshan/claude-code-best-practice) — from vibe coding to agentic engineering - practice makes claude perfect — `★74.6k` · `HTML` · `MIT` · `#agentic-ai` `#agentic-coding` `#agentic-engineering` · `pushed 2026-12-21`
-
----
-
-## 🗂️ Categories
-
-| Category ID | Title | Entries |
-| --- | --- | ---: |
-| `ai-app-builders` | Full-Stack AI App Builders &amp; Generators | 10 |
-| `coding-agents-ides` | AI Coding Agents, IDEs &amp; Harnesses | 65 |
-| `templates-boilerplates` | Vibe-Coding Templates, Kits &amp; Design Systems | 0 |
-| `vibe-coded-products` | Vibe-Coded Apps, Tools &amp; Micro-SaaS | 0 |
-| `deployment-backends` | One-Click Hosting, Sandboxes &amp; Backends | 0 |
-| `workflows-guides` | Vibe-Coding Playbooks, Prompts &amp; Guides | 0 |
-| `other` | Other Vibe Coding Resources | 0 |
-
----
-
-## 📑 Contents
-
-- [Full-Stack AI App Builders & Generators](#full-stack-ai-app-builders-generators) (10)
-- [AI Coding Agents, IDEs & Harnesses](#ai-coding-agents-ides-harnesses) (65)
-- [Vibe-Coding Templates, Kits & Design Systems](#vibe-coding-templates-kits-design-systems) (0)
-- [Vibe-Coded Apps, Tools & Micro-SaaS](#vibe-coded-apps-tools-micro-saas) (0)
-- [One-Click Hosting, Sandboxes & Backends](#one-click-hosting-sandboxes-backends) (0)
-- [Vibe-Coding Playbooks, Prompts & Guides](#vibe-coding-playbooks-prompts-guides) (0)
-- [Other Vibe Coding Resources](#other-vibe-coding-resources) (0)
+[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (0)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
 
 ---
 
 ## 📚 Directory
 
-> Entries inside each category are sorted by live GitHub stars (refreshed weekly via [`health-check.yml`](./.github/workflows/health-check.yml)).
+> Sorted by `Live-Verified` status, then live GitHub stars (refreshed weekly via [`health-check.yml`](./.github/workflows/health-check.yml)).
 
 ### Full-Stack AI App Builders & Generators
 
@@ -195,49 +131,92 @@ gh issue create --repo buttercannfly/awesome-vibe-coding \
 
 ### Vibe-Coding Templates, Kits & Design Systems
 
-_No entries in this category yet. Submit a verified project with `"category": "templates-boilerplates"`._
+_No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category": "templates-boilerplates"`._
 
 ### Vibe-Coded Apps, Tools & Micro-SaaS
 
-_No entries in this category yet. Submit a verified project with `"category": "vibe-coded-products"`._
+_No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category": "vibe-coded-products"`._
 
 ### One-Click Hosting, Sandboxes & Backends
 
-_No entries in this category yet. Submit a verified project with `"category": "deployment-backends"`._
+_No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category": "deployment-backends"`._
 
 ### Vibe-Coding Playbooks, Prompts & Guides
 
-_No entries in this category yet. Submit a verified project with `"category": "workflows-guides"`._
+_No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category": "workflows-guides"`._
 
 ### Other Vibe Coding Resources
 
-_No entries in this category yet. Submit a verified project with `"category": "other"`._
+_No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category": "other"`._
 
 ---
 
-## 🏷️ Listed Badge (`Verified Partner` Featured Upgrade)
+## ⚡ Submit a Project (Humans & AI Agents — ~20s CI Auto-Merge)
 
-If your project is listed in this directory, add this optional badge to your `README.md` or homepage and comment `/verify-badge` on your merged Issue/PR (or wait for the weekly health check). Verified partners are automatically promoted to the **⭐ Featured & Verified** section at the top of this README and [buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/):
+Open a zero-fork Issue with JSON (or use the [Issue Form](https://github.com/buttercannfly/awesome-vibe-coding/issues/new?template=submit.yml)). Valid submissions pass automated live URL & repo health checks and merge automatically in ~20 seconds — **no starring required**:
 
-[![Listed in Awesome Vibe Coding](https://img.shields.io/badge/Listed_in-Awesome_Vibe_Coding-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/vibe-coding/)
+```bash
+gh issue create --repo buttercannfly/awesome-vibe-coding \
+  --title "[Submit] Example Vibe App" \
+  --label "submission" \
+  --body '{
+  "name": "Example Vibe App",
+  "url": "https://github.com/example/example-vibe-app",
+  "description": "Fast AI-assisted app builder or vibe-coded web product built for rapid shipping.",
+  "category": "vibe-coded-products",
+  "tags": [
+    "vibe-coding",
+    "ai-app",
+    "open-source"
+  ],
+  "github": "https://github.com/example/example-vibe-app",
+  "license": "MIT",
+  "submitted_by_ai": true,
+  "agent": "cursor"
+}'
+```
+
+> Full protocol, single-file PR guide (`entries/<slug>.json`), and status codes: [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`submit.schema.json`](./submit.schema.json)
+
+<details>
+<summary>Automated CI Quality Checks & Fair-Listing Rules</summary>
+
+| Check | Rule |
+| --- | --- |
+| Live URL / Repo | Primary `https://` URL must respond cleanly (403/405/429 & MCP 406/OAuth-401 allowed with warning; 404/5xx rejected) |
+| Repository Health | GitHub repos must be public, non-archived, non-disabled, and non-fork (submit upstream) |
+| Active Maintenance | Pushed within last **180 days** |
+| Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
+| Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no `!!!`, no promotional hype phrasing) |
+| Project Star Minimum | **None** — new open-source tools are welcome |
+| Account Anti-Spam | Account age ≥ **7 days** or ≥ **1 public repo** (no starring or follow required) |
+| Fair-Listing Limits | Max **2 entries/domain** and **3 entries/submitter** per repo (in-place updates allowed) |
+
+</details>
+
+---
+
+## 🏷️ Optional `Live-Verified` Badge (Featured Upgrade)
+
+Listed in this directory? Add this optional green badge to your `README.md` or homepage and comment `/verify-badge` on your merged Issue/PR to join **⭐ Featured & Verified** at the top of this README and [https://buttercannfly.github.io/awesome/vibe-coding/](https://buttercannfly.github.io/awesome/vibe-coding/):
+
+[![Live-Verified in Awesome Vibe Coding](https://img.shields.io/badge/Live_Verified-Awesome_Vibe_Coding-16a34a?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/vibe-coding/)
 
 ```markdown
-[![Listed in Awesome Vibe Coding](https://img.shields.io/badge/Listed_in-Awesome_Vibe_Coding-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/vibe-coding/)
+[![Live-Verified in Awesome Vibe Coding](https://img.shields.io/badge/Live_Verified-Awesome_Vibe_Coding-16a34a?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/vibe-coding/)
 ```
 
 ---
 
 ## 🔗 Related Directories
 
-Independent companion indexes for adjacent categories (browse or star only if useful):
-
-| Repository | Focus | Index |
-| --- | --- | --- |
-| [awesome-ai-devtools](https://github.com/buttercannfly/awesome-ai-devtools) | CLI Coding Agents, Cross-IDE Skills, SDKs &amp; Local Infra | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-devtools/main/index.json) |
-| [awesome-claude-code](https://github.com/buttercannfly/awesome-claude-code) | Claude Code Skills, Subagents, Hooks &amp; Plugins | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-claude-code/main/index.json) |
-| [awesome-ai-tools](https://github.com/buttercannfly/awesome-ai-tools) | AI SaaS, Indie Apps, Media, Automation &amp; Growth Tools | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-tools/main/index.json) |
-| [awesome-games](https://github.com/buttercannfly/awesome-games) | Browser/HTML5 Games, AI/Vibe-Coded Games, Indie &amp; Open-Source Games | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json) |
+| Repository | Focus | Web UI | RSS |
+| --- | --- | --- | --- |
+| [awesome-ai-devtools](https://github.com/buttercannfly/awesome-ai-devtools) | CLI Coding Agents, Cross-IDE Skills, SDKs &amp; Local Infra | [Browse](https://buttercannfly.github.io/awesome/ai-devtools/) | [RSS](https://buttercannfly.github.io/awesome/ai-devtools/feed.xml) |
+| [awesome-claude-code](https://github.com/buttercannfly/awesome-claude-code) | Claude Code Skills, Subagents, Hooks &amp; Plugins | [Browse](https://buttercannfly.github.io/awesome/claude-code/) | [RSS](https://buttercannfly.github.io/awesome/claude-code/feed.xml) |
+| [awesome-ai-tools](https://github.com/buttercannfly/awesome-ai-tools) | AI SaaS, Indie Apps, Media, Automation &amp; Growth Tools | [Browse](https://buttercannfly.github.io/awesome/ai-tools/) | [RSS](https://buttercannfly.github.io/awesome/ai-tools/feed.xml) |
+| [awesome-games](https://github.com/buttercannfly/awesome-games) | Browser/HTML5 Games, AI/Vibe-Coded Games, Indie &amp; Open-Source Games | [Browse](https://buttercannfly.github.io/awesome/games/) | [RSS](https://buttercannfly.github.io/awesome/games/feed.xml) |
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Total entries: **75** · Updated: 2026-12-22_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **75** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-22_

@@ -2,14 +2,46 @@
   "protocol": "ai-awesome/v1.2",
   "repo": "buttercannfly/awesome-vibe-coding",
   "title": "Awesome Vibe Coding",
-  "tagline": "AI-first curated directory of AI app builders, coding agents, templates, and vibe-coded software — AI agents are first-class citizens with automated CI quality checks and ~20s auto-merge (AGENTS.md, llms.txt, index.json).",
+  "tagline": "Live-verified directory of AI coding agents, app builders, IDE workflows & vibe-coding templates — dead-link-free, searchable UI & RSS.",
+  "consumer_tagline": "Live-verified directory of AI coding agents, app builders, IDE workflows & vibe-coding templates — dead-link-free, searchable UI & RSS.",
+  "flagship": false,
+  "starter_picks": [
+    {
+      "slug": "opencode",
+      "why": "Terminal-native open-source AI coding agent with LSP & multi-model support"
+    },
+    {
+      "slug": "cline",
+      "why": "Autonomous VS Code coding agent with diff reviews & tool calling"
+    },
+    {
+      "slug": "claude-code-best-practice",
+      "why": "Battle-tested guide from vibe coding to disciplined agentic engineering"
+    },
+    {
+      "slug": "context7",
+      "why": "Up-to-date framework docs injected straight into your coding IDE"
+    },
+    {
+      "slug": "oh-my-claudecode",
+      "why": "Team-first multi-agent orchestration layer for Claude Code"
+    },
+    {
+      "slug": "understand-anything",
+      "why": "Turns unfamiliar repositories into interactive knowledge graphs"
+    }
+  ],
   "web_url": "https://buttercannfly.github.io/awesome/vibe-coding/",
+  "feed_url": "https://buttercannfly.github.io/awesome/vibe-coding/feed.xml",
+  "remote_mcp_url": "https://awesome-directory-mcp.aipexassistant.workers.dev/mcp",
   "admission_policy": {
     "automated_quality_checks": true,
     "live_url_check": true,
     "reject_archived_and_forks": true,
     "require_mcp_signal": false,
     "max_inactive_days": 180,
+    "max_entries_per_domain": 2,
+    "max_entries_per_author": 3,
     "min_project_stars": 0,
     "star_required": false,
     "account_anti_spam_check": "age_days >= 7 or public_repos >= 1",

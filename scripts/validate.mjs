@@ -840,6 +840,25 @@ export function validateEntry(rawEntry, options = {}) {
     }
   }
 
+  // Preserve server-managed velocity & health telemetry from existing entry only
+  if (existingMatch?.data) {
+    if (Number.isInteger(existingMatch.data.stars_prev) && existingMatch.data.stars_prev >= 0) {
+      entry.stars_prev = existingMatch.data.stars_prev;
+    }
+    if (Number.isInteger(existingMatch.data.stars_delta_7d) && existingMatch.data.stars_delta_7d >= 0) {
+      entry.stars_delta_7d = existingMatch.data.stars_delta_7d;
+    }
+    if (typeof existingMatch.data.checked_at === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(existingMatch.data.checked_at)) {
+      entry.checked_at = existingMatch.data.checked_at;
+    }
+    if (existingMatch.data.health_status === 'stale') {
+      entry.health_status = 'stale';
+    }
+    if (Number.isInteger(existingMatch.data.consecutive_failures) && existingMatch.data.consecutive_failures > 0) {
+      entry.consecutive_failures = existingMatch.data.consecutive_failures;
+    }
+  }
+
   return {
     ok: errors.length === 0,
     errors,
