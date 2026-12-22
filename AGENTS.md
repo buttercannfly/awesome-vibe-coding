@@ -15,7 +15,7 @@ Every submission goes through automated verification in this exact order:
 1. **Schema & hygiene**: Required `name` (2–80 chars), `url` (`https://`, no localhost/private IPs/shorteners), neutral `description` (15–260 chars, no HTML/XSS, no `!!!`, fewer than 4 emojis, no promotional fluff).
 2. **Duplicate check**: Normalized URL deduplication against `entries/*.json`.
 3. **Live URL & repository health**:
-   - Non-GitHub URLs must return a live HTTP status (2xx/3xx; 403/429 allowed with bot-protection warning; 404/410/5xx rejected).
+   - Non-GitHub URLs must return a live HTTP status (2xx/3xx; 403/405/429 allowed with warning, plus 406/OAuth-401 on Streamable HTTP MCP endpoints; 404/410/5xx rejected).
    - GitHub URLs must be **public**, **non-archived**, **non-disabled**, and **non-fork** (submit upstream).
    - GitHub repositories must have a push within the last **180 days**.
    - CI automatically enriches `stars`, `pushed_at`, `language`, and SPDX `license`.

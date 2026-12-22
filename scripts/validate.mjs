@@ -1082,8 +1082,9 @@ export async function enrichShortDescriptionFromGithub(rawEntry, options = {}) {
  * 1. If GitHub repo URL is present: verify public accessibility, non-archived,
  *    non-disabled, non-fork, and active maintenance window; auto-enrich stars,
  *    pushed_at, language, and SPDX license.
- * 2. If non-GitHub URL: verify live HTTP reachability (2xx/3xx; 403/429 allowed
- *    with bot-protection warning; 404/410/5xx/network errors rejected).
+ * 2. If non-GitHub URL: verify live HTTP reachability (2xx/3xx; 403/405/429 allowed
+ *    with warning, plus 406/OAuth-401 on Streamable HTTP MCP endpoints;
+ *    404/410/5xx/network errors rejected).
  */
 export async function verifyLiveEntry(entry, options = {}) {
   const { token = '', maxInactiveDays = 180, requireMcpSignal = false, now = Date.now() } = options;
@@ -1229,6 +1230,7 @@ export async function verifyLiveEntry(entry, options = {}) {
     const reqHeaders = {
       'User-Agent': 'ai-awesome-ci/1.1 (+https://github.com/buttercannfly)',
     };
+    const isMcpEndpoint = requireMcpSignal || /\/(mcp|sse)(\/|$)/i.test(enriched.url);
     try {
       let res = await fetch(enriched.url, {
         method: 'HEAD',
@@ -1236,18 +1238,42 @@ export async function verifyLiveEntry(entry, options = {}) {
         signal: AbortSignal.timeout(10000),
         headers: reqHeaders,
       });
-      if (res.status === 405 || res.status === 501) {
+      if (res.status === 405 || res.status === 501 || res.status === 406) {
         res = await fetch(enriched.url, {
           method: 'GET',
           redirect: 'follow',
           signal: AbortSignal.timeout(10000),
           headers: reqHeaders,
         });
+        res.body?.cancel?.().catch(() => {});
+      }
+      if (res.status === 406 && isMcpEndpoint) {
+        res = await fetch(enriched.url, {
+          method: 'GET',
+          redirect: 'follow',
+          signal: AbortSignal.timeout(10000),
+          headers: {
+            ...reqHeaders,
+            Accept: 'application/json, text/event-stream',
+          },
+        });
+        res.body?.cancel?.().catch(() => {});
       }
       if (res.status >= 200 && res.status < 400) {
         // reachable
       } else if (res.status === 403 || res.status === 429) {
         warnings.push(`URL returned HTTP ${res.status} (bot protection); reachability check passed with warning.`);
+      } else if (res.status === 405) {
+        warnings.push(
+          'URL returned HTTP 405 (method not allowed for GET; likely a POST-only API or Streamable HTTP MCP endpoint); reachability check passed with warning.'
+        );
+      } else if (
+        isMcpEndpoint &&
+        (res.status === 406 || (res.status === 401 && res.headers.get('www-authenticate')))
+      ) {
+        warnings.push(
+          `URL returned HTTP ${res.status} (authenticated or Streamable HTTP MCP endpoint); reachability check passed with warning.`
+        );
       } else {
         errors.push(`URL returned HTTP ${res.status}; please submit a live, publicly reachable https:// URL.`);
       }
