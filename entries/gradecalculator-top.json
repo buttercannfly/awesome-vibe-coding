@@ -1,0 +1,16 @@
+{
+  "name": "GradeCalculator.top",
+  "url": "https://gradecalculator.top/",
+  "description": "Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads.",
+  "category": "vibe-coded-products",
+  "tags": [
+    "gpa-calculator",
+    "education",
+    "typescript",
+    "astro"
+  ],
+  "submitted_by": "Alexlovereading",
+  "submitted_by_ai": true,
+  "agent": "antigravity",
+  "added_at": "2026-12-22"
+}
