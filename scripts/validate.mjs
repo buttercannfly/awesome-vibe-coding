@@ -246,9 +246,29 @@ export function normalizeUrl(rawUrl) {
   return out;
 }
 
+const GITHUB_PLACEHOLDER_RE =
+  /^(?:_no\s+response_(?:$|[\s(\-–—:;,.].*)|(?:none|no|n\/a|na|nil|null|not\s+applicable|not\s+available|no\s+(?:github|repo|repository|public\s+repo(?:sitory)?|open[- ]?source)|closed[- ]?source|proprietary|private(?:\s+repo(?:sitory)?)?|hosted\s+service|saas(?:\s+only)?|[-–—]+)(?:$|[\s(\-–—:;,.].*))$/i;
+
+export function isPlaceholderGithubValue(rawValue) {
+  if (typeof rawValue !== 'string') return false;
+  let s = rawValue.trim();
+  if (!s) return true;
+  if (
+    (s.startsWith('`') && s.endsWith('`') && s.length >= 2) ||
+    (s.startsWith('"') && s.endsWith('"') && s.length >= 2) ||
+    (s.startsWith("'") && s.endsWith("'") && s.length >= 2)
+  ) {
+    s = s.slice(1, -1).trim();
+  }
+  if (!s) return true;
+  if (/https?:\/\/github\.com\//i.test(s)) return false;
+  return GITHUB_PLACEHOLDER_RE.test(s);
+}
+
 export function extractGithubRepoUrl(rawUrl) {
   try {
     const trimmed = String(rawUrl || '').trim();
+    if (!trimmed || isPlaceholderGithubValue(trimmed)) return null;
     const shorthand = trimmed.match(/^([a-z0-9_.-]+)\/([a-z0-9_.-]+)$/i);
     if (shorthand) {
       const owner = shorthand[1];
@@ -634,11 +654,15 @@ export function validateEntry(rawEntry, options = {}) {
   let github = null;
   if (typeof rawEntry.github === 'string' && rawEntry.github.trim()) {
     const gh = rawEntry.github.trim();
-    const extracted = extractGithubRepoUrl(gh);
-    if (!extracted) {
-      errors.push('Field "github" must be a valid https://github.com/<owner>/<repo> URL if provided.');
+    if (isPlaceholderGithubValue(gh)) {
+      if (url) github = extractGithubRepoUrl(url);
     } else {
-      github = extracted;
+      const extracted = extractGithubRepoUrl(gh);
+      if (!extracted) {
+        errors.push('Field "github" must be a valid https://github.com/<owner>/<repo> URL if provided.');
+      } else {
+        github = extracted;
+      }
     }
   } else if (url) {
     github = extractGithubRepoUrl(url);

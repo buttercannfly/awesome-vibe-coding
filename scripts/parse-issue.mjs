@@ -130,6 +130,18 @@ function cleanUrlValue(value) {
   return s;
 }
 
+const ISSUE_FORM_NO_RESPONSE_RE = /^_no\s+response_(?:$|[\s(\-–—:;,.])/i;
+const GENERIC_EMPTY_VALUE_RE = /^(?:none|n\/a|na|nil|null|[-–—]+)$/i;
+const GITHUB_PLACEHOLDER_RE =
+  /^(?:_no\s+response_(?:$|[\s(\-–—:;,.].*)|(?:none|no|n\/a|na|nil|null|not\s+applicable|not\s+available|no\s+(?:github|repo|repository|public\s+repo(?:sitory)?|open[- ]?source)|closed[- ]?source|proprietary|private(?:\s+repo(?:sitory)?)?|hosted\s+service|saas(?:\s+only)?|[-–—]+)(?:$|[\s(\-–—:;,.].*))$/i;
+
+function isGithubPlaceholder(value) {
+  const s = stripMarkdownWrappers(value);
+  if (!s) return true;
+  if (/https?:\/\/github\.com\//i.test(s)) return false;
+  return GITHUB_PLACEHOLDER_RE.test(s);
+}
+
 function parseSimpleYaml(text) {
   const result = {};
   const lines = text.replace(/\r\n/g, '\n').split('\n');
@@ -172,6 +184,10 @@ function parseSimpleYaml(text) {
       result[mappedKey] = inner
         ? inner.split(',').map((p) => unquote(p)).filter(Boolean)
         : [];
+    } else if (ISSUE_FORM_NO_RESPONSE_RE.test(unquote(rawVal))) {
+      continue;
+    } else if (mappedKey === 'github' && isGithubPlaceholder(rawVal)) {
+      continue;
     } else if (rawVal === 'true') {
       result[mappedKey] = true;
     } else if (rawVal === 'false') {
@@ -252,6 +268,12 @@ function parseMarkdownKv(text) {
     }
 
     currentListKey = null;
+    if (ISSUE_FORM_NO_RESPONSE_RE.test(stripMarkdownWrappers(rawVal))) {
+      continue;
+    }
+    if (mappedKey === 'github' && isGithubPlaceholder(rawVal)) {
+      continue;
+    }
     if (rawVal.startsWith('[') && rawVal.endsWith(']') && !/^\[[^\]]*\]\(https?:\/\//i.test(rawVal)) {
       const inner = rawVal.slice(1, -1).trim();
       result[mappedKey] = inner
@@ -286,7 +308,15 @@ function parseIssueForm(body) {
     const mappedKey = normalizeKey(heading);
     if (!mappedKey) continue;
     const content = section.slice(nl + 1).trim();
-    if (!content || content === '_No response_' || content.toLowerCase() === 'none') continue;
+    if (!content || ISSUE_FORM_NO_RESPONSE_RE.test(content)) continue;
+    if (
+      mappedKey !== 'affiliation' &&
+      mappedKey !== 'submitted_by_ai' &&
+      GENERIC_EMPTY_VALUE_RE.test(content)
+    ) {
+      continue;
+    }
+    if (mappedKey === 'github' && isGithubPlaceholder(content)) continue;
     result[mappedKey] =
       mappedKey === 'url' || mappedKey === 'github' ? cleanUrlValue(content) : content;
   }
