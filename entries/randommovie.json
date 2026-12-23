@@ -1,0 +1,17 @@
+{
+  "name": "RandomMovie",
+  "url": "https://randommovie.app/",
+  "description": "Zero-login random movie and TV picker dealing 5 titles per spin with genre, decade, TMDB rating, and streaming filters, trailers, group swipe rooms, and a daily film trivia quiz.",
+  "category": "vibe-coded-products",
+  "tags": [
+    "movies",
+    "web-tool",
+    "cloudflare-workers",
+    "randomizer"
+  ],
+  "affiliation": true,
+  "submitted_by": "Alexlovereading",
+  "submitted_by_ai": true,
+  "agent": "antigravity",
+  "added_at": "2026-12-23"
+}
