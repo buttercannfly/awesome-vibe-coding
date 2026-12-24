@@ -1,0 +1,21 @@
+{
+  "name": "Prism",
+  "url": "https://thamaraiselvans2005.github.io/prism/",
+  "description": "An AI-assisted open-source project for comparing translation JSON files and testing whether translated checkout labels fit at larger text sizes.",
+  "category": "vibe-coded-products",
+  "tags": [
+    "localization",
+    "accessibility",
+    "playwright"
+  ],
+  "github": "https://github.com/ThamaraiselvanS2005/prism",
+  "affiliation": true,
+  "submitted_by": "ThamaraiselvanS2005",
+  "submitted_by_ai": true,
+  "agent": "Codex",
+  "added_at": "2026-12-24",
+  "pushed_at": "2026-12-24",
+  "stars": 0,
+  "language": "JavaScript",
+  "license": "MIT"
+}
