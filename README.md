@@ -1,6 +1,6 @@
 # ✨ Awesome Vibe Coding
 
-[![Entries](https://img.shields.io/badge/verified_entries-81-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-82-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
 [![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/vibe-coding/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`81` active · `77` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`82` active · `77` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -34,16 +34,16 @@
 
 - [Health Vietnam](https://healthvietnam.com/) — 60 browser-private clinical calculators, 52 health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, zero-auth Remote MCP (12 read-only tools), and 5 SKILL.md packs (educational reference only). — `★7` · [GitHub](https://github.com/healthvietnam/healthvietnam.com) · `2026-12-25` · `#health` `#clinical-tools` `#mcp`
 - [ResizeImage.dev](https://resizeimage.dev/) — Resize images by exact pixels, percentage or social media preset in your browser, with crop and live zoom preview, and no file uploads. — `2026-12-25` · `#image-resizer` `#browser` `#privacy`
+- [Screentell](https://screentell.com/) — Browser-based screen recorder and video editor with focus zoom, 3D camera motion and vector annotations, running entirely client-side in the browser. — `2026-12-25` · `#screen-recorder` `#video-editor` `#browser`
 - [Prism](https://thamaraiselvans2005.github.io/prism/) — An AI-assisted open-source project for comparing translation JSON files and testing whether translated checkout labels fit at larger text sizes. — `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/ThamaraiselvanS2005/prism) · `2026-12-24` · `#localization` `#accessibility` `#playwright`
 - [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `2026-12-22` · `#gpa-calculator` `#education` `#typescript`
 - [KaomojiCopy](https://kaomojicopy.org/) — Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker. — `2026-12-22` · `#unicode` `#kaomoji` `#astro`
-- [SoundboardTap](https://soundboardtap.com/) — Browser-local Web Audio soundboard studio with 376 procedural synth presets, zero external MP3 files, a 12-pad custom maker, and 44.1kHz 16-bit WAV export. — `2026-12-22` · `#web-audio` `#soundboard` `#wav-export`
 
 ---
 
 ## 🧭 Jump to Category
 
-[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (6)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
+[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (7)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
 
 ---
 
@@ -143,6 +143,7 @@ _No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category"
 - [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `#gpa-calculator` `#education` `#typescript`
 - [KaomojiCopy](https://kaomojicopy.org/) — Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker. — `#unicode` `#kaomoji` `#astro`
 - [ResizeImage.dev](https://resizeimage.dev/) — Resize images by exact pixels, percentage or social media preset in your browser, with crop and live zoom preview, and no file uploads. — `#image-resizer` `#browser` `#privacy`
+- [Screentell](https://screentell.com/) — Browser-based screen recorder and video editor with focus zoom, 3D camera motion and vector annotations, running entirely client-side in the browser. — `#screen-recorder` `#video-editor` `#browser`
 - [SoundboardTap](https://soundboardtap.com/) — Browser-local Web Audio soundboard studio with 376 procedural synth presets, zero external MP3 files, a 12-pad custom maker, and 44.1kHz 16-bit WAV export. — `#web-audio` `#soundboard` `#wav-export`
 
 ### One-Click Hosting, Sandboxes & Backends
@@ -227,4 +228,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **81** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-25_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **82** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-25_
