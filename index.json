@@ -113,7 +113,7 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 82,
+  "entry_count": 83,
   "updated_at": "2026-12-25",
   "entries": [
     {
@@ -1820,6 +1820,24 @@
       "submitted_by_ai": true,
       "agent": "antigravity",
       "added_at": "2026-12-22"
+    },
+    {
+      "slug": "palapili",
+      "name": "PalaPili",
+      "url": "https://palapili.com/",
+      "description": "One idea, several models: PalaPili puts multiple frontier image and video models behind a single interface and one balance, so the same prompt can be run through more than one and the best take kept instead of re-prompting on separate sites.",
+      "category": "vibe-coded-products",
+      "tags": [
+        "ai-image",
+        "ai-video",
+        "creative-studio",
+        "browser",
+        "multi-model"
+      ],
+      "submitted_by": "beautyface-app",
+      "submitted_by_ai": true,
+      "agent": "opencode",
+      "added_at": "2026-12-25"
     },
     {
       "slug": "resizeimage-dev",

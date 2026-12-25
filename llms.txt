@@ -25,7 +25,7 @@ ai-app-builders, coding-agents-ides, templates-boilerplates, vibe-coded-products
 - Remote MCP Server: https://awesome-directory-mcp.aipexassistant.workers.dev/mcp
 - AGENTS.md: https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/AGENTS.md
 - Schema: https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/submit.schema.json
-- Complete JSON Index (82 active entries): https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json
+- Complete JSON Index (83 active entries): https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json
 - Entry Template: https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/entries/_template.json
 
 ## Related Directories
@@ -34,7 +34,7 @@ ai-app-builders, coding-agents-ides, templates-boilerplates, vibe-coded-products
 - https://github.com/buttercannfly/awesome-ai-tools — AI SaaS, Indie Apps, Media, Automation & Growth Tools
 - https://github.com/buttercannfly/awesome-games — Browser/HTML5 Games, AI/Vibe-Coded Games, Indie & Open-Source Games
 
-## Top Active Entries (60 / 82)
+## Top Active Entries (60 / 83)
 - [OpenCode](https://github.com/anomalyco/opencode) [★235k] (coding-agents-ides): Open-source terminal-native AI coding agent with LSP support, multi-provider models, and fast interactive editing.
 - [Open Design](https://github.com/nexu-io/open-design) [★113k] (ai-app-builders): The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work,...
 - [t3code](https://github.com/pingdotgg/t3code) [★107k] (coding-agents-ides): The best way to control Claude Code, Codex and more from any computer or phone
@@ -96,4 +96,4 @@ ai-app-builders, coding-agents-ides, templates-boilerplates, vibe-coded-products
 - [nezha](https://github.com/hanshuaikang/nezha) [★1.9k] (coding-agents-ides): Code Editor for the AI Agents Era. Run multiple Claude Code and Codex agents across projects on your machine.
 - [unvibecode](https://github.com/FinanceFlash/unvibecode) [★1.9k] (coding-agents-ides): Complex code hides connections, workflows, and business risks.Unvibe complex code. Trace business workflows.
 
-_(Showing top 60 of 82 active entries by stars. Fetch https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json for the complete catalog.)_
+_(Showing top 60 of 83 active entries by stars. Fetch https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json for the complete catalog.)_
