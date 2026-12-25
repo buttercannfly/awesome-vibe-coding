@@ -113,7 +113,7 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 80,
+  "entry_count": 81,
   "updated_at": "2026-12-25",
   "entries": [
     {
@@ -1820,6 +1820,24 @@
       "submitted_by_ai": true,
       "agent": "antigravity",
       "added_at": "2026-12-22"
+    },
+    {
+      "slug": "resizeimage-dev",
+      "name": "ResizeImage.dev",
+      "url": "https://resizeimage.dev/",
+      "description": "Resize images by exact pixels, percentage or social media preset in your browser, with crop and live zoom preview, and no file uploads.",
+      "category": "vibe-coded-products",
+      "tags": [
+        "image-resizer",
+        "browser",
+        "privacy",
+        "crop",
+        "client-side"
+      ],
+      "submitted_by": "beautyface-app",
+      "submitted_by_ai": true,
+      "agent": "opencode",
+      "added_at": "2026-12-25"
     },
     {
       "slug": "soundboardtap",
