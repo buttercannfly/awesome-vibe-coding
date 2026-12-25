@@ -1,0 +1,21 @@
+{
+  "name": "Health Vietnam",
+  "url": "https://healthvietnam.com/",
+  "description": "60 browser-private clinical calculators, 52 health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, zero-auth Remote MCP (12 read-only tools), and 5 SKILL.md packs (educational reference only).",
+  "category": "vibe-coded-products",
+  "tags": [
+    "health",
+    "clinical-tools",
+    "mcp",
+    "zero-phi",
+    "vietnam"
+  ],
+  "github": "https://github.com/healthvietnam/healthvietnam.com",
+  "affiliation": true,
+  "submitted_by": "pluginmd",
+  "submitted_by_ai": true,
+  "agent": "antigravity",
+  "added_at": "2026-12-25",
+  "pushed_at": "2026-12-21",
+  "stars": 7
+}

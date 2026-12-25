@@ -1,6 +1,6 @@
 # ✨ Awesome Vibe Coding
 
-[![Entries](https://img.shields.io/badge/verified_entries-79-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-80-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
 [![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/vibe-coding/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`79` active · `76` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`80` active · `77` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -32,6 +32,7 @@
 
 ### Fresh Live-Verified Additions ([All New →](https://buttercannfly.github.io/awesome/new/) · [RSS →](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml))
 
+- [Health Vietnam](https://healthvietnam.com/) — 60 browser-private clinical calculators, 52 health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, zero-auth Remote MCP (12 read-only tools), and 5 SKILL.md packs (educational reference only). — `★7` · [GitHub](https://github.com/healthvietnam/healthvietnam.com) · `2026-12-25` · `#health` `#clinical-tools` `#mcp`
 - [Prism](https://thamaraiselvans2005.github.io/prism/) — An AI-assisted open-source project for comparing translation JSON files and testing whether translated checkout labels fit at larger text sizes. — `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/ThamaraiselvanS2005/prism) · `2026-12-24` · `#localization` `#accessibility` `#playwright`
 - [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `2026-12-22` · `#gpa-calculator` `#education` `#typescript`
 - [KaomojiCopy](https://kaomojicopy.org/) — Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker. — `2026-12-22` · `#unicode` `#kaomoji` `#astro`
@@ -41,7 +42,7 @@
 
 ## 🧭 Jump to Category
 
-[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (4)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
+[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (5)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
 
 ---
 
@@ -136,6 +137,7 @@ _No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category"
 
 ### Vibe-Coded Apps, Tools & Micro-SaaS
 
+- [Health Vietnam](https://healthvietnam.com/) — 60 browser-private clinical calculators, 52 health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, zero-auth Remote MCP (12 read-only tools), and 5 SKILL.md packs (educational reference only). — `★7` · [GitHub](https://github.com/healthvietnam/healthvietnam.com) · `#health` `#clinical-tools` `#mcp`
 - [Prism](https://thamaraiselvans2005.github.io/prism/) — An AI-assisted open-source project for comparing translation JSON files and testing whether translated checkout labels fit at larger text sizes. — `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/ThamaraiselvanS2005/prism) · `#localization` `#accessibility` `#playwright`
 - [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `#gpa-calculator` `#education` `#typescript`
 - [KaomojiCopy](https://kaomojicopy.org/) — Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker. — `#unicode` `#kaomoji` `#astro`
@@ -223,4 +225,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **79** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-24_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **80** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-25_
