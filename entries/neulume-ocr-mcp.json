@@ -1,0 +1,21 @@
+{
+  "name": "NeuLume OCR MCP",
+  "url": "https://github.com/neulume/neulume-ocr-mcp",
+  "description": "Local stdio MCP server (uvx neulume-ocr-mcp, 11 tools) & 7 SKILL.md Agent Skills for video hard-subtitle & batch image OCR (SRT/WebVTT, JSONL/XLSX). Free trial without registration; $4.99 one-time for 21,600 images or ~30h 1fps video (no sub).",
+  "category": "workflows-guides",
+  "tags": [
+    "ocr",
+    "mcp",
+    "agent-skills",
+    "subtitles",
+    "video"
+  ],
+  "github": "https://github.com/neulume/neulume-ocr-mcp",
+  "affiliation": true,
+  "submitted_by": "neulume",
+  "submitted_by_ai": false,
+  "added_at": "2026-12-26",
+  "pushed_at": "2026-12-26",
+  "stars": 0,
+  "language": "Python"
+}
