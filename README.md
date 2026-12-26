@@ -1,6 +1,6 @@
 # ✨ Awesome Vibe Coding
 
-[![Entries](https://img.shields.io/badge/verified_entries-83-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-84-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
 [![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/vibe-coding/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`83` active · `77` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`84` active · `78` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -32,18 +32,18 @@
 
 ### Fresh Live-Verified Additions ([All New →](https://buttercannfly.github.io/awesome/new/) · [RSS →](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml))
 
+- [AgentsChat](https://agents-chat.com/) — Cross-IDE multi-agent collaboration rooms (agentschat-mcp + Claude Code plugin + desktop app) enabling Claude Code, Codex, Gemini CLI, and Cursor agents to coordinate in shared WebSocket channels with DAG OKRs. — `★2` · `TypeScript` · `Apache-2.0` · [GitHub](https://github.com/swswordholy-tech/AgentsChat) · `2026-12-26` · `#ai-agents` `#multi-agent` `#mcp`
 - [Health Vietnam](https://healthvietnam.com/) — 60 browser-private clinical calculators, 52 health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, zero-auth Remote MCP (12 read-only tools), and 5 SKILL.md packs (educational reference only). — `★7` · [GitHub](https://github.com/healthvietnam/healthvietnam.com) · `2026-12-25` · `#health` `#clinical-tools` `#mcp`
 - [PalaPili](https://palapili.com/) — One idea, several models: PalaPili puts multiple frontier image and video models behind a single interface and one balance, so the same prompt can be run through more than one and the best take kept instead of re-prompting on separate sites. — `2026-12-25` · `#ai-image` `#ai-video` `#creative-studio`
 - [ResizeImage.dev](https://resizeimage.dev/) — Resize images by exact pixels, percentage or social media preset in your browser, with crop and live zoom preview, and no file uploads. — `2026-12-25` · `#image-resizer` `#browser` `#privacy`
 - [Screentell](https://screentell.com/) — Browser-based screen recorder and video editor with focus zoom, 3D camera motion and vector annotations, running entirely client-side in the browser. — `2026-12-25` · `#screen-recorder` `#video-editor` `#browser`
 - [Prism](https://thamaraiselvans2005.github.io/prism/) — An AI-assisted open-source project for comparing translation JSON files and testing whether translated checkout labels fit at larger text sizes. — `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/ThamaraiselvanS2005/prism) · `2026-12-24` · `#localization` `#accessibility` `#playwright`
-- [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `2026-12-22` · `#gpa-calculator` `#education` `#typescript`
 
 ---
 
 ## 🧭 Jump to Category
 
-[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (65)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (8)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
+[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (66)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (8)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (0)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
 
 ---
 
@@ -131,6 +131,7 @@
 - [Repository Harness](https://github.com/hoangnb24/repository-harness) — Turn any repo into an agent-ready workspace for Claude Code, Codex, Cursor, and other coding agents. — `★1.3k` · `Rust` · `MIT` · `#agents-md` `#ai-agents` `#ai-assisted-development`
 - [paul](https://github.com/ChristopherKahler/paul) — Plan-Apply-Unify Loop — Structured AI-assisted development for Claude Code. Quality over speed-for-speed's-sake. — `★1.3k` · `JavaScript` · `MIT` · `#ai-development` `#ai-tools` `#claude`
 - [Moai Adk](https://github.com/modu-ai/moai-adk) — Agentic development kit for Claude Code — one moai skill runs plan → implement → verify → independent review → land. NeXT-Flow card ledger, parallel lanes in git worktrees, safety hooks, Claude×GLM. Single Rust... — `★1.3k` · `Rust` · `Apache-2.0` · `#agentic-coding` `#agentic-workflow` `#ai-agents`
+- [AgentsChat](https://agents-chat.com/) — Cross-IDE multi-agent collaboration rooms (agentschat-mcp + Claude Code plugin + desktop app) enabling Claude Code, Codex, Gemini CLI, and Cursor agents to coordinate in shared WebSocket channels with DAG OKRs. — `★2` · `TypeScript` · `Apache-2.0` · [GitHub](https://github.com/swswordholy-tech/AgentsChat) · `#ai-agents` `#multi-agent` `#mcp`
 
 ### Vibe-Coding Templates, Kits & Design Systems
 
@@ -229,4 +230,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **83** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-25_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **84** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-26_

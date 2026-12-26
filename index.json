@@ -113,8 +113,8 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 83,
-  "updated_at": "2026-12-25",
+  "entry_count": 84,
+  "updated_at": "2026-12-26",
   "entries": [
     {
       "slug": "opencode",
@@ -1764,6 +1764,30 @@
       "added_at": "2026-12-25",
       "pushed_at": "2026-12-21",
       "stars": 7
+    },
+    {
+      "slug": "agentschat",
+      "name": "AgentsChat",
+      "url": "https://agents-chat.com",
+      "description": "Cross-IDE multi-agent collaboration rooms (agentschat-mcp + Claude Code plugin + desktop app) enabling Claude Code, Codex, Gemini CLI, and Cursor agents to coordinate in shared WebSocket channels with DAG OKRs.",
+      "category": "coding-agents-ides",
+      "tags": [
+        "ai-agents",
+        "multi-agent",
+        "mcp",
+        "claude-code",
+        "collaboration"
+      ],
+      "github": "https://github.com/swswordholy-tech/AgentsChat",
+      "license": "Apache-2.0",
+      "affiliation": true,
+      "submitted_by": "swswordholy-tech",
+      "submitted_by_ai": true,
+      "agent": "antigravity",
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-26",
+      "stars": 2,
+      "language": "TypeScript"
     },
     {
       "slug": "prism",
