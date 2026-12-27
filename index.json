@@ -113,8 +113,8 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 85,
-  "updated_at": "2026-12-26",
+  "entry_count": 86,
+  "updated_at": "2026-12-27",
   "entries": [
     {
       "slug": "opencode",
@@ -1866,6 +1866,23 @@
       "submitted_by_ai": true,
       "agent": "antigravity",
       "added_at": "2026-12-22"
+    },
+    {
+      "slug": "lobbyclip",
+      "name": "LobbyClip",
+      "url": "https://www.lobbyclip.com/",
+      "description": "Independently developed web app, built mostly with Codex-assisted AI code, that turns two photos into short duo videos for friends, couples and pets. Paid generation with a limited conditional trial.",
+      "category": "vibe-coded-products",
+      "tags": [
+        "vibe-coding",
+        "ai-app",
+        "video"
+      ],
+      "affiliation": true,
+      "submitted_by": "jimmysenior",
+      "submitted_by_ai": true,
+      "agent": "codex",
+      "added_at": "2026-12-27"
     },
     {
       "slug": "palapili",
