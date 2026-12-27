@@ -113,7 +113,7 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 86,
+  "entry_count": 87,
   "updated_at": "2026-12-27",
   "entries": [
     {
@@ -1832,6 +1832,23 @@
       "stars": 0,
       "language": "JavaScript",
       "license": "MIT"
+    },
+    {
+      "slug": "beautyface",
+      "name": "Beautyface",
+      "url": "https://beautyface.app/",
+      "description": "AI photo editor that replaces backgrounds and relights your photo, turning a selfie into a studio-lit portrait.",
+      "category": "vibe-coded-products",
+      "tags": [
+        "ai-photo",
+        "photo-editor",
+        "browser",
+        "background-removal"
+      ],
+      "submitted_by": "ShawnHacks",
+      "submitted_by_ai": true,
+      "agent": "opencode",
+      "added_at": "2026-12-27"
     },
     {
       "slug": "gradecalculator-top",
