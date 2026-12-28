@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/ChristopherKahler/paul",
   "license": "MIT",
-  "stars": 1284,
+  "stars": 1287,
   "language": "JavaScript",
   "pushed_at": "2026-08-21",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 1284,
+  "stars_delta_7d": 3,
+  "checked_at": "2026-12-28"
 }

@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/wuji-labs/nopua",
   "license": "MIT",
-  "stars": 1404,
+  "stars": 1400,
   "language": "Python",
   "pushed_at": "2026-09-28",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 1404,
+  "stars_delta_7d": 0,
+  "checked_at": "2026-12-28"
 }

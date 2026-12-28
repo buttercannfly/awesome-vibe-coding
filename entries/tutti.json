@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/tutti-os/tutti",
   "license": "Apache-2.0",
-  "stars": 4009,
+  "stars": 4010,
   "language": "TypeScript",
   "pushed_at": "2026-11-24",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 4009,
+  "stars_delta_7d": 1,
+  "checked_at": "2026-12-28"
 }

@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/KKKKhazix/khazix-skills",
   "license": "MIT",
-  "stars": 24383,
+  "stars": 24884,
   "language": "Python",
-  "pushed_at": "2026-12-09",
+  "pushed_at": "2026-12-26",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 24383,
+  "stars_delta_7d": 501,
+  "checked_at": "2026-12-28"
 }

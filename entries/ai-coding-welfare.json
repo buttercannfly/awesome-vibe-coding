@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/panxunying/ai-coding-welfare",
   "license": "MIT",
-  "stars": 1670,
+  "stars": 1716,
   "language": "JavaScript",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-28",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 1670,
+  "stars_delta_7d": 46,
+  "checked_at": "2026-12-28"
 }

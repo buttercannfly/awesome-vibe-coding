@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/onlook-dev/onlook",
   "license": "Apache-2.0",
-  "stars": 28429,
+  "stars": 28764,
   "language": "TypeScript",
-  "pushed_at": "2026-12-19",
+  "pushed_at": "2026-12-27",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 28429,
+  "stars_delta_7d": 335,
+  "checked_at": "2026-12-28"
 }

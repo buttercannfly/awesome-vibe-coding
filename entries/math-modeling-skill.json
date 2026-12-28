@@ -10,11 +10,14 @@
     "codex-skill"
   ],
   "github": "https://github.com/XiaoMaColtAI/math-modeling-skill",
-  "stars": 2048,
+  "stars": 2047,
   "language": "Python",
-  "pushed_at": "2026-12-20",
+  "pushed_at": "2026-12-27",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 2048,
+  "stars_delta_7d": 0,
+  "checked_at": "2026-12-28"
 }

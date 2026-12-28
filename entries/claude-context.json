@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/zilliztech/claude-context",
   "license": "MIT",
-  "stars": 12792,
+  "stars": 12802,
   "language": "TypeScript",
   "pushed_at": "2026-11-24",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 12792,
+  "stars_delta_7d": 10,
+  "checked_at": "2026-12-28"
 }

@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/LodyAI/Lody",
   "license": "Apache-2.0",
-  "stars": 1960,
+  "stars": 2240,
   "language": "TypeScript",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-28",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 1960,
+  "stars_delta_7d": 280,
+  "checked_at": "2026-12-28"
 }

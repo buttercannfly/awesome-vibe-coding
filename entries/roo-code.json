@@ -14,7 +14,10 @@
   "submitted_by_ai": true,
   "agent": "seed",
   "added_at": "2026-12-19",
-  "stars": 24221,
+  "stars": 24217,
   "pushed_at": "2026-05-15",
-  "language": "TypeScript"
+  "language": "TypeScript",
+  "stars_prev": 24221,
+  "stars_delta_7d": 0,
+  "checked_at": "2026-12-28"
 }

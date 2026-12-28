@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
   "license": "MIT",
-  "stars": 10672,
+  "stars": 10712,
   "language": "JavaScript",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-24",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 10672,
+  "stars_delta_7d": 40,
+  "checked_at": "2026-12-28"
 }

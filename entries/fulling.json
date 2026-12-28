@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/FullAgent/fulling",
   "license": "MIT",
-  "stars": 2446,
+  "stars": 2448,
   "language": "TypeScript",
   "pushed_at": "2026-08-17",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 2446,
+  "stars_delta_7d": 2,
+  "checked_at": "2026-12-28"
 }

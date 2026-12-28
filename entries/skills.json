@@ -10,11 +10,14 @@
     "vibe-motion"
   ],
   "github": "https://github.com/vibe-motion/skills",
-  "stars": 2979,
+  "stars": 3142,
   "language": "HTML",
   "pushed_at": "2026-11-11",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 2979,
+  "stars_delta_7d": 163,
+  "checked_at": "2026-12-28"
 }

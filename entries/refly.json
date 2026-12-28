@@ -10,11 +10,14 @@
     "claude"
   ],
   "github": "https://github.com/refly-ai/refly",
-  "stars": 7608,
+  "stars": 7615,
   "language": "TypeScript",
-  "pushed_at": "2026-11-02",
+  "pushed_at": "2026-12-23",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 7608,
+  "stars_delta_7d": 7,
+  "checked_at": "2026-12-28"
 }

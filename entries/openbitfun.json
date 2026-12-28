@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/openBitFun/OpenBitFun",
   "license": "MIT",
-  "stars": 4839,
+  "stars": 5159,
   "language": "Rust",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-28",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 4839,
+  "stars_delta_7d": 320,
+  "checked_at": "2026-12-28"
 }

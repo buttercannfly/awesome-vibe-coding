@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/intellectronica/ruler",
   "license": "MIT",
-  "stars": 3026,
+  "stars": 3031,
   "language": "TypeScript",
-  "pushed_at": "2026-12-09",
+  "pushed_at": "2026-12-26",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 3026,
+  "stars_delta_7d": 5,
+  "checked_at": "2026-12-28"
 }

@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/fynnfluegge/agtx",
   "license": "Apache-2.0",
-  "stars": 1770,
+  "stars": 1772,
   "language": "Rust",
-  "pushed_at": "2026-12-19",
+  "pushed_at": "2026-12-24",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 1770,
+  "stars_delta_7d": 2,
+  "checked_at": "2026-12-28"
 }

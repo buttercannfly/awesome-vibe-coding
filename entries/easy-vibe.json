@@ -10,11 +10,14 @@
     "course"
   ],
   "github": "https://github.com/datawhalechina/easy-vibe",
-  "stars": 20714,
+  "stars": 20751,
   "language": "JavaScript",
   "pushed_at": "2026-12-17",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 20714,
+  "stars_delta_7d": 37,
+  "checked_at": "2026-12-28"
 }

@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/erkamyaman/unslop-anything",
   "license": "MIT",
-  "stars": 4857,
+  "stars": 5352,
   "language": "JavaScript",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-28",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 4857,
+  "stars_delta_7d": 495,
+  "checked_at": "2026-12-28"
 }

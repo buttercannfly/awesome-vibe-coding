@@ -10,11 +10,14 @@
     "3d-game"
   ],
   "github": "https://github.com/4ian/GDevelop",
-  "stars": 30332,
+  "stars": 30654,
   "language": "JavaScript",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-28",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 30332,
+  "stars_delta_7d": 322,
+  "checked_at": "2026-12-28"
 }

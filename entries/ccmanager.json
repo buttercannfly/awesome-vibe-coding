@@ -11,11 +11,14 @@
   ],
   "github": "https://github.com/kbwo/ccmanager",
   "license": "MIT",
-  "stars": 1292,
+  "stars": 1296,
   "language": "TypeScript",
-  "pushed_at": "2026-12-03",
+  "pushed_at": "2026-12-26",
   "submitted_by": "buttercannfly",
   "submitted_by_ai": false,
   "agent": "curated-seed",
-  "added_at": "2026-12-19"
+  "added_at": "2026-12-19",
+  "stars_prev": 1292,
+  "stars_delta_7d": 4,
+  "checked_at": "2026-12-28"
 }
