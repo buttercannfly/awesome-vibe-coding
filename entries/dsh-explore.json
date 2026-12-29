@@ -1,0 +1,15 @@
+{
+ "name": "DSH Explore",
+ "url": "https://dshapp.ai/",
+ "description": "A gallery of interactive AI projects with starter prompts for games, dashboards and 3D scenes and a companion DeepSeek Harness plugin.",
+ "category": "workflows-guides",
+ "tags": [
+  "vibe-coding",
+  "prototyping",
+  "interactive-examples"
+ ],
+ "github": "https://github.com/beacon-ai-labs/dsh-explore",
+ "affiliation": true,
+ "submitted_by_ai": true,
+ "agent": "codex"
+}
