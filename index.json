@@ -113,8 +113,8 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 88,
-  "updated_at": "2026-12-29",
+  "entry_count": 89,
+  "updated_at": "2026-12-30",
   "entries": [
     {
       "slug": "opencode",
@@ -2099,6 +2099,24 @@
       "agent": "opencode",
       "added_at": "2026-12-27",
       "checked_at": "2026-12-28"
+    },
+    {
+      "slug": "eat-the-earth-guide",
+      "name": "Eat the Earth Guide",
+      "url": "https://www.eattheearthguide.fyi/",
+      "description": "Codex-assisted independent English/Chinese companion for Eat the Earth by @jakey on Patch, with a free 15-utensil game-calorie upgrade calculator and a browser-local 20-flavor checklist.",
+      "category": "vibe-coded-products",
+      "tags": [
+        "vibe-coding",
+        "game-guide",
+        "calculator",
+        "browser"
+      ],
+      "affiliation": true,
+      "submitted_by": "jimmysenior",
+      "submitted_by_ai": true,
+      "agent": "codex",
+      "added_at": "2026-12-30"
     },
     {
       "slug": "gradecalculator-top",

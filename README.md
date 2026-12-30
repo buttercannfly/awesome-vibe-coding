@@ -1,6 +1,6 @@
 # ✨ Awesome Vibe Coding
 
-[![Entries](https://img.shields.io/badge/verified_entries-88-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-89-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
 [![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/vibe-coding/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`88` active · `80` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`89` active · `80` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -48,18 +48,18 @@
 
 ### Fresh Live-Verified Additions ([All New →](https://buttercannfly.github.io/awesome/new/) · [RSS →](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml))
 
+- [Eat the Earth Guide](https://www.eattheearthguide.fyi/) — Codex-assisted independent English/Chinese companion for Eat the Earth by @jakey on Patch, with a free 15-utensil game-calorie upgrade calculator and a browser-local 20-flavor checklist. — `2026-12-30` · `#vibe-coding` `#game-guide` `#calculator`
 - [DSH Explore](https://dshapp.ai/) — A gallery of interactive AI projects with starter prompts for games, dashboards and 3D scenes and a companion DeepSeek Harness plugin. — `★78` · [GitHub](https://github.com/beacon-ai-labs/dsh-explore) · `2026-12-29` · `#vibe-coding` `#prototyping` `#interactive-examples`
 - [Beautyface](https://beautyface.app/) — AI photo editor that replaces backgrounds and relights your photo, turning a selfie into a studio-lit portrait. — `2026-12-27` · `#ai-photo` `#photo-editor` `#browser`
 - [LobbyClip](https://www.lobbyclip.com/) — Independently developed web app, built mostly with Codex-assisted AI code, that turns two photos into short duo videos for friends, couples and pets. Paid generation with a limited conditional trial. — `2026-12-27` · `#vibe-coding` `#ai-app` `#video`
 - [AgentsChat](https://agents-chat.com/) — Cross-IDE multi-agent collaboration rooms (agentschat-mcp + Claude Code plugin + desktop app) enabling Claude Code, Codex, Gemini CLI, and Cursor agents to coordinate in shared WebSocket channels with DAG OKRs. — ✨ `Verified` · `★2` · `TypeScript` · `Apache-2.0` · [GitHub](https://github.com/swswordholy-tech/AgentsChat) · `2026-12-26` · `#ai-agents` `#multi-agent` `#mcp`
 - [NeuLume OCR MCP](https://github.com/neulume/neulume-ocr-mcp) — Local stdio MCP server (uvx neulume-ocr-mcp, 11 tools) &amp; 7 SKILL.md Agent Skills for video hard-subtitle &amp; batch image OCR (SRT/WebVTT, JSONL/XLSX). Free trial without registration; $4.99 one-time for 21,600 images or ~30h 1fps video (no sub). — `★0` · `Python` · `2026-12-26` · `#ocr` `#mcp` `#agent-skills`
-- [Health Vietnam](https://healthvietnam.com/) — 60 browser-private clinical calculators, 52 health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, zero-auth Remote MCP (12 read-only tools), and 5 SKILL.md packs (educational reference only). — `★7` · [GitHub](https://github.com/healthvietnam/healthvietnam.com) · `2026-12-25` · `#health` `#clinical-tools` `#mcp`
 
 ---
 
 ## 🧭 Jump to Category
 
-[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (66)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (10)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (2)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
+[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (66)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (11)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (2)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
 
 ---
 
@@ -158,6 +158,7 @@ _No active entries yet. [Submit one via AGENTS.md](./AGENTS.md) with `"category"
 - [Health Vietnam](https://healthvietnam.com/) — 60 browser-private clinical calculators, 52 health quizzes across 28 specialties, 134,700+ Vietnam medical facilities, zero-auth Remote MCP (12 read-only tools), and 5 SKILL.md packs (educational reference only). — `★7` · [GitHub](https://github.com/healthvietnam/healthvietnam.com) · `#health` `#clinical-tools` `#mcp`
 - [Prism](https://thamaraiselvans2005.github.io/prism/) — An AI-assisted open-source project for comparing translation JSON files and testing whether translated checkout labels fit at larger text sizes. — `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/ThamaraiselvanS2005/prism) · `#localization` `#accessibility` `#playwright`
 - [Beautyface](https://beautyface.app/) — AI photo editor that replaces backgrounds and relights your photo, turning a selfie into a studio-lit portrait. — `#ai-photo` `#photo-editor` `#browser`
+- [Eat the Earth Guide](https://www.eattheearthguide.fyi/) — Codex-assisted independent English/Chinese companion for Eat the Earth by @jakey on Patch, with a free 15-utensil game-calorie upgrade calculator and a browser-local 20-flavor checklist. — `#vibe-coding` `#game-guide` `#calculator`
 - [GradeCalculator.top](https://gradecalculator.top/) — Suite of 26 client-side grade, final exam, EZ grader, curve, and university GPA calculators built on one pure TypeScript math core with zero server uploads. — `#gpa-calculator` `#education` `#typescript`
 - [KaomojiCopy](https://kaomojicopy.org/) — Zero-cookie static web library of 1,782 Unicode-verified kaomoji, heart emoji, symbols, and invisible characters paired with a 7-slot symmetry maker. — `#unicode` `#kaomoji` `#astro`
 - [LobbyClip](https://www.lobbyclip.com/) — Independently developed web app, built mostly with Codex-assisted AI code, that turns two photos into short duo videos for friends, couples and pets. Paid generation with a limited conditional trial. — `#vibe-coding` `#ai-app` `#video`
@@ -249,4 +250,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **88** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-29_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **89** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-30_
