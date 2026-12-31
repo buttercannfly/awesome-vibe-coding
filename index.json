@@ -113,7 +113,7 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 91,
+  "entry_count": 92,
   "updated_at": "2026-12-31",
   "entries": [
     {
@@ -2036,6 +2036,26 @@
       "checked_at": "2026-12-28",
       "verified_badge": true,
       "badge_verified_at": "2026-12-28"
+    },
+    {
+      "slug": "checking-agent-booking-confirmations",
+      "name": "Checking agent booking confirmations",
+      "url": "https://github.com/neomundi-io/neomundi-use-cases/tree/main/evidence/n8n-neomundi-reservations",
+      "description": "Compares booking confirmations from an n8n workflow with the underlying reservation records and provides the fixtures for replay.",
+      "category": "workflows-guides",
+      "tags": [
+        "workflows",
+        "evaluation"
+      ],
+      "github": "https://github.com/neomundi-io/neomundi-use-cases",
+      "affiliation": true,
+      "submitted_by": "Neomundi-Labs",
+      "submitted_by_ai": true,
+      "agent": "codex",
+      "added_at": "2026-12-31",
+      "pushed_at": "2026-12-30",
+      "stars": 0,
+      "language": "JavaScript"
     },
     {
       "slug": "neulume-ocr-mcp",
