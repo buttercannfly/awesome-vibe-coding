@@ -25,7 +25,7 @@ ai-app-builders, coding-agents-ides, templates-boilerplates, vibe-coded-products
 - Remote MCP Server: https://awesome-directory-mcp.aipexassistant.workers.dev/mcp
 - AGENTS.md: https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/AGENTS.md
 - Schema: https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/submit.schema.json
-- Complete JSON Index (90 active entries): https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json
+- Complete JSON Index (91 active entries): https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json
 - Entry Template: https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/entries/_template.json
 
 ## Related Directories
@@ -34,7 +34,7 @@ ai-app-builders, coding-agents-ides, templates-boilerplates, vibe-coded-products
 - https://github.com/buttercannfly/awesome-ai-tools — AI SaaS, Indie Apps, Media, Automation & Growth Tools
 - https://github.com/buttercannfly/awesome-games — Browser/HTML5 Games, AI/Vibe-Coded Games, Indie & Open-Source Games
 
-## Top Active Entries (60 / 90)
+## Top Active Entries (60 / 91)
 - [AgentsChat](https://agents-chat.com) [★2] (coding-agents-ides): Cross-IDE multi-agent collaboration rooms (agentschat-mcp + Claude Code plugin + desktop app) enabling Claude Code, Codex, Gemini CLI, and Cursor agents to coordinate in shared WebSocket channels with DAG OKRs.
 - [OpenCode](https://github.com/anomalyco/opencode) [★237k] (coding-agents-ides): Open-source terminal-native AI coding agent with LSP support, multi-provider models, and fast interactive editing.
 - [t3code](https://github.com/pingdotgg/t3code) [★115k] (coding-agents-ides): The best way to control Claude Code, Codex and more from any computer or phone
@@ -96,4 +96,4 @@ ai-app-builders, coding-agents-ides, templates-boilerplates, vibe-coded-products
 - [loushang](https://github.com/zhnt/loushang) [★2.1k] (coding-agents-ides): AI-native agent harness for coding workflows by python: multi-model LLM orchestration, stateful sessions, tool governance, traceable delivery, and provider routing for GPT, Claude, DeepSeek, Qwen, Kimi, GLM, and MiniMax.
 - [Math Modeling Skill](https://github.com/XiaoMaColtAI/math-modeling-skill) [★2k] (coding-agents-ides): 数学建模技能 - 面向 CUMCM、MCM/ICM 等数学建模竞赛的三阶段工作流：建模分析、Python/MATLAB 编程与 DOCX 论文生成。包含丰富的算法资源库(优化/预测/评价/图论/机器学习等)、角色指导文档、论文模板和实用工具脚本
 
-_(Showing top 60 of 90 active entries by stars. Fetch https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json for the complete catalog.)_
+_(Showing top 60 of 91 active entries by stars. Fetch https://raw.githubusercontent.com/buttercannfly/awesome-vibe-coding/main/index.json for the complete catalog.)_

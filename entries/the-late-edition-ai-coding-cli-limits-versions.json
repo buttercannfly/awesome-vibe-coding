@@ -1,0 +1,16 @@
+{
+  "name": "The Late Edition — AI Coding CLI Limits & Versions",
+  "url": "https://lidnight.app/en/intel/ai-coding-cli-limits.html",
+  "description": "Primary-source reference tracking official versions, default models, rate limits, and breaking changes across Claude Code, Codex CLI, Gemini CLI, OpenCode, and GitHub Copilot CLI.",
+  "category": "workflows-guides",
+  "tags": [
+    "claude-code",
+    "codex-cli",
+    "gemini-cli",
+    "rate-limits",
+    "reference"
+  ],
+  "submitted_by": "whereisdw",
+  "submitted_by_ai": false,
+  "added_at": "2026-12-31"
+}

@@ -113,8 +113,8 @@
       "index_url": "https://raw.githubusercontent.com/buttercannfly/awesome-games/main/index.json"
     }
   ],
-  "entry_count": 90,
-  "updated_at": "2026-12-30",
+  "entry_count": 91,
+  "updated_at": "2026-12-31",
   "entries": [
     {
       "slug": "opencode",
@@ -2264,6 +2264,23 @@
       "agent": "antigravity",
       "added_at": "2026-12-22",
       "checked_at": "2026-12-28"
+    },
+    {
+      "slug": "the-late-edition-ai-coding-cli-limits-versions",
+      "name": "The Late Edition — AI Coding CLI Limits & Versions",
+      "url": "https://lidnight.app/en/intel/ai-coding-cli-limits.html",
+      "description": "Primary-source reference tracking official versions, default models, rate limits, and breaking changes across Claude Code, Codex CLI, Gemini CLI, OpenCode, and GitHub Copilot CLI.",
+      "category": "workflows-guides",
+      "tags": [
+        "claude-code",
+        "codex-cli",
+        "gemini-cli",
+        "rate-limits",
+        "reference"
+      ],
+      "submitted_by": "whereisdw",
+      "submitted_by_ai": false,
+      "added_at": "2026-12-31"
     }
   ]
 }
