@@ -11,6 +11,10 @@
   ],
   "github": "https://github.com/kk43994/claude-kk",
   "license": "MIT",
+  "submitted_by": "kk43994",
   "submitted_by_ai": true,
-  "agent": "claude-code"
+  "agent": "claude-code",
+  "added_at": "2027-01-01",
+  "pushed_at": "2026-12-28",
+  "stars": 0
 }

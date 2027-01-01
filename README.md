@@ -1,6 +1,6 @@
 # ✨ Awesome Vibe Coding
 
-[![Entries](https://img.shields.io/badge/verified_entries-92-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-93-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-vibe-coding?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-vibe-coding)
 [![Health Check](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-vibe-coding/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/vibe-coding/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`92` active · `81` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`93` active · `82` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -48,18 +48,18 @@
 
 ### Fresh Live-Verified Additions ([All New →](https://buttercannfly.github.io/awesome/new/) · [RSS →](https://buttercannfly.github.io/awesome/vibe-coding/feed.xml))
 
+- [claude-kk](https://github.com/kk43994/claude-kk) — MIT-licensed desktop setup client that installs and configures the Claude Code environment in one click; sign in with your own Anthropic account. — `★0` · `MIT` · `2027-01-01` · `#claude-code` `#desktop` `#setup`
 - [Checking agent booking confirmations](https://github.com/neomundi-io/neomundi-use-cases/tree/main/evidence/n8n-neomundi-reservations) — Compares booking confirmations from an n8n workflow with the underlying reservation records and provides the fixtures for replay. — `★0` · `JavaScript` · [GitHub](https://github.com/neomundi-io/neomundi-use-cases) · `2026-12-31` · `#workflows` `#evaluation`
 - [The Late Edition — AI Coding CLI Limits &amp; Versions](https://lidnight.app/en/intel/ai-coding-cli-limits.html) — Primary-source reference tracking official versions, default models, rate limits, and breaking changes across Claude Code, Codex CLI, Gemini CLI, OpenCode, and GitHub Copilot CLI. — `2026-12-31` · `#claude-code` `#codex-cli` `#gemini-cli`
 - [Altworthy](https://altworthy.com/) — Find replacements for Big Tech apps and compare up to four by ownership, price and license. Each fact links to a dated source. The team used Codex to build the MCP integration. — `2026-12-30` · `#software-comparison` `#alternatives` `#mcp`
 - [Eat the Earth Guide](https://www.eattheearthguide.fyi/) — Codex-assisted independent English/Chinese companion for Eat the Earth by @jakey on Patch, with a free 15-utensil game-calorie upgrade calculator and a browser-local 20-flavor checklist. — `2026-12-30` · `#vibe-coding` `#game-guide` `#calculator`
 - [DSH Explore](https://dshapp.ai/) — A gallery of interactive AI projects with starter prompts for games, dashboards and 3D scenes and a companion DeepSeek Harness plugin. — `★78` · [GitHub](https://github.com/beacon-ai-labs/dsh-explore) · `2026-12-29` · `#vibe-coding` `#prototyping` `#interactive-examples`
-- [Beautyface](https://beautyface.app/) — AI photo editor that replaces backgrounds and relights your photo, turning a selfie into a studio-lit portrait. — `2026-12-27` · `#ai-photo` `#photo-editor` `#browser`
 
 ---
 
 ## 🧭 Jump to Category
 
-[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (66)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (12)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (4)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
+[Full-Stack AI App Builders & Generators (10)](#full-stack-ai-app-builders-generators) · [AI Coding Agents, IDEs & Harnesses (67)](#ai-coding-agents-ides-harnesses) · [Vibe-Coding Templates, Kits & Design Systems (0)](#vibe-coding-templates-kits-design-systems) · [Vibe-Coded Apps, Tools & Micro-SaaS (12)](#vibe-coded-apps-tools-micro-saas) · [One-Click Hosting, Sandboxes & Backends (0)](#one-click-hosting-sandboxes-backends) · [Vibe-Coding Playbooks, Prompts & Guides (4)](#vibe-coding-playbooks-prompts-guides) · [Other Vibe Coding Resources (0)](#other-vibe-coding-resources)
 
 ---
 
@@ -148,6 +148,7 @@
 - [paul](https://github.com/ChristopherKahler/paul) — Plan-Apply-Unify Loop — Structured AI-assisted development for Claude Code. Quality over speed-for-speed's-sake. — `★1.3k` · `+3 ★/7d` · `JavaScript` · `MIT` · `#ai-development` `#ai-tools` `#claude`
 - [Moai Adk](https://github.com/modu-ai/moai-adk) — Agentic development kit for Claude Code — one moai skill runs plan → implement → verify → independent review → land. NeXT-Flow card ledger, parallel lanes in git worktrees, safety hooks, Claude×GLM. Single Rust... — `★1.3k` · `+3 ★/7d` · `Rust` · `Apache-2.0` · `#agentic-coding` `#agentic-workflow` `#ai-agents`
 - [pumpup](https://github.com/pumpupai/pumpup) — Vibe code agentic automations — `★3` · `Java` · `#agents` `#ai` `#vibe-coding`
+- [claude-kk](https://github.com/kk43994/claude-kk) — MIT-licensed desktop setup client that installs and configures the Claude Code environment in one click; sign in with your own Anthropic account. — `★0` · `MIT` · `#claude-code` `#desktop` `#setup`
 
 ### Vibe-Coding Templates, Kits & Design Systems
 
@@ -253,4 +254,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **92** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-31_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **93** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2027-01-01_
