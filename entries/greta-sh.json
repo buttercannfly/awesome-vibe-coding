@@ -1,0 +1,17 @@
+{
+  "name": "Greta.sh",
+  "url": "https://www.greta.sh",
+  "description": "AI app and website builder: describe an app in chat and Greta.sh builds, deploys and hosts full-stack apps and websites, with a hosted MCP server for AI assistants. Free plan with 5 credits a day; Starter is $20 a month.",
+  "category": "ai-app-builders",
+  "tags": [
+    "app-builder",
+    "website-builder",
+    "full-stack",
+    "vibe-coding",
+    "mcp"
+  ],
+  "license": "Proprietary",
+  "affiliation": true,
+  "submitted_by_ai": true,
+  "agent": "claude-code"
+}
